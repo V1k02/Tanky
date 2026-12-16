@@ -23,7 +23,7 @@ canvas{position:absolute;inset:0;display:block;touch-action:none}
 .screen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;
   background:radial-gradient(ellipse at center,rgba(42,28,18,.35),rgba(42,28,18,.8))}
 .hide{display:none!important}
-.card{background:var(--card);border-radius:28px;padding:28px 36px 26px;width:min(640px,100%);
+.card{touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--card);border-radius:28px;padding:28px 36px 26px;width:min(640px,100%);
   box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,215,150,.12);
   -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);max-height:100%;overflow:auto;text-align:center}
 h1,h2{font-family:"Lilita One",system-ui,sans-serif;font-weight:400;margin:0;line-height:1.05}
@@ -53,7 +53,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .keys{font-size:13px;opacity:.6;margin-top:10px}
 .btns{display:flex;flex-direction:column;align-items:center;gap:4px}
 .btns .alt,.btns .big{width:min(320px,100%)}
-#layout{background:rgba(42,28,18,.25);padding:150px 120px}
+#layout{background:rgba(42,28,18,.25);padding:40px 120px}
 #layout .card{width:min(700px,100%);padding:22px 28px}
 #layout h2{font-size:40px}#layout .sub{margin:6px 0 8px;font-size:15px}
 #layout .lbl{width:130px}#layout .row{margin:8px 0}
@@ -62,7 +62,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .hands{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .hands button{min-height:48px;padding:4px 14px;border-radius:12px;background:rgba(0,0,0,.3);font-weight:800;font-size:15px;line-height:1.2}
 .hands button b{display:block;font-family:"Lilita One";font-weight:400;font-size:18px}
-@media (max-height:820px){#layout{padding:120px 110px}#layout .sub{display:none}}
+@media (max-height:820px){#layout{padding:16px 110px}#layout .sub{display:none}}
 #editbar{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(380px,calc(100% - 32px));padding:18px 20px;
   border-radius:22px;background:var(--card);text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.4)}
 #editbar p{margin:0 0 6px;font-size:15px}
@@ -428,7 +428,10 @@ function endTouch(e){const ed=edits.get(e.pointerId);
       if(Math.hypot(dx,dy)>AIMDZ)p.fireQ={a:Math.atan2(dy,dx)};else if(!t.out)p.fireQ={a:null}}}
   else if(p.joyId===e.pointerId)p.joyId=null}
 for(const ev of ['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(ev,endTouch);
-for(const ev of ['touchstart','touchmove','gesturestart','dblclick'])document.addEventListener(ev,e=>{if(e.target===cv||ev!=='touchstart')e.preventDefault()},{passive:false});
+/* block page zoom and bounce, but let menu panels scroll with a finger */
+for(const ev of ['touchstart','touchmove','gesturestart','dblclick'])document.addEventListener(ev,e=>{
+  if(ev==='touchmove'&&e.target.closest&&e.target.closest('.card'))return;
+  if(e.target===cv||ev!=='touchstart')e.preventDefault()},{passive:false});
 addEventListener('keydown',e=>{audio();keys.add(e.code);if(G.state==='play'&&(e.code.startsWith('Arrow')||e.code==='Space'))e.preventDefault();
   if(e.code==='Escape'&&G.state==='play')pause();else if(e.code==='Escape'&&G.state==='paused'&&$('#layout').classList.contains('hide'))resume()});
 addEventListener('keyup',e=>keys.delete(e.code));

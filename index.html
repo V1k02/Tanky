@@ -53,6 +53,16 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .keys{font-size:13px;opacity:.6;margin-top:10px}
 .btns{display:flex;flex-direction:column;align-items:center;gap:4px}
 .btns .alt,.btns .big{width:min(320px,100%)}
+#layout{background:rgba(42,28,18,.25);padding:150px 120px}
+#layout .card{width:min(700px,100%);padding:22px 28px}
+#layout h2{font-size:40px}#layout .sub{margin:6px 0 8px;font-size:15px}
+#layout .lbl{width:130px}#layout .row{margin:8px 0}
+.seg.txt button{font-size:18px;padding:0 14px;min-width:0}
+.note{font-size:13px;opacity:.65;margin:0 0 4px}
+.hands{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.hands button{min-height:48px;padding:4px 14px;border-radius:12px;background:rgba(0,0,0,.3);font-weight:800;font-size:15px;line-height:1.2}
+.hands button b{display:block;font-family:"Lilita One";font-weight:400;font-size:18px}
+@media (max-height:820px){#layout{padding:120px 110px}#layout .sub{display:none}}
 #pause{position:absolute;left:12px;top:12px;width:48px;height:48px;border-radius:14px;background:rgba(40,25,12,.45);
   display:flex;align-items:center;justify-content:center;gap:6px}
 #pause i{display:block;width:6px;height:18px;border-radius:2px;background:#fff4dd}
@@ -61,7 +71,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #rotate div{width:120px;height:84px;border:6px solid var(--gold);border-radius:14px;margin-bottom:24px;animation:rot 2s ease-in-out infinite}
 @keyframes rot{0%,30%{transform:rotate(-90deg)}60%,100%{transform:rotate(0)}}
 @media (orientation:portrait) and (max-width:1100px){#rotate{display:flex}}
-@media (max-height:620px){h1{font-size:64px}.card{padding:18px 24px}.how{display:none}}
+@media (max-height:620px){#layout{padding:8px}h1{font-size:64px}.card{padding:18px 24px}.how{display:none}}
 @media (prefers-reduced-motion:reduce){#rotate div{animation:none}}
 </style>
 </head>
@@ -79,7 +89,8 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     <div class="row"><span class="lbl">First to</span>
       <div class="seg" id="ft"><button data-n="3">3</button><button data-n="5" class="on">5</button><button data-n="7">7</button></div></div>
     <div class="chips" id="chips"></div>
-    <button id="start" class="big">Start battle</button>
+    <div class="btns"><button id="start" class="big">Start battle</button>
+    <button id="layoutMenu" class="alt">Controls layout</button></div>
     <ul class="how">
       <li>Lay the iPad flat. Each player sits at the edge shown above.</li>
       <li>Drag on your round pad to drive: your tank heads where you point.</li>
@@ -94,9 +105,29 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   <div class="card btns">
     <h2>Paused</h2>
     <button id="resume" class="big">Resume</button>
+    <button id="layoutPause" class="alt">Controls layout</button>
     <button id="restart" class="alt">Restart match</button>
     <button id="snd" class="alt">Sound: on</button>
     <button id="quit" class="alt">Quit to menu</button>
+  </div>
+</div>
+
+<div id="layout" class="screen hide">
+  <div class="card">
+    <h2>Controls layout</h2>
+    <p class="sub">Changes show on the board behind this panel and are saved on this device.</p>
+    <div class="row"><span class="lbl">Button size</span>
+      <div class="seg txt" data-k="size"><button data-v="s">Small</button><button data-v="m">Medium</button><button data-v="l">Large</button></div></div>
+    <div class="row"><span class="lbl">Spacing</span>
+      <div class="seg txt" data-k="spread"><button data-v="n">Close</button><button data-v="m">Normal</button><button data-v="w">Wide</button></div></div>
+    <div class="row"><span class="lbl">Joystick</span>
+      <div class="seg txt" data-k="stick"><button data-v="float">Follows finger</button><button data-v="fixed">Fixed in place</button></div></div>
+    <div class="row"><span class="lbl">2-player seats</span>
+      <div class="seg txt" data-k="seat2"><button data-v="ends">Short ends</button><button data-v="sides">Long sides</button></div></div>
+    <p class="note" id="seatNote">Changing seats mid-match restarts the current round; scores are kept.</p>
+    <div class="row"><span class="lbl">Fire button</span><div class="hands" id="hands"></div></div>
+    <div class="btns"><button id="layoutDone" class="big">Done</button>
+    <button id="layoutReset" class="alt">Reset to default</button></div>
   </div>
 </div>
 
@@ -117,7 +148,14 @@ const $=s=>document.querySelector(s);
 const cv=$('#c'),ctx=cv.getContext('2d');
 
 /* ---------- constants ---------- */
-const WH=768,COLS=16,ROWS=12,TR=22,BR=5,SPEED=170,BSPEED=440,TURN=6.5,KNOB=56,JR=150,FR=100,CM=86,CD=185,MAXHP=3;
+const WH=768,COLS=16,ROWS=12,TR=22,BR=5,SPEED=170,BSPEED=440,TURN=6.5,MAXHP=3;
+let KNOB=56,JR=150,FR=100,CM=86,CD=185,Z=1;
+/* GUI layout settings, saved on this device */
+const LDEF={size:'m',spread:'m',stick:'float',seat2:'ends',swap:[false,false,false,false]};
+const LS=(()=>{try{const o=JSON.parse(localStorage.getItem('tanky-layout'));if(o&&typeof o==='object')return Object.assign({},LDEF,o,{swap:LDEF.swap.map((v,i)=>!!(o.swap&&o.swap[i]))})}catch(e){}return Object.assign({},LDEF,{swap:LDEF.swap.slice()})})();
+function saveLayout(){try{localStorage.setItem('tanky-layout',JSON.stringify(LS))}catch(e){}}
+function applyLayout(){Z={s:.8,m:1,l:1.25}[LS.size]||1;KNOB=56*Z;JR=150*Z;FR=100*Z;CM=86*Z;CD={n:140,m:185,w:235}[LS.spread]||185;layoutControls()}
+function seatsFor(n){return n===2&&LS.seat2==='sides'?['B','T']:SEATS[n]}
 const COLORS=[
   {name:'Red', c:'#e8484a',lt:'#ff9a8f',dk:'#962228'},
   {name:'Blue',c:'#3b7cf5',lt:'#9cc0ff',dk:'#1d4194'},
@@ -191,7 +229,7 @@ function sfx(n){if(!ac||muted)return;if(n==='ping'){if(ac.currentTime-lastPing<.
 /* ---------- layout ---------- */
 function seatInfo(s){return{L:{ax:0,ay:H/2,rot:Math.PI/2},R:{ax:W,ay:H/2,rot:-Math.PI/2},B:{ax:W/2,ay:H,rot:0},T:{ax:W/2,ay:0,rot:Math.PI}}[s]}
 function toWorld(si,lx,ly){const c=Math.cos(si.rot),s=Math.sin(si.rot);return{x:si.ax+lx*c-ly*s,y:si.ay+lx*s+ly*c}}
-function layoutControls(){for(const p of G.players){const si=seatInfo(p.seat);p.cj=toWorld(si,-CD,-CM);p.cf=toWorld(si,CD,-CM)}}
+function layoutControls(){for(const p of G.players){const si=seatInfo(p.seat),sw=LS.swap[p.i]?-1:1;p.cj=toWorld(si,-CD*sw,-CM);p.cf=toWorld(si,CD*sw,-CM)}}
 function spawnPos(s){return{L:[cw*1.5,H/2],R:[W-cw*1.5,H/2],B:[W/2,H-rh*1.5],T:[W/2,rh*1.5]}[s]}
 
 function buildMap(li){
@@ -266,7 +304,7 @@ function paintWalls(g){
 
 /* ---------- players / rounds ---------- */
 function makePlayers(n){
-  G.players=SEATS[n].map((s,i)=>({i,seat:s,col:COLORS[i],score:0,joyId:null,fireN:0,jx:0,jy:0,fire:false}));
+  G.players=seatsFor(n).map((s,i)=>({i,seat:s,col:COLORS[i],score:0,joyId:null,fireN:0,jx:0,jy:0,fire:false}));
   layoutControls();
 }
 function resetTank(p){
@@ -281,13 +319,13 @@ function newRound(){
   paintStatic();sfx('beep');
 }
 function startMatch(){
-  makePlayers(G.n);G.round=0;G.state='play';G.overT=0;
+  G.reseat=false;G.preview=false;makePlayers(G.n);G.round=0;G.state='play';G.overT=0;
   touches.clear();
   $('#menu').classList.add('hide');$('#over').classList.add('hide');$('#paused').classList.add('hide');$('#pause').classList.remove('hide');
   newRound();
 }
 function toMenu(){
-  G.state='menu';G.bullets=[];G.pups=[];G.parts=[];
+  G.state='menu';G.count=0;G.goT=0;G.result=null;G.reseat=false;G.bullets=[];G.pups=[];G.parts=[];
   makePlayers(4);for(const p of G.players)resetTank(p);
   $('#menu').classList.remove('hide');$('#over').classList.add('hide');$('#paused').classList.add('hide');$('#pause').classList.add('hide');
   renderChips();
@@ -305,7 +343,7 @@ cv.addEventListener('pointerdown',e=>{
     if(df<FR&&df<bd){bd=df;best={p,k:'fire'}}
   }
   if(!best)return;
-  if(best.k==='joy'){touches.set(e.pointerId,{p:best.p,k:'joy',ox:pt.x,oy:pt.y,x:pt.x,y:pt.y});best.p.joyId=e.pointerId}
+  if(best.k==='joy'){const fx=LS.stick==='fixed';touches.set(e.pointerId,{p:best.p,k:'joy',fixed:fx,ox:fx?best.p.cj.x:pt.x,oy:fx?best.p.cj.y:pt.y,x:pt.x,y:pt.y});best.p.joyId=e.pointerId}
   else{touches.set(e.pointerId,{p:best.p,k:'fire'});best.p.fireN++}
   try{cv.setPointerCapture(e.pointerId)}catch(_){}
 },{passive:false});
@@ -315,7 +353,7 @@ function endTouch(e){const t=touches.get(e.pointerId);if(!t)return;touches.delet
 for(const ev of ['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(ev,endTouch);
 for(const ev of ['touchstart','touchmove','gesturestart','dblclick'])document.addEventListener(ev,e=>{if(e.target===cv||ev!=='touchstart')e.preventDefault()},{passive:false});
 addEventListener('keydown',e=>{audio();keys.add(e.code);if(G.state==='play'&&(e.code.startsWith('Arrow')||e.code==='Space'))e.preventDefault();
-  if(e.code==='Escape'&&G.state==='play')pause();else if(e.code==='Escape'&&G.state==='paused')resume()});
+  if(e.code==='Escape'&&G.state==='play')pause();else if(e.code==='Escape'&&G.state==='paused'&&$('#layout').classList.contains('hide'))resume()});
 addEventListener('keyup',e=>keys.delete(e.code));
 addEventListener('blur',()=>{keys.clear();touches.clear();for(const p of G.players){p.joyId=null;p.fireN=0}});
 
@@ -324,7 +362,7 @@ function readInputs(){
     let jx=0,jy=0,fire=p.fireN>0;
     const t=p.joyId!=null&&touches.get(p.joyId);
     if(t){let dx=t.x-t.ox,dy=t.y-t.oy;const l=Math.hypot(dx,dy);
-      if(l>KNOB){t.ox=t.x-dx/l*KNOB;t.oy=t.y-dy/l*KNOB;dx=dx/l*KNOB;dy=dy/l*KNOB}
+      if(l>KNOB){if(!t.fixed){t.ox=t.x-dx/l*KNOB;t.oy=t.y-dy/l*KNOB}dx=dx/l*KNOB;dy=dy/l*KNOB}
       jx=dx/KNOB;jy=dy/KNOB}
     const km=KEYMAP[p.i];
     if(km){const kx=(keys.has(km.r)?1:0)-(keys.has(km.l)?1:0),ky=(keys.has(km.d)?1:0)-(keys.has(km.u)?1:0);
@@ -619,24 +657,25 @@ function drawControls(g){
     const c=p.col,a=p.alive||G.state==='over'?1:.45;
     g.globalAlpha=a;
     const t=p.joyId!=null&&touches.get(p.joyId);
-    const bx=t?t.ox:p.cj.x,by=t?t.oy:p.cj.y,kx=t?t.x:p.cj.x,ky=t?t.y:p.cj.y;
-    if(t){g.globalAlpha=a*.35;g.strokeStyle=c.lt;g.lineWidth=2;g.setLineDash([6,8]);circ(g,p.cj.x,p.cj.y,JR-30);g.stroke();g.setLineDash([]);g.globalAlpha=a}
-    g.fillStyle='rgba(40,25,10,.28)';circ(g,bx,by,KNOB+16);g.fill();
+    const bx=t?t.ox:p.cj.x,by=t?t.oy:p.cj.y;let kx=t?t.x:p.cj.x,ky=t?t.y:p.cj.y;
+    if(t){const dx=kx-bx,dy=ky-by,l=Math.hypot(dx,dy);if(l>KNOB){kx=bx+dx/l*KNOB;ky=by+dy/l*KNOB}}
+    if(t&&!t.fixed){g.globalAlpha=a*.35;g.strokeStyle=c.lt;g.lineWidth=2;g.setLineDash([6,8]);circ(g,p.cj.x,p.cj.y,JR-30*Z);g.stroke();g.setLineDash([]);g.globalAlpha=a}
+    g.fillStyle='rgba(40,25,10,.28)';circ(g,bx,by,KNOB+16*Z);g.fill();
     g.strokeStyle=c.c;g.lineWidth=3;g.globalAlpha=a*.85;g.stroke();g.globalAlpha=a;
-    if(!t){g.fillStyle='rgba(255,250,235,.55)';for(let i=0;i<4;i++){const an=i*Math.PI/2;g.save();g.translate(bx+Math.cos(an)*(KNOB+3),by+Math.sin(an)*(KNOB+3));g.rotate(an);
+    if(!t){g.fillStyle='rgba(255,250,235,.55)';for(let i=0;i<4;i++){const an=i*Math.PI/2;g.save();g.translate(bx+Math.cos(an)*(KNOB+3*Z),by+Math.sin(an)*(KNOB+3*Z));g.rotate(an);g.scale(Z,Z);
       g.beginPath();g.moveTo(6,0);g.lineTo(-3,-6);g.lineTo(-3,6);g.closePath();g.fill();g.restore()}}
-    g.fillStyle=c.dk;circ(g,kx,ky+3,27);g.fill();
-    g.fillStyle=c.c;circ(g,kx,ky,27);g.fill();
-    g.fillStyle='rgba(255,255,255,.3)';circ(g,kx-7,ky-8,9);g.fill();
-    const pressed=p.fireN>0,fx=p.cf.x,fy=p.cf.y,R=pressed?48:52;
-    g.fillStyle='rgba(40,25,10,.3)';circ(g,fx,fy+6,56);g.fill();
-    g.fillStyle=c.dk;circ(g,fx,fy+(pressed?2:5),R);g.fill();
+    g.fillStyle=c.dk;circ(g,kx,ky+3*Z,27*Z);g.fill();
+    g.fillStyle=c.c;circ(g,kx,ky,27*Z);g.fill();
+    g.fillStyle='rgba(255,255,255,.3)';circ(g,kx-7*Z,ky-8*Z,9*Z);g.fill();
+    const pressed=p.fireN>0,fx=p.cf.x,fy=p.cf.y,R=(pressed?48:52)*Z;
+    g.fillStyle='rgba(40,25,10,.3)';circ(g,fx,fy+6*Z,56*Z);g.fill();
+    g.fillStyle=c.dk;circ(g,fx,fy+(pressed?2:5)*Z,R);g.fill();
     g.fillStyle=c.c;circ(g,fx,fy,R);g.fill();
-    g.fillStyle='rgba(255,255,255,.2)';g.beginPath();g.arc(fx,fy,R-6,Math.PI*1.05,Math.PI*1.95);g.fill();
+    g.fillStyle='rgba(255,255,255,.2)';g.beginPath();g.arc(fx,fy,R-6*Z,Math.PI*1.05,Math.PI*1.95);g.fill();
     const cd=p.alive?clamp(p.cool/(p.rapid>0?.17:.42),0,1):0;
-    if(cd>0){g.strokeStyle='rgba(255,255,255,.8)';g.lineWidth=5;g.beginPath();g.arc(fx,fy,R+7,-Math.PI/2,-Math.PI/2+Math.PI*2*(1-cd));g.stroke()}
-    g.strokeStyle='#fff8e8';g.lineWidth=4;g.lineCap='round';circ(g,fx,fy,17);g.stroke();
-    g.beginPath();for(let i=0;i<4;i++){const an=i*Math.PI/2;g.moveTo(fx+Math.cos(an)*10,fy+Math.sin(an)*10);g.lineTo(fx+Math.cos(an)*27,fy+Math.sin(an)*27)}g.stroke();
+    if(cd>0){g.strokeStyle='rgba(255,255,255,.8)';g.lineWidth=5;g.beginPath();g.arc(fx,fy,R+7*Z,-Math.PI/2,-Math.PI/2+Math.PI*2*(1-cd));g.stroke()}
+    g.strokeStyle='#fff8e8';g.lineWidth=4*Z;g.lineCap='round';circ(g,fx,fy,17*Z);g.stroke();
+    g.beginPath();for(let i=0;i<4;i++){const an=i*Math.PI/2;g.moveTo(fx+Math.cos(an)*10*Z,fy+Math.sin(an)*10*Z);g.lineTo(fx+Math.cos(an)*27*Z,fy+Math.sin(an)*27*Z)}g.stroke();
     g.globalAlpha=1;
     const si=seatInfo(p.seat);
     g.save();g.translate(si.ax,si.ay);g.rotate(si.rot);g.translate(0,-34);
@@ -668,7 +707,7 @@ function draw(){
   drawBullets(ctx);
   drawParts(ctx,true);
   ctx.setTransform(K,0,0,K,0,0);
-  if(G.state!=='menu')drawControls(ctx);
+  if(G.state!=='menu'||G.preview)drawControls(ctx);
 }
 
 /* ---------- loop ---------- */
@@ -683,7 +722,7 @@ function frame(now){
 /* ---------- menus ---------- */
 function tankSvg(c){return`<svg width="54" height="40" viewBox="0 0 54 40" aria-hidden="true"><rect x="4" y="2" width="40" height="8" rx="4" fill="#2b2724"/><rect x="4" y="30" width="40" height="8" rx="4" fill="#2b2724"/><rect x="7" y="8" width="34" height="25" rx="6" fill="${c.dk}"/><rect x="7" y="8" width="34" height="22" rx="6" fill="${c.c}"/><rect x="24" y="16" width="26" height="8" rx="2" fill="${c.dk}"/><circle cx="23" cy="20" r="10" fill="${c.lt}"/><circle cx="23" cy="20" r="7" fill="${c.c}"/></svg>`}
 function renderChips(){
-  const seats=SEATS[G.n];
+  const seats=seatsFor(G.n);
   $('#chips').innerHTML=COLORS.map((c,i)=>`<div class="chip${i<G.n?'':' off'}">${tankSvg(c)}<b style="color:${c.lt}">${c.name}</b><small>${i<G.n?SEATNAME[seats[i]]:'not playing'}</small></div>`).join('');
 }
 function segment(id,cb){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
@@ -697,8 +736,40 @@ function showOver(){
   $('#final').innerHTML=G.players.slice().sort((a,b)=>b.score-a.score).map(p=>`<div class="chip">${tankSvg(p.col)}<b style="color:${p.col.lt}">${p.col.name}</b><small>${p.score} round${p.score===1?'':'s'}</small></div>`).join('');
   $('#over').classList.remove('hide');$('#pause').classList.add('hide');
 }
+let layoutFrom='menu';
+function renderLayout(){
+  for(const seg of document.querySelectorAll('#layout .seg'))for(const b of seg.children)b.classList.toggle('on',LS[seg.dataset.k]===b.dataset.v);
+  const ps=G.players.length?G.players:COLORS.map((col,i)=>({i,col}));
+  $('#hands').innerHTML=ps.map(p=>`<button data-i="${p.i}" style="color:${p.col.lt}"><b>${p.col.name}</b>${LS.swap[p.i]?'Left hand':'Right hand'}</button>`).join('');
+  $('#seatNote').classList.toggle('hide',!(layoutFrom==='pause'&&G.n===2));
+}
+function openLayout(from){
+  layoutFrom=from;
+  if(from==='menu'){makePlayers(G.n);for(const p of G.players)resetTank(p);G.preview=true;$('#menu').classList.add('hide')}
+  else $('#paused').classList.add('hide');
+  renderLayout();$('#layout').classList.remove('hide');
+}
+function closeLayout(){
+  $('#layout').classList.add('hide');G.preview=false;
+  if(layoutFrom==='menu')toMenu();else $('#paused').classList.remove('hide');
+}
+function layoutChanged(reseat){
+  saveLayout();
+  if(reseat&&G.n===2){const seats=seatsFor(2);for(const p of G.players){p.seat=seats[p.i];if(layoutFrom==='menu')resetTank(p)}if(layoutFrom==='pause')G.reseat=true}
+  applyLayout();renderLayout();
+}
+$('#layout').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const seg=b.parentElement;
+  if(seg.classList.contains('seg')){const k=seg.dataset.k;if(LS[k]===b.dataset.v)return;LS[k]=b.dataset.v;layoutChanged(k==='seat2')}
+  else if(seg.id==='hands'){const i=+b.dataset.i;LS.swap[i]=!LS.swap[i];layoutChanged(false)}
+});
+$('#layoutReset').addEventListener('click',()=>{const reseat=LS.seat2!==LDEF.seat2;Object.assign(LS,LDEF,{swap:LDEF.swap.slice()});layoutChanged(reseat)});
+$('#layoutDone').addEventListener('click',closeLayout);
+$('#layoutMenu').addEventListener('click',()=>openLayout('menu'));
+$('#layoutPause').addEventListener('click',()=>openLayout('pause'));
 function pause(){if(G.state!=='play')return;G.state='paused';touches.clear();for(const p of G.players){p.joyId=null;p.fireN=0}$('#paused').classList.remove('hide')}
-function resume(){G.state='play';$('#paused').classList.add('hide');last=performance.now()}
+function resume(){G.state='play';$('#paused').classList.add('hide');last=performance.now();if(G.reseat){G.reseat=false;newRound()}}
 $('#start').addEventListener('click',()=>{audio();startMatch()});
 $('#pause').addEventListener('click',pause);
 $('#resume').addEventListener('click',resume);
@@ -711,6 +782,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 
 /* ---------- boot ---------- */
 G.layout=Math.random()*LAYOUTS.length|0;buildMap(G.layout);
+applyLayout();
 addEventListener('resize',resize);
 resize();
 toMenu();

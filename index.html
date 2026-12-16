@@ -63,6 +63,11 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .hands button{min-height:48px;padding:4px 14px;border-radius:12px;background:rgba(0,0,0,.3);font-weight:800;font-size:15px;line-height:1.2}
 .hands button b{display:block;font-family:"Lilita One";font-weight:400;font-size:18px}
 @media (max-height:820px){#layout{padding:120px 110px}#layout .sub{display:none}}
+#editbar{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(380px,calc(100% - 32px));padding:18px 20px;
+  border-radius:22px;background:var(--card);text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+#editbar p{margin:0 0 6px;font-size:15px}
+#editbar div{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
+#editbar .big{margin-top:12px;min-height:52px;padding:0 28px;font-size:24px}
 #pause{position:absolute;left:12px;top:12px;width:48px;height:48px;border-radius:14px;background:rgba(40,25,12,.45);
   display:flex;align-items:center;justify-content:center;gap:6px}
 #pause i{display:block;width:6px;height:18px;border-radius:2px;background:#fff4dd}
@@ -128,9 +133,15 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
       <div class="seg txt" data-k="seat2"><button data-v="ends">Short ends</button><button data-v="sides">Long sides</button></div></div>
     <p class="note" id="seatNote">Changing seats mid-match restarts the current round; scores are kept.</p>
     <div class="row"><span class="lbl">Fire button</span><div class="hands" id="hands"></div></div>
-    <div class="btns"><button id="layoutDone" class="big">Done</button>
+    <div class="btns"><button id="layoutEdit" class="alt">Drag controls to arrange them</button>
+    <button id="layoutDone" class="big">Done</button>
     <button id="layoutReset" class="alt">Reset to default</button></div>
   </div>
+</div>
+
+<div id="editbar" class="hide" role="dialog" aria-label="Arrange controls">
+  <p>Drag each joystick, fire button and score badge where you want it. Several people can drag at once.</p>
+  <div><button id="editReset" class="alt">Reset positions</button><button id="editDone" class="big">Done</button></div>
 </div>
 
 <div id="over" class="screen hide">
@@ -155,8 +166,8 @@ const WH=768,COLS=16,ROWS=12,TR=22,BR=5,MAXSP=175,BSPEED=440,TURN=6,TTURN=9,MAXH
 const SURF={s:{acc:560,brake:760,grip:12,max:1,turn:1},i:{acc:150,brake:40,grip:.8,max:1.2,turn:1},m:{acc:360,brake:1200,grip:16,max:.5,turn:.65}};
 let KNOB=56,JR=150,FR=100,CM=86,CD=185,Z=1,AIMDZ=16;
 /* GUI layout settings, saved on this device */
-const LDEF={size:'m',spread:'m',stick:'float',seat2:'ends',aim:'twin',swap:[false,false,false,false]};
-const LS=(()=>{try{const o=JSON.parse(localStorage.getItem('tanky-layout'));if(o&&typeof o==='object')return Object.assign({},LDEF,o,{swap:LDEF.swap.map((v,i)=>!!(o.swap&&o.swap[i]))})}catch(e){}return Object.assign({},LDEF,{swap:LDEF.swap.slice()})})();
+const LDEF={size:'m',spread:'m',stick:'float',seat2:'ends',aim:'twin',swap:[false,false,false,false],custom:{}};
+const LS=(()=>{try{const o=JSON.parse(localStorage.getItem('tanky-layout'));if(o&&typeof o==='object')return Object.assign({},LDEF,o,{swap:LDEF.swap.map((v,i)=>!!(o.swap&&o.swap[i])),custom:o.custom&&typeof o.custom==='object'?o.custom:{}})}catch(e){}return Object.assign({},LDEF,{swap:LDEF.swap.slice(),custom:{}})})();
 function saveLayout(){try{localStorage.setItem('tanky-layout',JSON.stringify(LS))}catch(e){}}
 function applyLayout(){Z={s:.8,m:1,l:1.25}[LS.size]||1;KNOB=56*Z;JR=150*Z;FR=100*Z;CM=86*Z;AIMDZ=16*Z;CD={n:140,m:185,w:235}[LS.spread]||185;layoutControls()}
 function seatsFor(n){return n===2&&LS.seat2==='sides'?['B','T']:SEATS[n]}
@@ -237,6 +248,7 @@ const SFX={
   beep:t=>{tone(t,.14,520,520,'sine',.22)},
   go:t=>{tone(t,.35,880,880,'sine',.25);tone(t,.35,1320,1320,'sine',.12)},
   reload:t=>{noise(t,.05,4000,2000,'highpass',.3);noise(t+.12,.06,3000,1500,'highpass',.35);tone(t+.12,.05,400,300,'square',.06)},
+  clink:t=>{tone(t,.09,2300,1500,'triangle',.16);tone(t,.07,3400,2600,'sine',.06)},
   dry:t=>{tone(t,.04,260,200,'square',.08)},
   win:t=>{[392,523,659,784,1047].forEach((f,i)=>tone(t+i*.1,.25,f,f,'triangle',.2))}};
 function sfx(n){if(!ac||muted)return;if(n==='ping'){if(ac.currentTime-lastPing<.05)return;lastPing=ac.currentTime}try{SFX[n](ac.currentTime)}catch(e){}}
@@ -244,7 +256,10 @@ function sfx(n){if(!ac||muted)return;if(n==='ping'){if(ac.currentTime-lastPing<.
 /* ---------- layout ---------- */
 function seatInfo(s){return{L:{ax:0,ay:H/2,rot:Math.PI/2},R:{ax:W,ay:H/2,rot:-Math.PI/2},B:{ax:W/2,ay:H,rot:0},T:{ax:W/2,ay:0,rot:Math.PI}}[s]}
 function toWorld(si,lx,ly){const c=Math.cos(si.rot),s=Math.sin(si.rot);return{x:si.ax+lx*c-ly*s,y:si.ay+lx*s+ly*c}}
-function layoutControls(){for(const p of G.players){const si=seatInfo(p.seat),sw=LS.swap[p.i]?-1:1;p.cj=toWorld(si,-CD*sw,-CM);p.cf=toWorld(si,CD*sw,-CM)}}
+function layoutControls(){for(const p of G.players){const si=seatInfo(p.seat),sw=LS.swap[p.i]?-1:1;
+  p.cj=toWorld(si,-CD*sw,-CM);p.cf=toWorld(si,CD*sw,-CM);p.cs=toWorld(si,0,-34);
+  const cu=LS.custom[p.i+'-'+p.seat];
+  if(cu)for(const [k,f] of [['j','cj'],['f','cf'],['s','cs']])if(Array.isArray(cu[k]))p[f]={x:clamp(+cu[k][0],0,1)*W,y:clamp(+cu[k][1],0,1)*H}}}
 function spawnPos(s){return{L:[cw*1.5,H/2],R:[W-cw*1.5,H/2],B:[W/2,H-rh*1.5],T:[W/2,rh*1.5]}[s]}
 
 function buildMap(li){
@@ -378,8 +393,16 @@ function toMenu(){
 
 /* ---------- input ---------- */
 function worldPt(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/scale,y:(e.clientY-r.top)/scale}}
+const edits=new Map();
+function editItems(p){return[['cj',KNOB+20*Z],['cf',62*Z],['cs',78]]}
+function editKey(p){return p.i+'-'+p.seat}
 cv.addEventListener('pointerdown',e=>{
   e.preventDefault();audio();
+  if(G.edit){const pt=worldPt(e);let best=null,bd=1e9;
+    for(const p of G.players)for(const [it,r] of editItems(p)){const d=Math.hypot(pt.x-p[it].x,pt.y-p[it].y);
+      if(d<r&&d<bd&&![...edits.values()].some(x=>x.p===p&&x.it===it)){bd=d;best={p,it,dx:pt.x-p[it].x,dy:pt.y-p[it].y}}}
+    if(best){edits.set(e.pointerId,best);try{cv.setPointerCapture(e.pointerId)}catch(_){}}
+    return}
   if(G.state!=='play'&&G.state!=='over')return;
   const pt=worldPt(e);let best=null,bd=1e9;
   for(const p of G.players){
@@ -392,8 +415,14 @@ cv.addEventListener('pointerdown',e=>{
   else{touches.set(e.pointerId,{p:best.p,k:'fire',ox:pt.x,oy:pt.y,x:pt.x,y:pt.y,out:false});best.p.fireN++;best.p.fireId=e.pointerId}
   try{cv.setPointerCapture(e.pointerId)}catch(_){}
 },{passive:false});
-cv.addEventListener('pointermove',e=>{const t=touches.get(e.pointerId);if(!t)return;e.preventDefault();const pt=worldPt(e);t.x=pt.x;t.y=pt.y},{passive:false});
-function endTouch(e){const t=touches.get(e.pointerId);if(!t)return;touches.delete(e.pointerId);const p=t.p;
+cv.addEventListener('pointermove',e=>{const ed=edits.get(e.pointerId);
+  if(ed){e.preventDefault();const pt=worldPt(e),m=ed.it==='cs'?74:40*Z;
+    ed.p[ed.it]={x:clamp(pt.x-ed.dx,m,W-m),y:clamp(pt.y-ed.dy,m,H-m)};return}
+  const t=touches.get(e.pointerId);if(!t)return;e.preventDefault();const pt=worldPt(e);t.x=pt.x;t.y=pt.y},{passive:false});
+function endTouch(e){const ed=edits.get(e.pointerId);
+  if(ed){edits.delete(e.pointerId);const k=editKey(ed.p),cu=LS.custom[k]||(LS.custom[k]={}),q=ed.p[ed.it];
+    cu[{cj:'j',cf:'f',cs:'s'}[ed.it]]=[+(q.x/W).toFixed(4),+(q.y/H).toFixed(4)];saveLayout();return}
+  const t=touches.get(e.pointerId);if(!t)return;touches.delete(e.pointerId);const p=t.p;
   if(t.k==='fire'){p.fireN=Math.max(0,p.fireN-1);if(p.fireId===e.pointerId)p.fireId=null;
     if(LS.aim==='twin'&&e.type==='pointerup'){const dx=t.x-t.ox,dy=t.y-t.oy;
       if(Math.hypot(dx,dy)>AIMDZ)p.fireQ={a:Math.atan2(dy,dx)};else if(!t.out)p.fireQ={a:null}}}
@@ -532,21 +561,36 @@ function bounce(b,s){
 }
 function updateBullets(dt){
   const B=G.bullets;
-  for(const b of B){
-    b.life-=dt;if(b.life<=0){b.dead=true;puff(b.x,b.y);continue}
-    const n=Math.max(1,Math.ceil(BSPEED*dt/4)),sd=dt/n;
-    for(let i=0;i<n&&!b.dead;i++){
-      b.x+=b.vx*sd;let s=bulletSolid(b);if(s){b.x-=b.vx*sd;b.vx=-b.vx;bounce(b,s);if(b.dead)break}
-      b.y+=b.vy*sd;s=bulletSolid(b);if(s){b.y-=b.vy*sd;b.vy=-b.vy;bounce(b,s);if(b.dead)break}
+  for(const b of B){b.life-=dt;b.age=(b.age||0)+dt;if(b.life<=0){b.dead=true;puff(b.x,b.y)}}
+  const n=Math.max(1,Math.ceil(BSPEED*dt/4)),sd=dt/n;
+  for(let i=0;i<n;i++){
+    for(const b of B){
+      if(b.dead)continue;
+      b.x+=b.vx*sd;let s=bulletSolid(b);if(s){b.x-=b.vx*sd;b.vx=-b.vx;bounce(b,s);if(b.dead)continue}
+      b.y+=b.vy*sd;s=bulletSolid(b);if(s){b.y-=b.vy*sd;b.vy=-b.vy;bounce(b,s);if(b.dead)continue}
       for(const p of G.players){
-        if(!p.alive||(p===b.o&&b.b===0))continue;
+        if(!p.alive||(p===b.o&&b.b===0&&!b.rc))continue;
         const dx=p.x-b.x,dy=p.y-b.y;if(dx*dx+dy*dy<(TR+BR)**2){hitTank(p,b);b.dead=true;break}
       }
     }
-    b.trail.push(b.x,b.y);if(b.trail.length>20)b.trail.splice(0,2);
+    /* shells hitting each other bounce apart like billiard balls */
+    for(let a=0;a<B.length;a++)for(let k=a+1;k<B.length;k++){
+      const u=B[a],v=B[k];if(u.dead||v.dead)continue;
+      if(u.o===v.o&&u.age<.25&&v.age<.25)continue;
+      const dx=u.x-v.x,dy=u.y-v.y,d2=dx*dx+dy*dy;
+      if(d2>=(BR*2)**2||d2<1e-6)continue;
+      const rvx=u.vx-v.vx,rvy=u.vy-v.vy,vv=rvx*rvx+rvy*rvy,pv=dx*rvx+dy*rvy;
+      if(pv>=0||vv<1)continue;
+      /* rewind both shells to the exact moment they touched, bounce, then replay the rewound time */
+      const R2=(BR*2)**2,t=clamp((pv+Math.sqrt(Math.max(0,pv*pv-vv*(d2-R2))))/vv,0,sd*2);
+      u.x-=u.vx*t;u.y-=u.vy*t;v.x-=v.vx*t;v.y-=v.vy*t;
+      const ex=u.x-v.x,ey=u.y-v.y,d=Math.hypot(ex,ey)||1,nx=ex/d,ny=ey/d,rv=rvx*nx+rvy*ny;
+      u.vx-=rv*nx;u.vy-=rv*ny;v.vx+=rv*nx;v.vy+=rv*ny;
+      for(const w of [u,v]){const sp=Math.hypot(w.vx,w.vy)||1;w.vx*=BSPEED/sp;w.vy*=BSPEED/sp;w.rc=true;w.x+=w.vx*t;w.y+=w.vy*t}
+      sparks(u.x-nx*BR,u.y-ny*BR,8,'#fff3c4');sfx('clink');
+    }
   }
-  for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const a=B[i],c=B[j];if(a.dead||c.dead)continue;
-    if((a.x-c.x)**2+(a.y-c.y)**2<(BR*2+2)**2){a.dead=c.dead=true;sparks((a.x+c.x)/2,(a.y+c.y)/2,12);sfx('hit')}}
+  for(const b of B){b.trail.push(b.x,b.y);if(b.trail.length>20)b.trail.splice(0,2)}
   G.bullets=B.filter(b=>!b.dead);
 }
 function hitCrate(c,b){
@@ -782,15 +826,16 @@ function drawControls(g){
     g.beginPath();for(let i=0;i<4;i++){const an=i*Math.PI/2;g.moveTo(fx+Math.cos(an)*10*Z,fy+Math.sin(an)*10*Z);g.lineTo(fx+Math.cos(an)*27*Z,fy+Math.sin(an)*27*Z)}g.stroke();
     g.globalAlpha=1;
     const si=seatInfo(p.seat);
-    g.save();g.translate(si.ax,si.ay);g.rotate(si.rot);g.translate(0,-34);
+    g.save();g.translate(p.cs.x,p.cs.y);g.rotate(si.rot);
     g.globalAlpha=a;g.fillStyle='rgba(38,24,12,.6)';rr(g,-72,-28,144,56,22);g.fill();
     g.textAlign='center';g.textBaseline='alphabetic';g.font='22px "Lilita One",system-ui';g.fillStyle=c.lt;g.fillText(c.name,0,-2);
     const n=G.target,sp=Math.min(15,120/n);
     for(let i=0;i<n;i++){const x=-(n-1)*sp/2+i*sp;circ(g,x,13,5);
       if(i<p.score){g.fillStyle=c.c;g.fill();g.strokeStyle=c.lt;g.lineWidth=1.5;g.stroke()}else{g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=1.5;g.stroke()}}
-    g.globalAlpha=1;
+    g.globalAlpha=1;g.restore();
+    g.save();g.translate(si.ax,si.ay);g.rotate(si.rot);
     const m=seatMessage(p);
-    if(m){g.translate(0,-166);const pop=G.count>0?1+(G.count%1)*.25:1;g.scale(pop,pop);
+    if(m){g.translate(0,-200);const pop=G.count>0?1+(G.count%1)*.25:1;g.scale(pop,pop);
       g.font=m[1]+'px "Lilita One",system-ui';g.textBaseline='middle';g.lineJoin='round';g.lineWidth=8;g.strokeStyle='rgba(50,25,8,.75)';
       g.strokeText(m[0],0,0);g.fillStyle=G.result&&G.result.w===p?'#ffd54a':'#fff6e2';g.fillText(m[0],0,0);
       if(m[2]){g.font='24px "Lilita One",system-ui';g.lineWidth=6;g.strokeText(m[2],0,52);g.fillStyle='#ffd54a';g.fillText(m[2],0,52)}}
@@ -817,6 +862,9 @@ function draw(){
   drawParts(ctx,true);
   ctx.setTransform(K,0,0,K,0,0);
   if(G.state!=='menu'||G.preview)drawControls(ctx);
+  if(G.edit){ctx.lineWidth=3;ctx.setLineDash([8,8]);ctx.lineDashOffset=-G.time*20;
+    for(const p of G.players)for(const [it,r] of editItems(p)){ctx.strokeStyle=[...edits.values()].some(e=>e.p===p&&e.it===it)?'#fff':p.col.lt;circ(ctx,p[it].x,p[it].y,r);ctx.stroke()}
+    ctx.setLineDash([])}
 }
 
 /* ---------- loop ---------- */
@@ -859,6 +907,7 @@ function openLayout(from){
   renderLayout();$('#layout').classList.remove('hide');
 }
 function closeLayout(){
+  setEdit(false);$('#layout').classList.add('hide');
   $('#layout').classList.add('hide');G.preview=false;
   if(layoutFrom==='menu')toMenu();else $('#paused').classList.remove('hide');
 }
@@ -871,9 +920,13 @@ $('#layout').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   const seg=b.parentElement;
   if(seg.classList.contains('seg')){const k=seg.dataset.k;if(LS[k]===b.dataset.v)return;LS[k]=b.dataset.v;layoutChanged(k==='seat2')}
-  else if(seg.id==='hands'){const i=+b.dataset.i;LS.swap[i]=!LS.swap[i];layoutChanged(false)}
+  else if(seg.id==='hands'){const i=+b.dataset.i;LS.swap[i]=!LS.swap[i];for(const k in LS.custom)if(k.startsWith(i+'-')){delete LS.custom[k].j;delete LS.custom[k].f}layoutChanged(false)}
 });
-$('#layoutReset').addEventListener('click',()=>{const reseat=LS.seat2!==LDEF.seat2;Object.assign(LS,LDEF,{swap:LDEF.swap.slice()});layoutChanged(reseat)});
+$('#layoutReset').addEventListener('click',()=>{const reseat=LS.seat2!==LDEF.seat2;Object.assign(LS,LDEF,{swap:LDEF.swap.slice(),custom:{}});layoutChanged(reseat)});
+function setEdit(on){G.edit=on;edits.clear();$('#editbar').classList.toggle('hide',!on);$('#layout').classList.toggle('hide',on);if(!on)renderLayout()}
+$('#layoutEdit').addEventListener('click',()=>setEdit(true));
+$('#editDone').addEventListener('click',()=>setEdit(false));
+$('#editReset').addEventListener('click',()=>{for(const p of G.players)delete LS.custom[editKey(p)];saveLayout();layoutControls()});
 $('#layoutDone').addEventListener('click',closeLayout);
 $('#layoutMenu').addEventListener('click',()=>openLayout('menu'));
 $('#layoutPause').addEventListener('click',()=>openLayout('pause'));

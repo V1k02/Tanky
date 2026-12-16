@@ -7,7 +7,7 @@ A 2D tank battle for 2–4 players sharing one iPad. Single file, no build step:
 - Drag on your round pad to drive. Tanks have momentum: they accelerate, brake and drift. Pull the stick backwards to reverse.
 - Drag the fire button to aim the turret separately (a dotted line shows the ricochet path), let go to shoot. A tap fires straight ahead.
 - 5 shells per load. When the gun is empty it must reload (about 2 s); a partly used gun slowly tops up while you hold fire.
-- Shells ricochet off walls twice and can hit you on the rebound.
+- Shells ricochet off walls twice and bounce off each other, and can hit you on the rebound.
 - Surfaces: ice is slippery, mud is slow and grippy, water stops tanks but shells fly over it.
 - 12 arenas: Dunes, Courtyard, Fortress, Maze, Ruins, Frozen Lake, Mud Flats, Oasis, Ice Rink, Swamp, Glacier, Crossfire.
 - Shoot crates for power-ups: shield, repair, triple shot, rapid fire (faster shooting and reloading).
@@ -22,6 +22,8 @@ Open **Controls layout** from the main menu or the pause menu to change:
 - Joystick that follows your finger, or one fixed in place
 - 2-player seating: short ends or long sides
 - Fire button on the right or left hand, per player
+
+Tap **Drag controls to arrange them** to move any joystick, fire button or score badge anywhere on screen (several people can drag at once); **Reset positions** puts them back.
 
 Settings are saved on the device and preview live on the board behind the panel.
 

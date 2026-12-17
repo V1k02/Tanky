@@ -8,15 +8,18 @@ A 2D tank battle for 1–4 players: alone against computer tanks, 2–4 players 
 The home screen has three big buttons, **Solo vs bots** (you against computer tanks), **Local battle** (everyone around one iPad) and **Online battle** (each player on their own device), plus **Garage**, **Challenges** and **Settings**. Your coin balance is in the top-right corner, and tanks roam the arena behind the menu while gentle music plays.
 
 ## Game modes
-Every setup screen (solo, local and the online room) lets you pick a goal, and separately switch **Teams 2v2** on or off. Teams works with any goal, so you can play Battle or King of the Hill either free-for-all or 2v2.
+Every setup screen (solo, local and the online room) lets you pick a goal, and separately switch **Teams 2v2** on or off. Teams works with any goal, so you can play Battle, King of the Hill or Coin Rush either free-for-all or 2v2. Capture the Flag is always played in teams.
 
 Goals:
 - **Battle:** last tank (or team) standing wins the round.
 - **King of the Hill:** a hill (a dashed circle with a flag) sits on the open patch nearest the middle. Hold it on your own for 10 seconds in total to win the round; while two or more tanks are on it, nobody scores. Coloured rings around the hill show each player's progress. Destroyed tanks come back in their corner after 4 seconds. If nobody makes it in 90 seconds, the tank with the most hill time wins the round.
+- **Capture the Flag** (always 2v2): each team has a base with its flag at its own end — orange for Red & Gold on the left, blue for Blue & Mint on the right. Drive over the enemy flag to grab it (you also get a shield that blocks one hit), then bring it to your own base to win the round. If the carrier is destroyed, the flag drops where it was carried. After 8 seconds it goes home, unless an enemy grabs it again first. Destroyed tanks come back after 6 seconds. If nobody captures in 2 minutes, the round is a draw.
+- **Coin Rush:** coins pop up around the arena (sometimes a big one worth 3). The first to collect 10 wins the round; in Teams 2v2 a team needs 15 together. A destroyed tank drops half its coins around the wreck for anyone to grab, then comes back after 4 seconds. Each tank shows its coins underneath it. In solo and online games the scoreboard has a progress bar; in local games it sits by each player's name. After 90 seconds, whoever has the most coins wins the round. These coins only count for the round; they are not Garage coins.
 
 The **Teams 2v2** switch:
 - Red & Gold play against Blue & Mint, always with 4 tanks. Teammates start side by side and wear a matching ring (orange or blue). Their shells pass through each other, and both teammates score when their team wins.
-- In Solo, you and Bolt play against Rusty and Sprocket. Online, empty seats are filled with bots. In a local game, switching it on sets 4 players, and choosing fewer players switches it off.
+- In Solo, you and Bolt play against Rusty and Sprocket. Online, empty seats are filled with bots. In a local game, switching it on (or picking Capture the Flag) sets 4 players. Choosing fewer players switches it off, and Capture the Flag changes to Battle.
+- In Coin Rush, teammates' coins add up towards the team's 15.
 - In King of the Hill, teammates share one timer. It runs while one or both of you are on the hill and no enemy is. The hill and its rings turn your team's colour, and destroyed tanks come back next to their teammate's start.
 
 ## Solo vs bots
@@ -41,7 +44,7 @@ Every setup screen (solo, local and the online room) has a **Modifiers** bar. It
 Active modifiers are shown under the arena name at the start of each round. Online, the room creator picks them and everyone else sees the choice live. Your last choice is remembered.
 
 ## Daily and weekly challenges
-Tap **Challenges** on the home screen. There are 3 daily challenges (new every midnight) and 3 weekly ones (new every Monday), such as "Destroy 8 tanks", "Hold the hill for 30 seconds" or "Win 3 matches against Hard bots". Progress comes from solo and online battles. When one is done you'll see "Challenge complete!" in the game, a red badge appears on the Challenges button, and you tap **Claim** to collect its coins (30–50 for daily, 150–300 for weekly).
+Tap **Challenges** on the home screen. There are 3 daily challenges (new every midnight) and 3 weekly ones (new every Monday), such as "Destroy 8 tanks", "Hold the hill for 30 seconds", "Capture 2 flags", "Collect 25 coins in Coin Rush" or "Win 3 matches against Hard bots". Progress comes from solo and online battles. When one is done you'll see "Challenge complete!" in the game, a red badge appears on the Challenges button, and you tap **Claim** to collect its coins (30–50 for daily, 150–300 for weekly).
 
 ## Settings
 **Settings** (home screen, or the pause menu during a match) has volume sliders for **Music** and **Sound effects**, and opens the **Controls layout**. The music is a light loop that only plays on the menus. Everything is saved on the device.

@@ -174,7 +174,8 @@ button.chip{cursor:pointer}
 .chip em{font-style:normal;font-size:12px;font-weight:800;color:var(--gold);background:rgba(0,0,0,.25);border-radius:8px;padding:1px 8px;margin-top:3px}
 /* game modes */
 .gmbox{margin:12px 0 4px}
-.gmodes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gmodes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.gmodes .gtm{grid-column:1/-1}
+.gtm.lock{pointer-events:none;opacity:.7}.gtm small{font-family:Nunito,system-ui,sans-serif;font-weight:700;font-size:13px;opacity:.8;margin-left:2px}
 .gtm{display:flex;align-items:center;justify-content:center;gap:10px;background:rgba(0,0,0,.18);box-shadow:inset 0 0 0 2px rgba(255,215,150,.18)}
 .sw{position:relative;flex:none;width:36px;height:22px;border-radius:11px;background:rgba(255,255,255,.18);transition:background .15s}
 .sw::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#e9d6b6;transition:transform .15s}
@@ -458,22 +459,28 @@ const winPrize=n=>50+25*Math.max(0,n-2);
 const SOLOPRIZE={easy:[10,15,20],normal:[25,35,45],hard:[50,70,90]};
 const soloPrize=(d,b)=>(SOLOPRIZE[d]||SOLOPRIZE.normal)[clamp(b|0,1,3)-1];
 /* game modes: a goal (Battle, King of the Hill, ...) that can be played alone or in teams of two.
-   A mode is written as the goal plus '+teams' when teams are on: 'ffa', 'koth', 'ffa+teams', 'koth+teams' */
+   A mode is written as the goal plus '+teams' when teams are on: 'ffa', 'koth', 'ffa+teams', 'koth+teams', ...
+   A goal with teams:true is only played in teams (Capture the Flag). Any goal but Battle brings destroyed tanks back. */
 const GOALS=[
   {id:'ffa',name:'Battle',d:'Last tank standing wins the round.',dt:'Last team standing wins the round.'},
   {id:'koth',name:'King of the Hill',d:'Hold the hill on your own for 10 seconds in total to win the round; after 90 seconds the most hill time wins. Destroyed tanks come back after 4 seconds.',
-   dt:'Your team scores while you are on the hill and no enemy is: 10 seconds in total wins the round; after 90 seconds the most hill time wins. Destroyed tanks come back after 4 seconds.'}];
-function parseMode(m){const [g,t,x]=String(m||'').split('+');return{goal:GOALS.some(o=>o.id===g)?g:'ffa',teams:t==='teams'&&x===undefined}}
-const mkMode=(g,t)=>g+(t?'+teams':'');
+   dt:'Your team scores while you are on the hill and no enemy is: 10 seconds in total wins the round; after 90 seconds the most hill time wins. Destroyed tanks come back after 4 seconds.'},
+  {id:'ctf',name:'Capture the Flag',teams:true,
+   dt:'Grab the enemy flag and bring it to your own base to win the round. A destroyed carrier drops the flag, and it goes home after 8 seconds unless an enemy grabs it again. Destroyed tanks come back after 6 seconds; after 2 minutes without a capture the round is a draw.'},
+  {id:'coins',name:'Coin Rush',d:'Coins pop up around the arena. Collect 10 to win the round; after 90 seconds the most coins wins. Destroyed tanks drop half their coins and come back after 4 seconds.',
+   dt:'Coins pop up around the arena. Your team needs 15 coins together to win the round; after 90 seconds the most coins wins. Destroyed tanks drop half their coins and come back after 4 seconds.'}];
+const GOAL=id=>GOALS.find(o=>o.id===id)||GOALS[0];
+function parseMode(m){const [g,t,x]=String(m||'').split('+'),goal=GOALS.some(o=>o.id===g)?g:'ffa';return{goal,teams:!!GOAL(goal).teams||t==='teams'&&x===undefined}}
+const mkMode=(g,t)=>g+(t||GOAL(g).teams?'+teams':'');
 const modeOk=v=>typeof v==='string'&&(({goal,teams})=>mkMode(goal,teams))(parseMode(v))===v;
 const MCACHE=new Map(),pm=m=>{let r=MCACHE.get(m);if(!r){r=parseMode(m);MCACHE.set(m,r)}return r};
 /* team rules and hill rules, whichever goal they come with */
-const TM=m=>pm(m).teams,KH=m=>pm(m).goal==='koth';
-function modeName(m){const {goal,teams}=pm(m);return[goal!=='ffa'?GOALS.find(o=>o.id===goal).name:'',teams?'Teams 2v2':''].filter(Boolean).join(' · ')}
-function modeDesc(m){const {goal,teams}=pm(m),g=GOALS.find(o=>o.id===goal);return teams?'Red & Gold against Blue & Mint; shells pass through teammates. '+g.dt:g.d}
+const TM=m=>pm(m).teams,KH=m=>pm(m).goal==='koth',GL=m=>pm(m).goal,RESP=m=>pm(m).goal!=='ffa';
+function modeName(m){const {goal,teams}=pm(m);return[goal!=='ffa'?GOAL(goal).name:'',teams&&!GOAL(goal).teams?'Teams 2v2':''].filter(Boolean).join(' · ')}
+function modeDesc(m){const {goal,teams}=pm(m),g=GOAL(goal);return teams?'Red & Gold against Blue & Mint; shells pass through teammates. '+g.dt:g.d}
 let GMODE=(()=>{try{let v=localStorage.getItem('tanky-gmode');v={teams:'ffa+teams',tkoth:'koth+teams'}[v]||v;return modeOk(v)?v:'ffa'}catch(e){return'ffa'}})();
 function saveMode(){try{localStorage.setItem('tanky-gmode',GMODE)}catch(e){}}
-const HOLD=10,TEAMC=['#ff9440','#45c8ff'];
+const HOLD=10,CAPS=1,RUSH=10,RUSHT=15,TEAMC=['#ff9440','#45c8ff'];
 const team=p=>p.i%2;
 const ally=(a,b)=>TM(G.mode)&&!!a&&!!b&&a!==b&&team(a)===team(b);
 const winners=w=>!w?[]:TM(G.mode)?G.players.filter(q=>team(q)===team(w)):[w];
@@ -484,11 +491,13 @@ const COIN='<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17.5
 const CHD=[
   {id:'d1',k:'kill',n:8,r:40,t:'Destroy 8 tanks'},{id:'d2',k:'round',n:3,r:30,t:'Win 3 rounds'},{id:'d3',k:'win',n:1,r:40,t:'Win a match'},
   {id:'d4',k:'pup',n:5,r:30,t:'Pick up 5 power-ups'},{id:'d5',k:'crate',n:10,r:30,t:'Break 10 crates'},{id:'d6',k:'ric',n:2,r:50,t:'Destroy 2 tanks with ricochet shots'},
-  {id:'d7',k:'hill',n:30,r:40,t:'Hold the hill for 30 seconds'},{id:'d8',k:'play',n:3,r:30,t:'Finish 3 matches'},{id:'d9',k:'modwin',n:1,r:50,t:'Win a match with a modifier on'}];
+  {id:'d7',k:'hill',n:30,r:40,t:'Hold the hill for 30 seconds'},{id:'d8',k:'play',n:3,r:30,t:'Finish 3 matches'},{id:'d9',k:'modwin',n:1,r:50,t:'Win a match with a modifier on'},
+  {id:'d10',k:'cap',n:2,r:40,t:'Capture 2 flags'},{id:'d11',k:'rush',n:25,r:30,t:'Collect 25 coins in Coin Rush'}];
 const CHW=[
   {id:'w1',k:'kill',n:50,r:200,t:'Destroy 50 tanks'},{id:'w2',k:'win',n:10,r:250,t:'Win 10 matches'},{id:'w3',k:'winHard',n:3,r:250,t:'Win 3 matches against Hard bots'},
   {id:'w4',k:'winOnline',n:3,r:300,t:'Win 3 online matches'},{id:'w5',k:'winKoth',n:2,r:200,t:'Win 2 King of the Hill matches'},{id:'w6',k:'winTeams',n:2,r:200,t:'Win 2 Teams 2v2 matches'},
-  {id:'w7',k:'ric',n:10,r:250,t:'Destroy 10 tanks with ricochet shots'},{id:'w8',k:'pup',n:30,r:150,t:'Pick up 30 power-ups'}];
+  {id:'w7',k:'ric',n:10,r:250,t:'Destroy 10 tanks with ricochet shots'},{id:'w8',k:'pup',n:30,r:150,t:'Pick up 30 power-ups'},
+  {id:'w9',k:'winCtf',n:2,r:200,t:'Win 2 Capture the Flag matches'},{id:'w10',k:'winRush',n:2,r:200,t:'Win 2 Coin Rush matches'}];
 const dayKey=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 function weekStart(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-(x.getDay()+6)%7);return x}
 function hashStr(t){let h=2166136261;for(let i=0;i<t.length;i++)h=Math.imul(h^t.charCodeAt(i),16777619);return h>>>0}
@@ -623,6 +632,8 @@ const SFX={
   reload:t=>{noise(t,.05,4000,2000,'highpass',.3);noise(t+.12,.06,3000,1500,'highpass',.35);tone(t+.12,.05,400,300,'square',.06)},
   clink:t=>{tone(t,.09,2300,1500,'triangle',.16);tone(t,.07,3400,2600,'sine',.06)},
   dry:t=>{tone(t,.04,260,200,'square',.08)},
+  coin:t=>{tone(t,.07,1320,1320,'triangle',.16);tone(t+.06,.18,1760,1760,'triangle',.16)},
+  flag:t=>{[392,523,659].forEach((f,i)=>tone(t+i*.07,.16,f,f,'square',.06))},
   win:t=>{[392,523,659,784,1047].forEach((f,i)=>tone(t+i*.1,.25,f,f,'triangle',.2))}};
 function sfx(n){if(!ac||AV.sfx<=0)return;if(n==='ping'){if(ac.currentTime-lastPing<.05)return;lastPing=ac.currentTime}try{SFX[n](ac.currentTime)}catch(e){}}
 
@@ -799,7 +810,7 @@ function teamSpawn(p){return freeSpot(team(p)?W-cw*1.5:cw*1.5,(p.i>>1)?H-rh*3.5:
 /* King of the Hill: everyone starts in a corner, the same distance from the middle */
 function cornerSpawn(p){const k={L:[0,1],R:[1,0],B:[1,1],T:[0,0]}[p.seat]||[0,0];return freeSpot(k[0]?W-cw*1.5:cw*1.5,k[1]?H-rh*1.5:rh*1.5)}
 function resetTank(p){
-  const play=G.state!=='menu',[x,y]=play&&TM(G.mode)?teamSpawn(p):play&&(KH(G.mode)||single()&&G.players.length>2)?cornerSpawn(p):spawnPos(p.seat);
+  const play=G.state!=='menu',[x,y]=play&&TM(G.mode)?teamSpawn(p):play&&(RESP(G.mode)||single()&&G.players.length>2)?cornerSpawn(p):spawnPos(p.seat);
   const a=Math.atan2(H/2-y,W/2-x);
   Object.assign(p,{x,y,a,ta:a,vx:0,vy:0,rev:false,ammo:AMMO,reload:0,idle:0,trickle:0,aimA:null,fireQ:null,kt:0,hp:maxHp(),alive:true,cool:0,shield:0,triple:0,rapid:0,flash:0,recoil:0,tl:0,tr:0,lx:x,ly:y});
   if(p.gone){p.alive=false;p.x=p.y=-999}
@@ -808,6 +819,7 @@ function newRound(){
   G.round++;let li;do{li=Math.random()*MAPS.length|0}while(li===G.layout);G.layout=li;
   G.seed=(Math.random()*1e9)|0;buildMap(li);
   if(KH(G.mode))pickHill();else G.hill=null;G.rt=0;
+  G.flags=GL(G.mode)==='ctf'?placeFlags():null;G.coins=[];G.coinT=1;
   G.bullets=[];G.parts=[];G.pups=[];G.endT=-1;G.result=null;G.count=3;G.goT=0;G.pupT=mod('rain')?1:rand(6,9);
   for(const p of G.players){resetTank(p);p.hold=0;p.respawn=0}
   paintStatic();fx('sfx','beep');
@@ -825,7 +837,7 @@ function startMatch(){
   newRound();
 }
 function toMenu(scr){
-  G.solo=scr==='#solo';G.mods=null;G.mode='ffa';G.hill=null;
+  G.solo=scr==='#solo';G.mods=null;G.mode='ffa';G.hill=null;G.flags=null;G.coins=[];
   G.state='menu';G.count=0;G.goT=0;G.result=null;G.reseat=false;G.bullets=[];G.pups=[];G.parts=[];G.preview=false;resize();
   makePlayers(4);for(const p of G.players)resetTank(p);
   showScreen(scr||'#home');
@@ -842,10 +854,15 @@ function pickHill(){let best=null,bs=1e9;
   crates=crates.filter(k=>!(k.r>=r-1&&k.r<=r&&k.c>=c-1&&k.c<=c));
   G.hill={x:c*cw,y:r*rh,r:Math.min(cw,rh)*1.2,owner:-1,contested:false};
 }
-function kothUpdate(dt){
+/* every goal but Battle: destroyed tanks come back after 4 seconds, keeping their hill time, captures or coins */
+function goalUpdate(dt){
   for(const p of G.players)if(!p.alive&&!p.gone&&p.respawn>0){p.respawn-=dt;if(p.respawn<=0){const h=p.hold;resetTank(p);p.hold=h;p.shield=2;fx('spawn',p.x,p.y)}}
-  const h=G.hill;if(!h||G.count>0||G.result)return;
+  if(G.count>0||G.result)return;
   G.rt=(G.rt||0)+dt;
+  const g=GL(G.mode);if(g==='koth')kothUpdate(dt);else if(g==='ctf')ctfUpdate(dt);else if(g==='coins')rushUpdate(dt);
+}
+function kothUpdate(dt){
+  const h=G.hill;if(!h)return;
   if(G.rt>90){const best=G.players.filter(p=>!p.gone).sort((a,b)=>b.hold-a.hold)[0];if(best&&best.hold>0){roundWon(best);return}}
   const on=G.players.filter(p=>p.alive&&Math.hypot(p.x-h.x,p.y-h.y)<h.r);
   if(TM(G.mode)){/* 2v2: a team scores while only its own tanks are on the hill; teammates share one timer */
@@ -858,6 +875,60 @@ function kothUpdate(dt){
   if(on.length===1){const p=on[0],b=Math.floor(p.hold);p.hold+=dt;if(Math.floor(p.hold)>b)st(p,'hill');
     if(p.hold>=HOLD){p.hold=HOLD;roundWon(p)}}
 }
+/* Capture the Flag: each team's flag stands on a base at its own end (Red & Gold on the left, Blue & Mint on the right).
+   A flag is at home (st 0), carried (st 1, c = carrier) or lying where its carrier was destroyed (st 2, back home after 8 s unless an enemy grabs it again) */
+function baseCell(left){let best=null,bs=1e9;
+  for(let r=1;r<ROWS-1;r++)for(let k=0;k<4;k++){const c=left?k:COLS-1-k,t=grid[r][c];if(t==='#'||t==='~')continue;
+    const sc=Math.abs(r+.5-ROWS/2)+Math.abs(k-1)*1.5+(t==='c'?1:0);if(sc<bs){bs=sc;best={c,r}}}
+  return best||{c:left?1:COLS-2,r:ROWS/2|0}}
+function placeFlags(){return[0,1].map(t=>{const {c,r}=baseCell(t===0);
+  if(grid[r][c]==='c'||grid[r][c]==='#'){grid[r][c]='.';crates=crates.filter(k=>!(k.r===r&&k.c===c));walls=walls.filter(w=>!(w.r===r&&w.c===c))}
+  const x=(c+.5)*cw,y=(r+.5)*rh;return{t,hx:x,hy:y,x,y,st:0,c:-1,drop:0}})}
+const teamCaps=t=>{const q=G.players.find(p=>team(p)===t);return q?q.hold|0:0};
+function flagHome(f){f.st=0;f.c=-1;f.drop=0;f.x=f.hx;f.y=f.hy}
+function ctfUpdate(dt){
+  const F=G.flags;if(!F)return;
+  for(const f of F){if(G.result)return;
+    if(f.st===1){const p=G.players[f.c];
+      if(!p||!p.alive){f.st=2;f.c=-1;f.drop=8;fx('flag',0,f.x,f.y,f.t);continue}
+      f.x=p.x;f.y=p.y;const own=F[team(p)];
+      if(Math.hypot(p.x-own.hx,p.y-own.hy)<46){
+        flagHome(f);const mem=G.players.filter(q=>team(q)===team(p));for(const q of mem)q.hold=(q.hold|0)+1;
+        st(p,'cap');fx('flag',3,own.hx,own.hy,team(p));if(mem[0].hold>=CAPS)roundWon(p)}
+      continue}
+    for(const p of G.players){if(!p.alive||p.gone||Math.hypot(p.x-f.x,p.y-f.y)>TR+20)continue;
+      if(team(p)!==f.t){f.st=1;f.c=p.i;p.shield=Math.max(p.shield,3);fx('flag',1,f.x,f.y,f.t);break}
+}
+    if(f.st===2&&(f.drop-=dt)<=0){flagHome(f);fx('flag',2,f.hx,f.hy,f.t)}}
+  if(G.rt>120&&!G.result){const a=teamCaps(0),b=teamCaps(1);roundWon(a===b?null:G.players.find(p=>team(p)===(a>b?0:1)))}
+}
+/* Coin Rush: coins pop up on open ground; a destroyed tank drops half its coins around the wreck */
+function openSpot(avoid){
+  for(let tries=0;tries<40;tries++){const c=1+(Math.random()*(COLS-2)|0),r=1+(Math.random()*(ROWS-2)|0);
+    if(!'.im'.includes(grid[r][c]))continue;const px=(c+.5)*cw,py=(r+.5)*rh;
+    if(G.players.some(p=>p.alive&&Math.hypot(p.x-px,p.y-py)<130)||avoid.some(u=>Math.hypot(u.x-px,u.y-py)<90))continue;
+    return[px,py]}
+  return null}
+function dropSpot(x,y){for(let k=0;k<14;k++){const a=rand(0,6.28),d=rand(30,85),px=x+Math.cos(a)*d,py=y+Math.sin(a)*d;
+  if(px>24&&px<W-24&&py>24&&py<H-24&&'.im'.includes(cellAt(px,py))&&!pointInSolid(px,py))return[px,py]}return[x,y]}
+const rushTarget=()=>TM(G.mode)?RUSHT:RUSH;
+const rushScore=p=>TM(G.mode)?G.players.reduce((s,q)=>s+(team(q)===team(p)?q.hold|0:0),0):p.hold|0;
+function addCoin(x,y,v,ox,oy){G.coins.push({id:G.cid=(G.cid||0)+1&65535,x,y,v,ox:ox??x,oy:oy??y,t:0,ph:rand(0,6)})}
+function dropCoins(p){const n=Math.ceil((p.hold|0)/2);if(n<=0)return;p.hold=(p.hold|0)-n;
+  for(let i=0;i<n;i++){const [x,y]=dropSpot(p.x,p.y);addCoin(x,y,1,p.x,p.y)}}
+function rushUpdate(dt){
+  G.coinT-=dt;
+  if(G.coinT<=0){G.coinT=rand(.9,1.6);
+    if(G.coins.length<7){const sp=openSpot(G.pups.concat(G.coins));if(sp)addCoin(sp[0],sp[1],Math.random()<.12?3:1)}}
+  for(const c of G.coins){c.t+=dt;if(c.t<.45||G.result)continue;
+    for(const p of G.players){if(!p.alive||Math.hypot(p.x-c.x,p.y-c.y)>TR+15)continue;
+      c.gone=true;p.hold=(p.hold|0)+c.v;fx('coin',c.x,c.y,p.i,c.v);st(p,'rush',c.v);
+      if(rushScore(p)>=rushTarget())roundWon(p);
+      break}}
+  G.coins=G.coins.filter(c=>!c.gone);
+  if(G.rt>90&&!G.result){const sides=TM(G.mode)?[0,1].map(t=>G.players.find(q=>team(q)===t)).filter(Boolean):G.players.filter(q=>!q.gone);
+    sides.sort((a,b)=>rushScore(b)-rushScore(a));if(sides.length&&(sides.length<2||rushScore(sides[0])>rushScore(sides[1])))roundWon(sides[0])}
+}
 /* a round is won: points for the winner (both teammates in Teams), and the match may be over */
 function roundWon(w){
   const ws=winners(w);for(const p of ws){p.score++;st(p,'round')}
@@ -866,7 +937,7 @@ function roundWon(w){
     for(const p of G.players)st(p,'play');
     const bots=G.players.some(p=>p.isBot);
     for(const p of ws){st(p,'win');if(NET.role)st(p,'winOnline');if(bots&&G.diff==='hard')st(p,'winHard');
-      if(KH(G.mode))st(p,'winKoth');if(TM(G.mode))st(p,'winTeams');if(G.mods&&G.mods.size)st(p,'modwin')}}
+      if(KH(G.mode))st(p,'winKoth');if(GL(G.mode)==='ctf')st(p,'winCtf');if(GL(G.mode)==='coins')st(p,'winRush');if(TM(G.mode))st(p,'winTeams');if(G.mods&&G.mods.size)st(p,'modwin')}}
   else fx('sfx','pick');
 }
 /* challenge progress: counted on the device of the player it belongs to (solo and online only) */
@@ -1102,19 +1173,14 @@ function hitTank(p,b){
 function killTank(p,b){
   p.alive=false;fx('kill',p.i,p.x,p.y);
   if(b&&b.o&&b.o!==p&&!ally(b.o,p)){st(b.o,'kill');if(b.b>0)st(b.o,'ric')}
-  if(KH(G.mode))p.respawn=4;
+  if(RESP(G.mode))p.respawn=GL(G.mode)==='ctf'?6:4;
+  if(GL(G.mode)==='coins'&&G.state==='play')dropCoins(p);
   for(const q of G.players){if(!q.alive)continue;const dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy);if(d<150&&d>0){const k=330*(1-d/150);q.vx+=dx/d*k;q.vy+=dy/d*k}}
 }
 
 /* ---------- power-ups ---------- */
 function spawnPup(x,y){
-  if(x==null){
-    for(let tries=0;tries<40;tries++){const c=1+(Math.random()*14|0),r=1+(Math.random()*10|0);
-      if(!'.im'.includes(grid[r][c]))continue;const px=(c+.5)*cw,py=(r+.5)*rh;
-      if(G.players.some(p=>p.alive&&Math.hypot(p.x-px,p.y-py)<130)||G.pups.some(u=>Math.hypot(u.x-px,u.y-py)<90))continue;
-      x=px;y=py;break}
-    if(x==null)return;
-  }
+  if(x==null){const sp=openSpot(G.pups.concat(G.coins||[]));if(!sp)return;[x,y]=sp}
   G.pups.push({x,y,type:PTYPES[Math.random()*PTYPES.length|0],t:14,ph:rand(0,6)});
 }
 function updatePups(dt){
@@ -1164,6 +1230,10 @@ const FX={
     dec.fillStyle=g;dec.fillRect(x-60,y-60,120,120)},
   pick:(x,y,t,px,py)=>{const P=PUPS[t];if(!P)return;sfx('pick');part({type:'ring',x,y,size:14,grow:140,life:.35,color:P.c});
     part({type:'text',x:px,y:py-40,vy:-40,life:1.2,text:P.label,color:P.c,drag:1})},
+  coin:(x,y,i,v)=>{sfx('coin');sparks(x,y,6,'#ffd54a');part({type:'text',x,y:y-26,vy:-40,life:.9,text:'+'+(v|0),color:'#ffd54a',drag:1})},
+  flag:(k,x,y,t)=>{const col=TEAMC[t]||'#fff3c4';sfx(['clink','flag','shield','win'][k]||'pick');
+    part({type:'ring',x,y,size:14,grow:k===3?260:150,life:k===3?.6:.4,color:col});if(k===3)sparks(x,y,20,col);
+    part({type:'text',x,y:y-44,vy:-30,life:1.6,text:['Flag dropped','Flag taken!','Flag returned','Captured!'][k]||'',color:col,drag:1})},
   spawn:(x,y)=>{sfx('shield');part({type:'ring',x,y,size:10,grow:160,life:.45,color:'#fff3c4'})},
   st:(i,k,n)=>{if(single()&&i===meI()&&typeof k==='string')addStat(k,clamp(+n||1,1,100))}
 };
@@ -1186,7 +1256,7 @@ function update(dt){
     updateBullets(dt);updatePups(dt);
     for(const c of crates)c.hit=Math.max(0,c.hit-dt);
     if(G.state==='play'){
-      if(KH(G.mode))kothUpdate(dt);
+      if(RESP(G.mode))goalUpdate(dt);
       else{
         const alive=G.players.filter(p=>p.alive),sides=TM(G.mode)?new Set(alive.map(team)).size:alive.length;
         if(sides<=1&&G.endT<0&&!G.result)G.endT=1.4;
@@ -1284,6 +1354,9 @@ function drawTankFx(g,p){
     g.fillStyle='rgba(40,25,10,.45)';rr(g,x-1,y-1,12,7,3);g.fill();
     g.fillStyle=i<p.hp?p.col.c:'rgba(255,255,255,.25)';rr(g,x,y,10,5,2.5);g.fill()}
   for(let i=0;i<AMMO;i++){g.fillStyle=i<p.ammo?'#fff3d0':'rgba(60,35,10,.35)';circ(g,p.x-14+i*7,p.y-30,2.4);g.fill()}
+  if(GL(G.mode)==='coins'&&p.hold>0){const t=String(p.hold|0);g.font='16px "Lilita One",system-ui';const tw=g.measureText(t).width;
+    g.fillStyle='rgba(40,25,10,.55)';rr(g,p.x-tw/2-17,p.y+31,tw+26,20,10);g.fill();coinGfx(g,p.x-tw/2-6,p.y+41,6,0);
+    g.fillStyle='#ffd54a';g.textAlign='left';g.textBaseline='middle';g.fillText(t,p.x-tw/2+3,p.y+42)}
   g.restore();
   if(p.reload>0){g.strokeStyle='rgba(255,250,230,.9)';g.lineWidth=3;g.lineCap='round';g.beginPath();
     g.arc(p.x,p.y,26,-Math.PI/2,-Math.PI/2+Math.PI*2*(1-p.reload/RELOAD));g.stroke()}
@@ -1304,6 +1377,34 @@ function drawHill(g){
     if(p.hold>0){g.strokeStyle=tk?TEAMC[team(p)]:p.col.c;g.beginPath();g.arc(h.x,h.y,rr,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.min(1,p.hold/HOLD));g.stroke()}
     rr+=7}
 }
+/* Capture the Flag: bases, flags on their poles, and flags riding on their carriers */
+function flagGfx(g,x,y,col,ph,dx,dy){g.save();g.translate(x,y);if(PORT)g.rotate(PROT());g.translate(dx||0,dy||0);
+  g.fillStyle='rgba(40,25,10,.3)';g.beginPath();g.ellipse(3,13,7,3,0,0,7);g.fill();
+  g.strokeStyle='#5b4632';g.lineWidth=3;g.lineCap='round';g.beginPath();g.moveTo(0,12);g.lineTo(0,-24);g.stroke();
+  const w=Math.sin(G.time*7+ph)*3;g.fillStyle=col;g.beginPath();g.moveTo(1,-24);g.quadraticCurveTo(11,-27+w,21,-17+w*.5);g.quadraticCurveTo(11,-13+w,1,-9);g.closePath();g.fill();
+  g.strokeStyle='rgba(40,25,10,.45)';g.lineWidth=1.5;g.stroke();g.restore()}
+function drawBases(g){
+  for(const f of G.flags){const col=TEAMC[f.t];
+    g.fillStyle=col;g.globalAlpha=.18;circ(g,f.hx,f.hy,42);g.fill();g.globalAlpha=.85;g.strokeStyle=col;g.lineWidth=3.5;g.setLineDash([10,8]);g.lineDashOffset=-G.time*14;
+    circ(g,f.hx,f.hy,42);g.stroke();g.setLineDash([]);g.lineDashOffset=0;g.globalAlpha=1;
+    if(f.st===1)continue;
+    if(f.st===2){g.strokeStyle='rgba(255,250,230,.85)';g.lineWidth=3;g.beginPath();g.arc(f.x,f.y,24,-Math.PI/2,-Math.PI/2+Math.PI*2*clamp(f.drop/8,0,1));g.stroke()}
+    flagGfx(g,f.x,f.y,col,f.t*2)}}
+function drawCarried(g){
+  for(const f of G.flags){if(f.st!==1)continue;const p=G.players[f.c];if(!p||!p.alive)continue;
+    g.strokeStyle=TEAMC[f.t];g.lineWidth=3;g.setLineDash([6,6]);g.lineDashOffset=G.time*20;circ(g,p.x,p.y,37);g.stroke();g.setLineDash([]);g.lineDashOffset=0;
+    flagGfx(g,p.x,p.y,TEAMC[f.t],f.t*2,18,-6)}}
+/* Coin Rush: coins spin on the ground; dropped ones fly out of the wreck first */
+function coinGfx(g,x,y,r,spin){g.save();g.translate(x,y);g.scale(Math.max(.25,Math.abs(Math.cos(spin))),1);
+  g.fillStyle='#a76a12';circ(g,0,2,r);g.fill();g.fillStyle='#ffc53d';circ(g,0,0,r);g.fill();
+  g.strokeStyle='#e8960f';g.lineWidth=r>10?2.5:2;circ(g,0,0,r*.68);g.stroke();
+  g.fillStyle='rgba(255,255,255,.55)';circ(g,-r*.35,-r*.4,r*.25);g.fill();g.restore()}
+function drawCoin(g,c){const k=clamp(c.t/.45,0,1),e=1-(1-k)**2,x=c.ox+(c.x-c.ox)*e,y=c.oy+(c.y-c.oy)*e-Math.sin(k*Math.PI)*34,r=c.v>1?16:12;
+  g.fillStyle='rgba(70,40,10,.25)';g.beginPath();g.ellipse(c.ox+(c.x-c.ox)*e+2,c.oy+(c.y-c.oy)*e+r+2,r,r*.4,0,0,7);g.fill();
+  coinGfx(g,x,y-(k>=1?Math.sin(G.time*3+c.ph)*2:0),r,G.time*2.4+c.ph);
+  if(c.v>1){g.save();g.translate(x,y);if(PORT)g.rotate(PROT());g.font='17px "Lilita One",system-ui';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#7a4a08';g.fillText(c.v,0,1);g.restore()}}
+/* how far a player (or their team) is towards winning the round in Coin Rush */
+function goalProg(p){return GL(G.mode)==='coins'?[rushScore(p),rushTarget()]:null}
 function drawCrate(g,c){
   const {x,y,w,h}=c;
   g.fillStyle='rgba(80,45,15,.28)';g.fillRect(x+6,y+8,w,h);
@@ -1399,11 +1500,15 @@ function drawControls(g){
     g.globalAlpha=1;
     const si=seatInfo(p.ui);
     g.save();g.translate(p.cs.x,p.cs.y);g.rotate(si.rot);if(single())g.globalAlpha=0;
-    if(!single()){g.globalAlpha=a;g.fillStyle='rgba(38,24,12,.6)';rr(g,-72,-28,144,56,22);g.fill()}
+    const pr=!single()&&G.state!=='menu'&&goalProg(p);
+    if(!single()){g.globalAlpha=a;g.fillStyle='rgba(38,24,12,.6)';if(pr)rr(g,-72,-50,144,78,22);else rr(g,-72,-28,144,56,22);g.fill()}
     g.textAlign='center';g.textBaseline='alphabetic';g.font='22px "Lilita One",system-ui';g.fillStyle=c.lt;g.fillText(pname(p),0,-2);
     const n=G.target,sp=Math.min(15,120/n);
     for(let i=0;i<n;i++){const x=-(n-1)*sp/2+i*sp;circ(g,x,13,5);
       if(i<p.score){g.fillStyle=c.c;g.fill();g.strokeStyle=c.lt;g.lineWidth=1.5;g.stroke()}else{g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=1.5;g.stroke()}}
+    if(pr){g.fillStyle='rgba(255,255,255,.18)';rr(g,-56,-38,76,8,4);g.fill();g.fillStyle=TM(G.mode)?TEAMC[team(p)]:c.c;
+      if(pr[0]>0){rr(g,-56,-38,Math.max(8,76*Math.min(1,pr[0]/pr[1])),8,4);g.fill()}
+      g.font='16px "Lilita One",system-ui';g.textAlign='left';g.textBaseline='middle';g.fillStyle='#ffd54a';g.fillText(pr[0]+'/'+pr[1],26,-33)}
     g.globalAlpha=1;g.restore();
     g.save();g.translate(si.ax,si.ay);g.rotate(si.rot);
     const m=seatMessage(p);
@@ -1427,6 +1532,8 @@ function drawScoreboard(g,x0,x1){
     const sc=p.gone?'left':String(p.score),sw=g.measureText(sc).width;
     let nm=pname(p);while(nm.length>1&&g.measureText(nm).width>w-nx-sx-sw-12)nm=nm.slice(0,-1);
     g.fillText(nm,x+nx,26);g.textAlign='right';g.fillStyle='#fff6e2';g.fillText(sc,x+w-sx,26);g.textAlign='left';
+    const pr=!p.gone&&goalProg(p);if(pr){const bw=w-36;g.fillStyle='rgba(38,24,12,.62)';rr(g,x+18,45,bw,7,3.5);g.fill();
+      g.fillStyle=TM(G.mode)?TEAMC[team(p)]:p.col.c;if(pr[0]>0){rr(g,x+18,45,Math.max(7,bw*Math.min(1,pr[0]/pr[1])),7,3.5);g.fill()}}
     x+=w}
   g.globalAlpha=1;
 }
@@ -1441,6 +1548,8 @@ function drawNight(sx,sy){
   const light=(x,y,r)=>{const gr=g.createRadialGradient(x,y,r*.3,x,y,r);gr.addColorStop(0,'#000');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;circ(g,x,y,r);g.fill()};
   if(dark){/* one player per screen: only the area around your own tank is visible; once you are out, watch the survivors */
     if(KH(G.mode)&&G.hill)light(G.hill.x,G.hill.y,G.hill.r+45);
+    if(G.flags)for(const f of G.flags){light(f.hx,f.hy,75);if(f.st!==0)light(f.x,f.y,80)}
+    if(G.coins)for(const c of G.coins)light(c.x,c.y,38);
     if(me&&me.alive&&!me.gone){light(me.x,me.y,NIGHTR*1.25);light(me.x,me.y,NIGHTR)}
     if(me&&TM(G.mode))for(const q of G.players)if(q.alive&&ally(q,me))light(q.x,q.y,NIGHTR*.75);
     else for(const p of G.players)if(p.alive)light(p.x,p.y,150);
@@ -1463,13 +1572,16 @@ function draw(){
     const x=w.x+((ph*9+i*23)%(cw-24))+12,y=w.y+((ph*13+i*31)%(rh-20))+10;ctx.globalAlpha=al;ctx.beginPath();ctx.moveTo(x-6,y);ctx.lineTo(x+6,y);ctx.stroke()}}
   ctx.globalAlpha=1;
   if(KH(G.mode)&&G.hill&&G.state!=='menu')drawHill(ctx);
+  if(G.flags&&G.state!=='menu')drawBases(ctx);
   for(const u of G.pups)drawPup(ctx,u);
+  if(G.coins)for(const c of G.coins)drawCoin(ctx,c);
   for(const p of G.players)if(!p.alive&&!p.gone)drawTank(ctx,p);
   for(const c of crates)drawCrate(ctx,c);
   viewT(ctx,1,sx,sy);ctx.drawImage(wallCv,0,0);viewT(ctx,K,sx,sy);
   drawParts(ctx,false);
   if(TM(G.mode)&&G.state!=='menu')for(const p of G.players)if(p.alive){ctx.strokeStyle=TEAMC[team(p)];ctx.globalAlpha=.85;ctx.lineWidth=3.5;circ(ctx,p.x,p.y,31);ctx.stroke();ctx.globalAlpha=1}
   for(const p of G.players)if(p.alive)drawTank(ctx,p);
+  if(G.flags&&G.state!=='menu')drawCarried(ctx);
   if(G.state!=='menu')for(const p of G.players)if(p.alive)drawTankFx(ctx,p);
   drawBullets(ctx);
   drawParts(ctx,true);
@@ -1544,17 +1656,30 @@ function findPath(c0,r0,c1,r1){const N=COLS*ROWS,s=r0*COLS+c0,g=r1*COLS+c1;
   if(g!==s&&prev[g]<0)return[];const out=[];for(let v=g;v!==s&&v>=0;v=prev[v])out.push(v);return out.reverse()}
 function newBot(diff){return{diff,think:0,fireT:1+Math.random(),pathT:0,path:[],goal:-1,dodgeT:0,dv:null,strafeT:0,side:1,back:0,bv:null,stuck:0,
   seen:0,err:0,bankT:0,bankA:null,shot:null,crate:null,los:false,dz:new Map(),mem:null,wg:null,wgT:0,hx:rand(-22,22),hy:rand(-22,22)}}
+/* where the game's goal sends a bot: the hill, the best coin, or a flag (urgent ones are not worth stopping to fight for) */
+function botObj(p){const g=GL(G.mode),B=p.bot;
+  if(g==='koth'&&G.hill)return{x:G.hill.x+B.hx,y:G.hill.y+B.hy,cx:G.hill.x,cy:G.hill.y,r:G.hill.r,stay:true};
+  if(g==='coins'){let bc=null,bd=1e9;for(const c of G.coins){const e=Math.hypot(c.x-p.x,c.y-p.y)-(c.v>1?140:0);if(e<bd){bd=e;bc=c}}
+    return bc?{x:bc.x,y:bc.y,r:30}:null}
+  if(g==='ctf'&&G.flags){const my=G.flags[team(p)],en=G.flags[1-team(p)];
+    if(en.c===p.i)return{x:my.hx,y:my.hy,r:30,urgent:true};
+    if(my.st===2)return{x:my.x,y:my.y,r:60,stay:true};
+    if(my.st===1){const q=G.players[my.c];if(q)return{x:q.x,y:q.y,r:30}}
+    if(en.st===1){const q=G.players[en.c];if(q)return{x:q.x,y:q.y,r:30}}
+    if((p.i>>1)&&G.players.some(q=>q.alive&&!ally(p,q)&&q!==p&&Math.hypot(q.x-my.hx,q.y-my.hy)<260))return{x:my.hx,y:my.hy,r:30};
+    return{x:en.x,y:en.y,r:30,urgent:true}}
+  return null}
 function botUpdate(p,dt){
   const B=p.bot,d=DIFF[B.diff]||DIFF.normal,trick=mod('trick'),maxB=mod('bounce')?6:2;
   p.twin=true;p.kt=0;p.fire=false;
   for(const k of ['think','fireT','pathT','dodgeT','strafeT','back','bankT'])B[k]-=dt;
-  const night=mod('night'),sight=night?NIGHTR*1.1:1e9,hill=KH(G.mode)&&G.hill,koth=!!hill;
+  const night=mod('night'),sight=night?NIGHTR*1.1:1e9,ob=botObj(p),koth=!!ob,ox=ob?ob.cx??ob.x:0,oy=ob?ob.cy??ob.y:0;
   let tgt=null,td=1e9,any=false;for(const q of G.players)if(q!==p&&q.alive&&!ally(p,q)){any=true;const e=Math.hypot(q.x-p.x,q.y-p.y);if(e<td&&e<sight){td=e;tgt=q}}
   if(!any&&!koth){p.jx=p.jy=0;p.aimA=null;return}
   /* at night a bot that sees nobody heads to where it last saw someone, or prowls the arena */
   const blind=!tgt;
   if(tgt)B.mem={x:tgt.x,y:tgt.y,t:G.time};
-  else if(koth){tgt={x:hill.x,y:hill.y,vx:0,vy:0};td=Math.max(1,Math.hypot(hill.x-p.x,hill.y-p.y))}
+  else if(koth){tgt={x:ox,y:oy,vx:0,vy:0};td=Math.max(1,Math.hypot(ox-p.x,oy-p.y))}
   else{if(B.mem&&(G.time-B.mem.t>5||Math.hypot(B.mem.x-p.x,B.mem.y-p.y)<50))B.mem=null;
     if(!B.mem&&(!B.wg||B.wgT<=0||Math.hypot(B.wg.x-p.x,B.wg.y-p.y)<50)){B.wgT=rand(4,8);
       for(let k=0;k<40;k++){const c=Math.random()*COLS|0,r=Math.random()*ROWS|0,t=grid[r][c];if(t==='#'||t==='~')continue;B.wg={x:(c+.5)*cw,y:(r+.5)*rh};break}}
@@ -1562,11 +1687,11 @@ function botUpdate(p,dt){
   B.wgT=(B.wgT||0)-dt;
   /* --- route: to a nearby power-up, or to the enemy --- */
   let gx=tgt.x,gy=tgt.y,grab=false;
-  if(d.pups>0){let bu=null,bd=1e9;for(const u of G.pups){const e=Math.hypot(u.x-p.x,u.y-p.y);if(e<bd){bd=e;bu=u}}
+  if(d.pups>0&&!(ob&&ob.urgent)){let bu=null,bd=1e9;for(const u of G.pups){const e=Math.hypot(u.x-p.x,u.y-p.y);if(e<bd){bd=e;bu=u}}
     if(bu&&bd<320*d.pups&&bd<sight&&(blind||bd<td*.8)){gx=bu.x;gy=bu.y;grab=true}}
   let dh=0,onHill=false;
-  if(koth){dh=Math.hypot(hill.x-p.x,hill.y-p.y);onHill=dh<hill.r*.6;
-    if(!grab&&!onHill&&!(B.los&&!blind&&td<170)){gx=hill.x+B.hx;gy=hill.y+B.hy}}
+  if(koth){dh=Math.hypot(ox-p.x,oy-p.y);onHill=!!ob.stay&&dh<ob.r*.6;
+    if(!grab&&!onHill&&(ob.urgent||!(B.los&&!blind&&td<170))){gx=ob.x;gy=ob.y}}
   const gc=(clamp(gy/rh|0,0,ROWS-1))*COLS+clamp(gx/cw|0,0,COLS-1);
   if(B.pathT<=0||B.goal!==gc){B.pathT=.5;B.goal=gc;B.path=findPath(clamp(p.x/cw|0,0,COLS-1),clamp(p.y/rh|0,0,ROWS-1),gc%COLS,gc/COLS|0)}
   while(B.path.length){const v=B.path[0],wx=(v%COLS+.5)*cw,wy=((v/COLS|0)+.5)*rh;if(Math.hypot(wx-p.x,wy-p.y)<28)B.path.shift();else break}
@@ -1591,8 +1716,8 @@ function botUpdate(p,dt){
   if(B.los&&!grab&&td<440&&(!koth||onHill)){const ux=(tgt.x-p.x)/td,uy=(tgt.y-p.y)/td,k=td<210?-1:td>360?.6:0;
     if(B.strafeT<=0){B.strafeT=rand(.8,2.2);B.side=Math.random()<.5?-1:1}
     mx=ux*k-uy*B.side*.9;my=uy*k+ux*B.side*.9;
-    if(koth&&dh>hill.r*.35){mx+=(hill.x-p.x)/dh*1.3;my+=(hill.y-p.y)/dh*1.3}}
-  else if(koth&&onHill&&!grab){mx=hill.x+B.hx-p.x;my=hill.y+B.hy-p.y;slow=true}
+    if(koth&&dh>ob.r*.35){mx+=(ox-p.x)/dh*1.3;my+=(oy-p.y)/dh*1.3}}
+  else if(koth&&onHill&&!grab){mx=ob.x-p.x;my=ob.y-p.y;slow=true}
   else{let wx=gx,wy=gy;
     for(let i=Math.min(B.path.length,6)-1;i>=0;i--){const v=B.path[i],x=(v%COLS+.5)*cw,y=((v/COLS|0)+.5)*rh;
       if(i===0||lineClear(p.x,p.y,x,y)){wx=x;wy=y;break}}
@@ -1659,7 +1784,7 @@ $('#garage').addEventListener('click',e=>{const b=e.target.closest('button');if(
 $('#garageBack').addEventListener('click',()=>{showScreen('#home');renderCoins()});
 function segment(id,cb){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   for(const x of $(id).children)x.classList.toggle('on',x===b);cb(+b.dataset.n)})}
-segment('#pc',n=>{G.n=n;if(n<4&&TM(GMODE)){GMODE=mkMode(pm(GMODE).goal,false);saveMode();renderModes()}renderChips()});
+segment('#pc',n=>{G.n=n;if(n<4&&TM(GMODE)){const g=GL(GMODE);GMODE=mkMode(GOAL(g).teams?'ffa':g,false);saveMode();renderModes()}renderChips()});
 let LOCALT=5;
 segment('#ft',n=>{LOCALT=n});
 function showOver(){
@@ -1729,15 +1854,16 @@ $('#layoutSolo').addEventListener('click',()=>openLayout('solo'));
 function renderModes(){
   for(const box of document.querySelectorAll('.gmbox')){const lobby=!!box.closest('#lobby'),ro=lobby&&NET.role==='client',cur=ro?(NET.lmode||'ffa'):GMODE,{goal,teams}=pm(cur);
     const gr=box.querySelector('.gmodes');gr.classList.toggle('ro',ro);
+    const lock=!!GOAL(goal).teams;
     gr.innerHTML=GOALS.map(g=>`<button class="gm${g.id===goal?' on':''}" data-goal="${g.id}" aria-pressed="${g.id===goal}">${g.name}</button>`).join('')+
-      `<button class="gm gtm${teams?' on':''}" role="switch" aria-checked="${teams}"><span class="sw"></span>Teams 2v2</button>`;
-    box.querySelector('.gmnote').textContent=box.closest('#solo')&&teams?'You and Bolt (Gold) against Rusty and Sprocket. '+GOALS.find(o=>o.id===goal).dt
+      `<button class="gm gtm${teams?' on':''}${lock?' lock':''}" role="switch" aria-checked="${teams}"${lock?' aria-disabled="true"':''}><span class="sw"></span>Teams 2v2${lock?' <small>always on</small>':''}</button>`;
+    box.querySelector('.gmnote').textContent=box.closest('#solo')&&teams?'You and Bolt (Gold) against Rusty and Sprocket. '+GOAL(goal).dt
       :modeDesc(cur)+(lobby&&teams?' Empty seats are filled with bots.':'')}
   for(const b of $('#pc').children)b.classList.toggle('on',+b.dataset.n===G.n);
 }
 document.addEventListener('click',e=>{const b=e.target.closest('.gm');if(!b)return;
   if(b.closest('#lobby')&&NET.role!=='host')return;
-  const m=parseMode(GMODE);if(b.classList.contains('gtm'))m.teams=!m.teams;else if(b.dataset.goal)m.goal=b.dataset.goal;
+  const m=parseMode(GMODE);if(b.classList.contains('gtm')){if(GOAL(m.goal).teams)return;m.teams=!m.teams}else if(b.dataset.goal)m.goal=b.dataset.goal;
   GMODE=mkMode(m.goal,m.teams);saveMode();sfx('pick');
   if(TM(GMODE)){G.n=4;renderChips()}
   renderModes();renderSolo();if(NET.role==='host'&&!NET.inMatch){unready();broadcastLobby()}});
@@ -1808,7 +1934,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&!NET.role)
 /* ---------- online multiplayer ----------
    Devices connect peer to peer (WebRTC) through PeerJS; its public server only introduces them.
    The room creator's device runs the game; the others send their controls and draw the snapshots it sends back. */
-const PROTO=5,PREFIX='tanky-v1-',CODECH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',INTERP=100;
+const PROTO=6,PREFIX='tanky-v1-',CODECH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',INTERP=100;
 const r1=v=>Math.round(v*10)/10,r2=v=>Math.round(v*100)/100,r3=v=>Math.round(v*1000)/1000;
 let netBusy=false;
 function loadPeer(){
@@ -1991,7 +2117,7 @@ function readyText(){const n=NET.lobby.length,k=NET.lobby.filter(e=>e.ready).len
 function renderReady(){if($('#over').classList.contains('hide')||!NET.role)return;readyBtn($('#again'));$('#overNote').textContent=readyText()}
 function beginMatch(names,skins,mods,mode,bots,bdiff){
   G.reseat=false;G.preview=false;G.paid=false;G.solo=false;G.mods=new Set((Array.isArray(mods)?mods:[]).filter(modOk));touches.clear();
-  G.mode=modeOk(mode)?mode:'ffa';G.diff=Object.hasOwn(DIFF,bdiff)?bdiff:'normal';G.newChal=[];G.hill=null;
+  G.mode=modeOk(mode)?mode:'ffa';G.diff=Object.hasOwn(DIFF,bdiff)?bdiff:'normal';G.newChal=[];G.hill=null;G.flags=null;G.coins=[];
   makePlayers(G.n,names,skins||[]);
   for(const i of Array.isArray(bots)?bots:[])if(G.players[i])G.players[i].isBot=true;G.round=0;G.layout=-1;G.state='play';G.overT=0;G.result=null;G.count=0;G.goT=0;G.bullets=[];G.pups=[];G.parts=[];
   for(const p of G.players)resetTank(p);
@@ -2016,6 +2142,8 @@ function snapshot(){
     res:G.result?{w:G.result.w?G.result.w.i:-1}:null,
     p:G.players.map(p=>[r1(p.x),r1(p.y),r3(p.a),r3(p.ta),p.alive?1:0,p.hp,p.ammo,r2(p.reload),r1(p.shield),r1(p.triple),r1(p.rapid),r2(p.flash),r2(p.recoil),p.score,p.gone?1:0,r1(p.hold||0)]),
     hl:G.hill?[r1(G.hill.x),r1(G.hill.y),r1(G.hill.r),G.hill.owner,G.hill.contested?1:0]:null,
+    fl:G.flags?G.flags.map(f=>[r1(f.x),r1(f.y),r1(f.hx),r1(f.hy),f.st,f.c,r1(f.drop)]):null,
+    cn:(G.coins||[]).map(c=>[c.id,r1(c.x),r1(c.y),c.v,r1(c.ox),r1(c.oy)]),
     b:G.bullets.map(b=>[b.id,r1(b.x),r1(b.y),b.o.i]),
     u:G.pups.map(u=>[r1(u.x),r1(u.y),PTYPES.indexOf(u.type),r1(u.t),r1(u.ph)]),
     k:crates.map(k=>[k.id,k.hp,k.hit>0?1:0]),
@@ -2058,6 +2186,7 @@ function applySnap(d){
   G.count=+d.c||0;G.goT=+d.go||0;
   G.result=d.res?{w:G.players[d.res.w]||null}:null;
   G.hill=Array.isArray(d.hl)?{x:+d.hl[0]||0,y:+d.hl[1]||0,r:+d.hl[2]||70,owner:d.hl[3]|0,contested:!!d.hl[4]}:null;
+  G.flags=Array.isArray(d.fl)&&d.fl.length===2?d.fl.map((a,t)=>({t,x:+a[0]||0,y:+a[1]||0,hx:+a[2]||0,hy:+a[3]||0,st:a[4]|0,c:Number.isInteger(a[5])?a[5]:-1,drop:+a[6]||0})):null;
   if(d.st==='over'&&G.state!=='over'){G.state='over';G.overT=1.6}
 }
 function clientUpdate(dt){
@@ -2092,10 +2221,13 @@ function clientUpdate(dt){
     if(NET.s0!==s0){NET.s0=s0;
       const live=new Map(s0.k.map(c=>[c[0],c]));
       crates=crates.filter(c=>{const v=live.get(c.id);if(!v){grid[c.r][c.c]='.';return false}c.hp=v[1];c.hit=v[2]?.1:0;return true});
-      G.pups=s0.u.filter(a=>PTYPES[a[2]]).map(a=>({x:a[0],y:a[1],type:PTYPES[a[2]],t:a[3],ph:a[4]}))}
+      G.pups=s0.u.filter(a=>PTYPES[a[2]]).map(a=>({x:a[0],y:a[1],type:PTYPES[a[2]],t:a[3],ph:a[4]}));
+      const old=new Map((G.coins||[]).map(c=>[c.id,c]));
+      G.coins=(Array.isArray(s0.cn)?s0.cn:[]).filter(Array.isArray).map(a=>{const o=old.get(a[0]);return{id:a[0],x:+a[1]||0,y:+a[2]||0,v:a[3]|0,ox:+a[4]||0,oy:+a[5]||0,t:o?o.t:0,ph:o?o.ph:(a[0]|0)*1.7}})}
     while(NET.evq.length&&NET.evq[0].ts<=rt){for(const e of NET.evq.shift().e)if(Array.isArray(e)&&Object.hasOwn(FX,e[0]))try{FX[e[0]](...e.slice(1))}catch(_){}}
   }
   for(const c of crates)c.hit=Math.max(0,c.hit-dt);
+  if(G.coins)for(const c of G.coins)c.t+=dt;
   if(G.overT>0){G.overT-=dt;if(G.overT<=0)showOver()}
   updateParts(dt);G.shake=Math.max(0,G.shake-dt*30);
 }

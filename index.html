@@ -56,6 +56,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .keys{font-size:13px;opacity:.6;margin-top:10px}
 .btns{display:flex;flex-direction:column;align-items:center;gap:4px}
 .btns .alt,.btns .big{width:min(320px,100%)}
+.btns .inline .alt{width:auto;min-width:150px}
 #layout{background:rgba(42,28,18,.25);padding:40px 120px}
 #layout .card{width:min(700px,100%);padding:22px 28px}
 #layout h2{font-size:40px}#layout .sub{margin:6px 0 8px;font-size:15px}
@@ -92,7 +93,75 @@ input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
 @keyframes rot{0%,30%{transform:rotate(-90deg)}60%,100%{transform:rotate(0)}}
 @media (orientation:portrait) and (max-width:1100px){#rotate{display:flex}}
 @media (max-height:620px){#layout{padding:8px}h1{font-size:64px}.card{padding:18px 24px}.how{display:none}}
-@media (prefers-reduced-motion:reduce){#rotate div{animation:none}}
+/* home screen */
+#home{flex-direction:column;background:radial-gradient(ellipse at center,rgba(42,28,18,.12),rgba(42,28,18,.72) 75%)}
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:100%}
+.logo{font-size:132px;letter-spacing:2px;display:flex;align-items:center;gap:18px;animation:bob 3.2s ease-in-out infinite;
+  text-shadow:0 7px 0 #8a3f12,0 16px 34px rgba(0,0,0,.45)}
+.logo svg{width:92px;height:72px;filter:drop-shadow(0 7px 0 #8a3f12) drop-shadow(0 14px 18px rgba(0,0,0,.35))}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.tag{margin:6px 0 0;font-size:19px;font-weight:800;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.modes{display:flex;gap:22px;margin:28px 0 22px;flex-wrap:wrap;justify-content:center}
+.mode{position:relative;overflow:hidden;width:min(300px,42vw);padding:20px 22px 22px;border-radius:30px;text-align:left;color:#fff;
+  box-shadow:0 8px 0 var(--sh),0 20px 40px rgba(0,0,0,.4);transition:transform .12s,box-shadow .12s}
+.mode::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 46%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
+.mode:active{transform:translateY(6px);box-shadow:0 2px 0 var(--sh),0 10px 20px rgba(0,0,0,.35)}
+.mode.local{background:linear-gradient(155deg,#ffa043,#e8484a 70%);--sh:#8e2324}
+.mode.online{background:linear-gradient(155deg,#55c2ff,#3b5cf5 70%);--sh:#1d3194}
+.mode svg{display:block;width:140px;height:90px;margin:0 0 10px -4px}
+.mode b{display:block;font-family:"Lilita One";font-weight:400;font-size:36px;line-height:1;text-shadow:0 3px 0 rgba(0,0,0,.2)}
+.mode small{display:block;margin-top:6px;font-size:15px;font-weight:800;opacity:.92;line-height:1.3}
+.mode .badge{position:absolute;top:16px;right:16px;display:flex;align-items:center;gap:4px;padding:3px 10px 3px 5px;border-radius:999px;
+  background:rgba(20,30,80,.35);font-size:13px;font-weight:800}
+.mode .badge svg{width:18px;height:18px;margin:0}
+.homebar{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.pill{display:flex;align-items:center;gap:8px;min-height:52px;padding:0 22px 0 16px;border-radius:999px;background:rgba(38,25,15,.8);
+  font-weight:800;font-size:17px;box-shadow:0 4px 0 rgba(0,0,0,.25),inset 0 0 0 2px rgba(255,215,150,.12)}
+.pill:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.pill svg{width:26px;height:26px;flex:none}
+.pill.gold{background:var(--gold);color:#3a220c;box-shadow:0 4px 0 #a76a12}
+.wallet{position:absolute;top:14px;right:14px;display:flex;align-items:center;gap:8px;padding:5px 18px 5px 6px;border-radius:999px;
+  background:rgba(38,25,15,.82);font-family:"Lilita One";font-size:26px;color:#ffe9a8;box-shadow:inset 0 0 0 2px rgba(255,215,150,.18)}
+.ci{display:inline-flex}.ci svg{width:30px;height:30px}
+.wallet.inline{position:static}
+/* garage */
+#garage .card{width:min(880px,100%);padding:20px 26px}
+.ghead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ghead h2{font-size:46px}
+.gsub{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:8px 0 0;font-size:15px;text-align:left}
+.gsub p{margin:0;opacity:.85;flex:1 1 320px}
+.swatches{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:800}
+.swatches button{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.25)}
+.swatches button.on{box-shadow:0 0 0 3px #fff4dd,inset 0 0 0 3px rgba(0,0,0,.25)}
+.skins{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px;margin:14px 0 4px}
+.skin{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 8px;border-radius:18px;background:rgba(255,255,255,.06);
+  box-shadow:inset 0 0 0 2px transparent}
+.skin.eq{background:rgba(255,197,61,.13);box-shadow:inset 0 0 0 2px var(--gold)}
+.skin img{width:132px;height:114px;margin:-14px 0 -16px}
+.skin b{font-family:"Lilita One";font-weight:400;font-size:21px}
+.skin small{font-size:13px;opacity:.75;min-height:1.4em}
+.skin button{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;min-height:42px;margin-top:4px;border-radius:12px;
+  background:rgba(255,255,255,.13);font-weight:800;font-size:16px}
+.skin button .ci svg{width:22px;height:22px}
+.skin button.buy{background:var(--gold);color:#3a220c;box-shadow:0 3px 0 #a76a12;font-family:"Lilita One";font-size:20px;font-weight:400}
+.skin button.buy:disabled{background:rgba(0,0,0,.25);color:#e9d6b6;box-shadow:none;opacity:.8}
+.skin button.eqd{background:transparent;color:var(--gold)}
+.skin.pop{animation:pop .5s}
+@keyframes pop{35%{transform:scale(1.08)}}
+/* local setup: chips pick skins */
+button.chip{cursor:pointer}
+.chip img{width:60px;height:52px;margin:-4px 0 -6px}
+.chip em{font-style:normal;font-size:12px;font-weight:800;color:var(--gold);background:rgba(0,0,0,.25);border-radius:8px;padding:1px 8px;margin-top:3px}
+/* coins won */
+.reward{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px auto 0;padding:8px 20px 8px 10px;border-radius:999px;
+  background:rgba(0,0,0,.25);font-weight:800;font-size:15px;max-width:100%}
+.reward.win{background:linear-gradient(90deg,#ffcf4a,#ffb21f);color:#3a220c;box-shadow:0 4px 0 #a76a12;animation:pop .6s}
+.reward b{font-family:"Lilita One";font-weight:400;font-size:30px;line-height:1}
+@media (max-height:620px){.logo{font-size:76px}.logo svg{width:58px;height:46px}.modes{margin:14px 0 12px}.mode{padding:14px 16px 16px}
+  .mode svg{width:96px;height:62px;margin-bottom:6px}.mode b{font-size:28px}.tag{font-size:16px}.pill{min-height:46px}
+  .skin img{width:104px;height:90px;margin:-10px 0 -12px}}
+@media (prefers-reduced-motion:reduce){#rotate div,.logo,.skin.pop,.reward.win{animation:none}}
 </style>
 </head>
 <body>
@@ -100,17 +169,44 @@ input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
 
 <button id="pause" class="hide" aria-label="Pause"><i></i><i></i></button>
 
-<div id="menu" class="screen">
+<div id="home" class="screen">
+  <div class="wallet" title="Coins"><span class="ci"></span><span class="coins">0</span></div>
+  <div class="hero">
+    <h1 class="logo"><svg viewBox="0 0 92 72" aria-hidden="true"><rect x="8" y="6" width="70" height="14" rx="7" fill="#2b2724"/><rect x="8" y="52" width="70" height="14" rx="7" fill="#2b2724"/><rect x="13" y="15" width="60" height="44" rx="11" fill="#b8641a"/><rect x="13" y="15" width="60" height="39" rx="11" fill="#ffc53d"/><rect x="40" y="30" width="46" height="13" rx="4" fill="#b8641a"/><rect x="80" y="28" width="11" height="17" rx="3" fill="#2d2a27"/><circle cx="40" cy="37" r="17" fill="#ffe9a8"/><circle cx="40" cy="36" r="12" fill="#ffc53d"/><circle cx="36" cy="33" r="4" fill="#b8641a"/></svg>Tanky</h1>
+    <p class="tag">Desert tank battles for 2–4 players</p>
+    <div class="modes">
+      <button id="goLocal" class="mode local"><svg viewBox="0 0 140 90" aria-hidden="true"><rect x="5" y="5" width="130" height="80" rx="15" fill="rgba(0,0,0,.2)" stroke="#fff" stroke-width="5"/><path d="M52 45h36" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 10"/><g transform="translate(31 45)" fill="#fff"><rect x="-17" y="-15" width="34" height="8" rx="4"/><rect x="-17" y="7" width="34" height="8" rx="4"/><rect x="-14" y="-10" width="28" height="20" rx="6"/><rect x="0" y="-3.5" width="22" height="7" rx="2.5"/><circle r="8" fill="rgba(0,0,0,.18)"/></g><g transform="translate(109 45) scale(-1 1)" fill="#fff"><rect x="-17" y="-15" width="34" height="8" rx="4"/><rect x="-17" y="7" width="34" height="8" rx="4"/><rect x="-14" y="-10" width="28" height="20" rx="6"/><rect x="0" y="-3.5" width="22" height="7" rx="2.5"/><circle r="8" fill="rgba(0,0,0,.18)"/></g></svg><b>Local battle</b><small>2–4 players around one iPad</small></button>
+      <button id="goOnline" class="mode online"><span class="badge"><span class="ci"></span>Win coins</span><svg viewBox="0 0 140 90" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="5"><circle cx="70" cy="45" r="30"/><ellipse cx="70" cy="45" rx="13" ry="30"/><path d="M42 35h56M42 55h56"/></g><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 8" opacity=".85"><path d="M20 22Q40 6 58 17"/><path d="M120 22Q100 6 82 17"/><path d="M20 70Q40 86 58 75"/><path d="M120 70Q100 86 82 75"/></g><g stroke="#fff" stroke-width="3.5"><circle cx="16" cy="24" r="9" fill="#e8484a"/><circle cx="124" cy="24" r="9" fill="#3b7cf5"/><circle cx="16" cy="68" r="9" fill="#f0b419"/><circle cx="124" cy="68" r="9" fill="#22b78d"/></g></svg><b>Online battle</b><small>Up to 4 players, each on their own device</small></button>
+    </div>
+    <div class="homebar">
+      <button id="goGarage" class="pill gold"><svg viewBox="0 0 26 26" aria-hidden="true"><g transform="translate(12 13) scale(.58)" fill="currentColor"><rect x="-17" y="-15" width="34" height="8" rx="4"/><rect x="-17" y="7" width="34" height="8" rx="4"/><rect x="-14" y="-10" width="28" height="20" rx="6"/><rect x="0" y="-3.5" width="22" height="7" rx="2.5"/><circle r="8" fill="rgba(0,0,0,.18)"/></g></svg>Garage</button>
+      <button id="layoutHome" class="pill"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".6"/><circle cx="15" cy="11" r="5.5" fill="currentColor"/></svg>Controls</button>
+      <button id="sndHome" class="pill"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M4 10h4l6-5v16l-6-5H4z" fill="currentColor"/><path class="wave" d="M17.5 9.5a5 5 0 0 1 0 7M20.5 6.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Sound on</span></button>
+    </div>
+  </div>
+</div>
+
+<div id="garage" class="screen hide">
   <div class="card">
-    <h1>Tanky</h1>
-    <p class="sub">Desert tank duels for 2–4 players around one iPad, or online across devices</p>
+    <div class="ghead"><h2>Garage</h2><div class="wallet inline"><span class="ci"></span><span class="coins">0</span></div></div>
+    <div class="gsub"><p>Win online matches to earn coins: 50 for beating one rival, 25 more for each extra rival. Your equipped skin is what everyone sees online. In local battles, tap a tank to pick its skin.</p>
+      <div class="swatches" id="swatches"></div></div>
+    <div class="skins" id="skins"></div>
+    <button id="garageBack" class="alt">Back</button>
+  </div>
+</div>
+
+<div id="menu" class="screen hide">
+  <div class="card">
+    <h2>Local battle</h2>
+    <p class="sub">Everyone sits around one iPad. Tap a tank to change its skin.</p>
     <div class="row"><span class="lbl">Players</span>
       <div class="seg" id="pc"><button data-n="2" class="on">2</button><button data-n="3">3</button><button data-n="4">4</button></div></div>
     <div class="row"><span class="lbl">First to</span>
       <div class="seg" id="ft"><button data-n="3">3</button><button data-n="5" class="on">5</button><button data-n="7">7</button></div></div>
     <div class="chips" id="chips"></div>
     <div class="btns"><button id="start" class="big">Start battle</button>
-    <div class="inline"><button id="onlineBtn" class="alt">Play online</button><button id="layoutMenu" class="alt">Controls layout</button></div></div>
+    <div class="inline"><button id="localBack" class="alt">Back</button><button id="layoutMenu" class="alt">Controls layout</button></div></div>
     <ul class="how">
       <li>Lay the iPad flat; sit at the edge shown above. The round pad drives: tanks have momentum, brake slowly and slide on ice.</li>
       <li>Drag the fire button to swing the turret and see the ricochet line, let go to shoot. A quick tap fires straight ahead.</li>
@@ -128,7 +224,7 @@ input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
     <button id="layoutPause" class="alt">Controls layout</button>
     <button id="restart" class="alt">Restart match</button>
     <button id="snd" class="alt">Sound: on</button>
-    <button id="quit" class="alt">Quit to menu</button>
+    <button id="quit" class="alt">Quit to home</button>
   </div>
 </div>
 
@@ -193,6 +289,7 @@ input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
   <div class="card btns">
     <h2 id="winner">Red wins!</h2>
     <div class="chips" id="final"></div>
+    <div id="reward" class="reward hide" role="status"></div>
     <button id="again" class="big">Rematch</button>
     <p class="status" id="overNote"></p>
     <button id="tomenu" class="alt">Change players</button>
@@ -217,6 +314,20 @@ const LS=(()=>{try{const o=JSON.parse(localStorage.getItem('tanky-layout'));if(o
 function saveLayout(){try{localStorage.setItem('tanky-layout',JSON.stringify(LS))}catch(e){}}
 function applyLayout(){Z=({s:.8,m:1,l:1.25}[LS.size]||1)*(scale<.8?Math.min(1.7,.8/scale):1); /* bigger touch controls on small screens such as phones */
   KNOB=56*Z;JR=({n:150,l:215,x:290}[LS.reach]||215)*Z;FR=100*Z;CM=86*Z;AIMDZ=16*Z;CD={n:140,m:185,w:235}[LS.spread]||185;layoutControls()}
+/* coins and tank skins, saved on this device */
+const SKINS=[
+  {id:'classic',name:'Classic',price:0},{id:'dots',name:'Polka',price:100},{id:'racer',name:'Racer',price:120},
+  {id:'camo',name:'Camo',price:150},{id:'star',name:'General',price:180},{id:'tiger',name:'Tiger',price:220},
+  {id:'shark',name:'Shark',price:260},{id:'flames',name:'Hot Rod',price:320},{id:'stealth',name:'Stealth',price:400},
+  {id:'chrome',name:'Chrome',price:500},{id:'royal',name:'Royal',price:750}];
+const SKIN=Object.fromEntries(SKINS.map(k=>[k.id,k]));
+const skinOf=id=>typeof id==='string'&&Object.hasOwn(SKIN,id)?id:'classic';
+const WAL=(()=>{let o=null;try{o=JSON.parse(localStorage.getItem('tanky-wallet'))}catch(e){}if(!o||typeof o!=='object')o={};
+  const owned=new Set(['classic',...(Array.isArray(o.owned)?o.owned.map(skinOf):[])]),ok=id=>owned.has(skinOf(id))?skinOf(id):'classic';
+  return{coins:Math.max(0,Math.floor(+o.coins||0)),owned,skin:ok(o.skin),local:[0,1,2,3].map(i=>ok(Array.isArray(o.local)&&o.local[i]))}})();
+function saveWallet(){try{localStorage.setItem('tanky-wallet',JSON.stringify({coins:WAL.coins,owned:[...WAL.owned],skin:WAL.skin,local:WAL.local}))}catch(e){}}
+const winPrize=n=>50+25*Math.max(0,n-2);
+const COIN='<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17.5" r="13" fill="#a76a12"/><circle cx="16" cy="15" r="13" fill="#ffc53d"/><circle cx="16" cy="15" r="9.6" fill="none" stroke="#e8960f" stroke-width="2"/><path d="M16 8.6l1.9 3.9 4.3.6-3.1 3 .7 4.3-3.8-2-3.8 2 .7-4.3-3.1-3 4.3-.6z" fill="#fff3c4"/></svg>';
 function seatsFor(n){return n===2&&LS.seat2==='sides'?['B','T']:SEATS[n]}
 const COLORS=[
   {name:'Red', c:'#e8484a',lt:'#ff9a8f',dk:'#962228'},
@@ -418,10 +529,10 @@ function paintWalls(g){
 }
 
 /* ---------- players / rounds ---------- */
-function makePlayers(n,names){
+function makePlayers(n,names,skins){
   const seats=NET.role?SEATS[n]:seatsFor(n);
   G.players=seats.map((s,i)=>({i,seat:s,ui:NET.role?(i===NET.me?'B':null):s,name:names&&names[i]?String(names[i]).slice(0,12):'',
-    col:COLORS[i],score:0,joyId:null,fireId:null,fireN:0,jx:0,jy:0,fire:false,fq:[]}));
+    col:COLORS[i],skin:skins?skinOf(skins[i]):NET.role?'classic':WAL.local[i],score:0,joyId:null,fireId:null,fireN:0,jx:0,jy:0,fire:false,fq:[]}));
   layoutControls();
 }
 const pname=p=>p.name||p.col.name;
@@ -448,11 +559,11 @@ function startMatch(){
   $('#menu').classList.add('hide');$('#over').classList.add('hide');$('#paused').classList.add('hide');$('#pause').classList.remove('hide');
   newRound();
 }
-function toMenu(){
+function toMenu(scr){
   G.state='menu';G.count=0;G.goT=0;G.result=null;G.reseat=false;G.bullets=[];G.pups=[];G.parts=[];
   makePlayers(4);for(const p of G.players)resetTank(p);
-  showScreen('#menu');
-  renderChips();
+  showScreen(scr||'#home');
+  renderChips();renderCoins();
 }
 
 /* ---------- input ---------- */
@@ -788,8 +899,13 @@ function drawTank(g,p){
     for(let k=0;k<8;k++){const x=-21+(((k*6-off)%48)+48)%48;if(x>21)continue;g.moveTo(x,y+1.5);g.lineTo(x,y+7.5)}
     g.stroke();
   }
-  g.fillStyle=dk;rr(g,-18,-14,36,28,6);g.fill();
-  g.fillStyle=body;rr(g,-18,-14,36,25,6);g.fill();
+  const sk=dead?'classic':p.skin||'classic';
+  let hb=body,hd=dk;
+  if(sk==='stealth'){hb='#3a4044';hd='#1f2326'}
+  else if(sk==='chrome'){hb=g.createLinearGradient(0,-14,0,11);hb.addColorStop(0,'#fbfcfd');hb.addColorStop(.45,'#a9b2bb');hb.addColorStop(.6,'#d9dee3');hb.addColorStop(1,'#87919b');hd='#59626b'}
+  g.fillStyle=hd;rr(g,-18,-14,36,28,6);g.fill();
+  g.fillStyle=hb;rr(g,-18,-14,36,25,6);g.fill();
+  if(sk!=='classic'){g.save();rr(g,-18,-14,36,25,6);g.clip();skinHull(g,sk,c);g.restore()}
   g.fillStyle='rgba(255,255,255,.22)';rr(g,-15,-12,30,5,2.5);g.fill();
   g.fillStyle=dk;g.fillRect(-16,-6,3,10);
   g.rotate(angDiff(p.ta,p.a));
@@ -799,10 +915,45 @@ function drawTank(g,p){
   g.fillStyle=dk;circ(g,-1,1.5,11);g.fill();
   g.fillStyle=lt;circ(g,-1,0,10);g.fill();
   g.fillStyle=body;circ(g,-1,0,7.5);g.fill();
-  g.fillStyle=dk;circ(g,-3.5,-1,2.6);g.fill();
+  if(sk==='star'||sk==='royal')skinTurret(g,sk);else{g.fillStyle=dk;circ(g,-3.5,-1,2.6);g.fill()}
   if(p.flash>0){g.globalAlpha=p.flash*.85;g.fillStyle='#fff';rr(g,-18,-14,36,28,6);g.fill();circ(g,-1,0,10);g.fill();g.globalAlpha=1}
   g.restore();
 }
+function starPath(g,x,y,r){g.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;g.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}g.closePath()}
+/* decorations painted on the hull (clipped to it): the turret keeps the team colour so players stay easy to tell apart */
+function skinHull(g,sk,c){
+  if(sk==='dots'){g.fillStyle='rgba(255,255,255,.7)';for(const [x,y,r] of [[-13,-8,3],[-4,-10,2.2],[7,-9,3],[14,-3,2.4],[12,6,3],[2,8,2.2],[-9,7,3],[-15,1,2]]){circ(g,x,y,r);g.fill()}}
+  else if(sk==='racer'){g.fillStyle='#fff';g.fillRect(-18,-6,36,3.2);g.fillRect(-18,2.6,36,3.2);g.fillStyle=c.dk;g.fillRect(12,-14,2.5,25)}
+  else if(sk==='camo'){for(const [x,y,rx,ry,k] of [[-15,-7,5,4,0],[14,-9,5,3.5,1],[15,5,4,5,0],[-14,6,5,3.5,1],[3,-12,7,3,0],[-6,10,7,2.6,0],[10,10,5,2.4,1],[-17,0,3,3,1]]){
+    g.fillStyle=k?'rgba(255,248,225,.55)':'rgba(30,22,12,.5)';g.beginPath();g.ellipse(x,y,rx,ry,.5,0,Math.PI*2);g.fill()}}
+  else if(sk==='star'){g.fillStyle='#ffd34d';g.fillRect(-18,-14,4,25);g.fillStyle=c.dk;g.fillRect(-13,-14,1.6,25);g.fillStyle='#fff';starPath(g,13,-7,3.6);g.fill();starPath(g,13,5,3.6);g.fill()}
+  else if(sk==='tiger'){g.fillStyle='#2a1a10';for(const x of [-14,-6,2,10]){g.beginPath();g.moveTo(x,-14);g.lineTo(x+5,-14);g.lineTo(x+1.5,-6);g.closePath();g.fill();
+    g.beginPath();g.moveTo(x+2,11);g.lineTo(x+7,11);g.lineTo(x+3.5,3);g.closePath();g.fill()}}
+  else if(sk==='shark'){g.fillStyle='#7d1420';g.beginPath();g.moveTo(18,-9);g.quadraticCurveTo(8,-1,18,8);g.closePath();g.fill();
+    g.fillStyle='#fff';for(let k=0;k<4;k++){const y=-7.5+k*4;g.beginPath();g.moveTo(17.5,y);g.lineTo(17.5,y+4);g.lineTo(13.5,y+2);g.closePath();g.fill()}
+    for(const y of [-10,7]){g.fillStyle='#fff';circ(g,9,y,2.6);g.fill();g.fillStyle='#111';circ(g,9.6,y,1.3);g.fill()}
+    g.fillStyle='rgba(255,255,255,.55)';rr(g,-18,4,36,7,3);g.fill()}
+  else if(sk==='flames'){for(const [col,sc] of [['#ff7a1a',1],['#ffd23f',.6]])for(const sy of [-1,1]){g.fillStyle=col;g.beginPath();
+    const e=sy<0?-14:11,d=-sy;g.moveTo(18,e);g.lineTo(18,e+d*10*sc);
+    for(let k=0;k<4;k++){const x=14-k*8*sc;g.quadraticCurveTo(x,e+d*(9-k*1.6)*sc,x-3*sc,e+d*(3+k)*sc*.6);g.lineTo(x-6*sc,e+d*(7-k*1.5)*sc)}
+    g.lineTo(-18,e);g.closePath();g.fill()}}
+  else if(sk==='stealth'){g.strokeStyle=c.c;g.lineWidth=2;rr(g,-15.5,-11.5,31,20,4);g.stroke();g.fillStyle='rgba(255,255,255,.12)';
+    for(const y of [-6,-2,2])g.fillRect(-15,y,6,1.6)}
+  else if(sk==='chrome'){g.fillStyle=c.c;g.fillRect(-18,-2.5,36,5);g.fillStyle='rgba(255,255,255,.6)';g.beginPath();g.moveTo(-6,-14);g.lineTo(0,-14);g.lineTo(-10,11);g.lineTo(-16,11);g.closePath();g.fill()}
+  else if(sk==='royal'){g.strokeStyle='#6a2c91';g.lineWidth=3.4;rr(g,-15.5,-11.5,31,20,4);g.stroke();g.fillStyle='#ffd34d';
+    for(const [x,y] of [[-15.5,-11.5],[15.5,-11.5],[-15.5,8.5],[15.5,8.5]]){circ(g,x,y,2.4);g.fill()}g.fillStyle='#e8f6ff';circ(g,15,-1.5,1.6);g.fill()}
+}
+function skinTurret(g,sk){
+  if(sk==='star'){g.fillStyle='#fff';starPath(g,-1,0,5.4);g.fill()}
+  else{g.fillStyle='#ffd34d';g.beginPath();g.moveTo(-6,3.5);g.lineTo(-6,-3.5);g.lineTo(-3.5,-.5);g.lineTo(-1,-5);g.lineTo(1.5,-.5);g.lineTo(4,-3.5);g.lineTo(4,3.5);g.closePath();g.fill();
+    g.strokeStyle='#a76a12';g.lineWidth=1;g.stroke();g.fillStyle='#e8484a';circ(g,-1,1.5,1.2);g.fill()}
+}
+/* a picture of a tank for menus, drawn with the game's own tank painter */
+const tankPics=new Map();
+function tankImg(col,skin,big){const k=col.name+'|'+skin+(big?'|b':'');let u=tankPics.get(k);
+  if(!u){const c=document.createElement('canvas');c.width=240;c.height=208;const g=c.getContext('2d');g.scale(4,4);
+    drawTank(g,{x:27,y:big?27:24,a:0,ta:big?-.5:0,alive:true,tl:0,tr:0,recoil:0,flash:0,col,skin});u=c.toDataURL();tankPics.set(k,u)}
+  return`<img src="${u}" alt="" width="${big?132:60}" height="${big?114:52}">`}
 function drawTankFx(g,p){
   if(p.shield>0){const pul=1+Math.sin(G.time*8)*.05;
     g.globalAlpha=p.shield<2&&(G.time*8|0)%2?.3:1;
@@ -973,11 +1124,32 @@ function draw(){
     ctx.setLineDash([])}
 }
 
+/* ---------- home screen: tanks roam the board behind the menus ---------- */
+function openCell(x,y){const r=grid[y/rh|0],t=r&&r[x/cw|0];return!!t&&t!=='#'&&t!=='c'&&t!=='~'}
+function lineClear(x0,y0,x1,y1){const n=Math.ceil(Math.hypot(x1-x0,y1-y0)/12);
+  for(let i=1;i<=n;i++){const x=x0+(x1-x0)*i/n,y=y0+(y1-y0)*i/n;for(const [ox,oy] of [[0,0],[TR,0],[-TR,0],[0,TR],[0,-TR]])if(!openCell(x+ox,y+oy))return false}return true}
+function demoGoal(p){let best=null;
+  for(let k=0;k<30;k++){const x=(Math.random()*COLS|0)*cw+cw/2,y=(Math.random()*ROWS|0)*rh+rh/2;
+    if(!openCell(x,y)||Math.hypot(x-p.x,y-p.y)<140)continue;if(lineClear(p.x,p.y,x,y)){best={x,y};break}if(!best)best={x,y}}
+  p.goal=best||{x:W/2,y:H/2};p.goalT=rand(3,7);p.stuck=0}
+function demoUpdate(dt){
+  G.time+=dt;
+  for(const p of G.players){if(!p.alive||p.gone)continue;
+    if(!p.goal||p.goalT<=0||p.stuck>1||Math.hypot(p.goal.x-p.x,p.goal.y-p.y)<40)demoGoal(p);
+    p.goalT-=dt;const dx=p.goal.x-p.x,dy=p.goal.y-p.y,l=Math.hypot(dx,dy)||1;p.jx=dx/l*.65;p.jy=dy/l*.65;
+    p.stuck=Math.hypot(p.vx,p.vy)<20?p.stuck+dt:0;
+    let near=null,nd=1e9;for(const q of G.players)if(q!==p&&q.alive){const d=Math.hypot(q.x-p.x,q.y-p.y);if(d<nd){nd=d;near=q}}
+    p.twin=true;p.aimA=near?Math.atan2(near.y-p.y,near.x-p.x):null;p.fire=false;p.kt=0;
+    updateTank(p,dt,false)}
+  updateParts(dt);G.shake=Math.max(0,G.shake-dt*30);
+}
+
 /* ---------- loop ---------- */
 let last=performance.now();
 function frame(now){
   const dt=Math.min(1/30,(now-last)/1000);last=now;
   if(NET.role==='client'&&NET.inMatch)clientUpdate(dt);
+  else if(G.state==='menu'&&!G.preview&&!G.lay&&!document.hidden)demoUpdate(dt);
   else if(G.state!=='paused'){if(NET.role==='host'&&NET.inMatch)staleInputs();update(dt)}
   if(NET.role==='host'&&NET.inMatch)hostSend(dt);
   draw();
@@ -985,11 +1157,32 @@ function frame(now){
 }
 
 /* ---------- menus ---------- */
-function tankSvg(c){return`<svg width="54" height="40" viewBox="0 0 54 40" aria-hidden="true"><rect x="4" y="2" width="40" height="8" rx="4" fill="#2b2724"/><rect x="4" y="30" width="40" height="8" rx="4" fill="#2b2724"/><rect x="7" y="8" width="34" height="25" rx="6" fill="${c.dk}"/><rect x="7" y="8" width="34" height="22" rx="6" fill="${c.c}"/><rect x="24" y="16" width="26" height="8" rx="2" fill="${c.dk}"/><circle cx="23" cy="20" r="10" fill="${c.lt}"/><circle cx="23" cy="20" r="7" fill="${c.c}"/></svg>`}
 function renderChips(){
-  const seats=seatsFor(G.n);
-  $('#chips').innerHTML=COLORS.map((c,i)=>`<div class="chip${i<G.n?'':' off'}">${tankSvg(c)}<b style="color:${c.lt}">${c.name}</b><small>${i<G.n?SEATNAME[seats[i]]:'not playing'}</small></div>`).join('');
+  const seats=seatsFor(G.n),many=WAL.owned.size>1;
+  $('#chips').innerHTML=COLORS.map((c,i)=>{const on=i<G.n,sk=SKIN[WAL.local[i]].name;
+    return`<button class="chip${on?'':' off'}" data-i="${i}"${on?'':' disabled'} aria-label="${c.name}, ${sk} skin${many?'. Tap to change':''}">${tankImg(c,WAL.local[i])}<b style="color:${c.lt}">${c.name}</b><small>${on?SEATNAME[seats[i]]:'not playing'}</small>${on?`<em>${many?sk+' ›':'Skins in Garage'}</em>`:''}</button>`}).join('');
 }
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button.chip');if(!b||b.disabled)return;const i=+b.dataset.i;
+  const own=SKINS.filter(k=>WAL.owned.has(k.id)).map(k=>k.id);if(own.length<2)return;
+  WAL.local[i]=own[(own.indexOf(WAL.local[i])+1)%own.length];saveWallet();
+  if(G.players[i])G.players[i].skin=WAL.local[i];sfx('pick');renderChips()});
+function renderCoins(){for(const e of document.querySelectorAll('.coins'))e.textContent=WAL.coins}
+let gCol=0;
+function renderGarage(pop){
+  $('#swatches').innerHTML='Preview'+COLORS.map((c,i)=>`<button data-c="${i}" class="${i===gCol?'on':''}" style="background:${c.c}" aria-label="Preview in ${c.name}"></button>`).join('');
+  $('#skins').innerHTML=SKINS.map(k=>{const own=WAL.owned.has(k.id),eq=WAL.skin===k.id,short=k.price-WAL.coins;
+    const btn=eq?'<button class="eqd" disabled>Equipped</button>':own?`<button data-eq="${k.id}">Equip</button>`
+      :`<button class="buy" data-buy="${k.id}"${short>0?' disabled':''} aria-label="Buy ${k.name} for ${k.price} coins"><span class="ci">${COIN}</span>${k.price}</button>`;
+    return`<div class="skin${eq?' eq':''}${pop===k.id?' pop':''}">${tankImg(COLORS[gCol],k.id,true)}<b>${k.name}</b><small>${eq?'Your tank':own?'Owned':short>0?short+' more coins needed':'Ready to buy'}</small>${btn}</div>`}).join('');
+  renderCoins();
+}
+function openGarage(){showScreen('#garage');renderGarage();$('#garage .card').scrollTop=0}
+$('#garage').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.c){gCol=+b.dataset.c;renderGarage();return}
+  if(b.dataset.eq){WAL.skin=skinOf(b.dataset.eq);saveWallet();sfx('pick');renderGarage(WAL.skin);return}
+  if(b.dataset.buy){const k=SKIN[skinOf(b.dataset.buy)];if(WAL.owned.has(k.id)||WAL.coins<k.price)return;
+    WAL.coins-=k.price;WAL.owned.add(k.id);WAL.skin=k.id;saveWallet();sfx('win');renderGarage(k.id)}});
+$('#garageBack').addEventListener('click',()=>{showScreen('#home');renderCoins()});
 function segment(id,cb){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   for(const x of $(id).children)x.classList.toggle('on',x===b);cb(+b.dataset.n)})}
 segment('#pc',n=>{G.n=n;renderChips()});
@@ -998,7 +1191,15 @@ function showOver(){
   const w=G.result&&G.result.w;
   $('#winner').textContent=w?pname(w)+' wins!':'Game over';
   $('#winner').style.color=w?w.col.lt:'';
-  $('#final').innerHTML=G.players.slice().sort((a,b)=>b.score-a.score).map(p=>`<div class="chip">${tankSvg(p.col)}<b style="color:${p.col.lt}">${esc(pname(p))}</b><small>${p.gone?'left':p.score+' round'+(p.score===1?'':'s')}</small></div>`).join('');
+  $('#final').innerHTML=G.players.slice().sort((a,b)=>b.score-a.score).map(p=>`<div class="chip">${tankImg(p.col,p.skin)}<b style="color:${p.col.lt}">${esc(pname(p))}</b><small>${p.gone?'left':p.score+' round'+(p.score===1?'':'s')}</small></div>`).join('');
+  /* coins: only for winning an online match, paid once per match on the winner's own device */
+  const rw=$('#reward'),prize=winPrize(G.players.length);let gain=0;
+  if(NET.role&&w&&w.i===NET.me&&!G.paid){G.paid=true;gain=prize;WAL.coins+=gain;saveWallet();renderCoins()}
+  rw.classList.toggle('hide',!NET.role);rw.classList.toggle('win',gain>0);
+  if(gain){rw.innerHTML=`<span class="ci">${COIN}</span><b>+0</b><span>coins · ${WAL.coins} in total</span>`;
+    const n=rw.querySelector('b'),t0=performance.now();setTimeout(()=>sfx('pick'),350);
+    (function tick(){const k=Math.min(1,(performance.now()-t0)/900);n.textContent='+'+Math.round(gain*(1-(1-k)**3));if(k<1)requestAnimationFrame(tick)})()}
+  else if(NET.role)rw.innerHTML=`<span class="ci">${COIN}</span><span>Win an online match to earn ${prize} coins</span>`;
   $('#again').classList.toggle('hide',NET.role==='client');
   $('#tomenu').textContent=NET.role==='host'?'Back to lobby':NET.role?'Leave room':'Change players';
   $('#overNote').textContent=NET.role==='client'?'Waiting for the host to start a rematch…':'';
@@ -1013,14 +1214,14 @@ function renderLayout(){
 }
 function openLayout(from){
   layoutFrom=from;G.lay=true;
-  if(from==='menu'){makePlayers(G.n);for(const p of G.players)resetTank(p);G.preview=true;$('#menu').classList.add('hide')}
+  if(from!=='pause'){makePlayers(G.n);for(const p of G.players)resetTank(p);G.preview=true;$('#menu').classList.add('hide');$('#home').classList.add('hide')}
   else $('#paused').classList.add('hide');
   renderLayout();$('#layout').classList.remove('hide');
 }
 function closeLayout(){
   setEdit(false);$('#layout').classList.add('hide');G.lay=false;
   $('#layout').classList.add('hide');G.preview=false;
-  if(layoutFrom==='menu')toMenu();else $('#paused').classList.remove('hide');
+  if(layoutFrom==='menu')toMenu('#menu');else if(layoutFrom==='home')toMenu();else $('#paused').classList.remove('hide');
 }
 function layoutChanged(reseat){
   saveLayout();
@@ -1040,6 +1241,10 @@ $('#editDone').addEventListener('click',()=>setEdit(false));
 $('#editReset').addEventListener('click',()=>{for(const p of ctrlPlayers())delete LS.custom[editKey(p)];saveLayout();layoutControls()});
 $('#layoutDone').addEventListener('click',closeLayout);
 $('#layoutMenu').addEventListener('click',()=>openLayout('menu'));
+$('#layoutHome').addEventListener('click',()=>{audio();openLayout('home')});
+$('#goLocal').addEventListener('click',()=>{audio();sfx('pick');showScreen('#menu');renderChips()});
+$('#localBack').addEventListener('click',()=>showScreen('#home'));
+$('#goGarage').addEventListener('click',()=>{audio();openGarage()});
 $('#layoutPause').addEventListener('click',()=>openLayout('pause'));
 function pause(){
   if(G.state!=='play')return;
@@ -1059,8 +1264,10 @@ $('#resume').addEventListener('click',resume);
 $('#restart').addEventListener('click',startMatch);
 $('#quit').addEventListener('click',()=>NET.role?leaveRoom():toMenu());
 $('#again').addEventListener('click',startMatch);
-$('#tomenu').addEventListener('click',()=>NET.role==='host'?backToLobby():NET.role?leaveRoom():toMenu());
-$('#snd').addEventListener('click',e=>{muted=!muted;e.currentTarget.textContent='Sound: '+(muted?'off':'on')});
+$('#tomenu').addEventListener('click',()=>NET.role==='host'?backToLobby():NET.role?leaveRoom():toMenu('#menu'));
+function toggleSound(){muted=!muted;$('#snd').textContent='Sound: '+(muted?'off':'on');$('#sndHome span').textContent='Sound '+(muted?'off':'on');
+  $('#sndHome .wave').style.opacity=muted?.2:1;if(!muted){audio();sfx('pick')}}
+$('#snd').addEventListener('click',toggleSound);$('#sndHome').addEventListener('click',toggleSound);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!NET.role)pause()});
 
 /* ---------- online multiplayer ----------
@@ -1095,7 +1302,7 @@ function netMsg(e){const t=e&&e.type;
 const genCode=()=>Array.from({length:4},()=>CODECH[Math.random()*CODECH.length|0]).join('');
 function myName(){const n=$('#pname').value.trim().slice(0,12);try{localStorage.setItem('tanky-name',n)}catch(e){}return n}
 function onStatus(msg,err){const s=$('#onStatus');s.textContent=msg||'';s.classList.toggle('err',!!err)}
-function showScreen(id){for(const s of ['#menu','#online','#lobby','#over','#paused','#layout'])$(s).classList.toggle('hide',s!==id);$('#pause').classList.toggle('hide',id!==null)}
+function showScreen(id){for(const s of ['#home','#garage','#menu','#online','#lobby','#over','#paused','#layout'])$(s).classList.toggle('hide',s!==id);$('#pause').classList.toggle('hide',id!==null)}
 function roomLink(){return/^https?:$/.test(location.protocol)?location.origin+location.pathname+'?room='+NET.code:'Room code '+NET.code}
 function openOnline(){showScreen('#online');onStatus(window.RTCPeerConnection?'':'This browser cannot connect for online play.',!window.RTCPeerConnection)}
 
@@ -1105,7 +1312,7 @@ async function createRoom(){
     await loadPeer();let p=null;
     for(let i=0;i<4&&!p;i++){const code=genCode();try{p=await openPeer(PREFIX+code);NET.code=code}catch(e){if(e.type!=='unavailable-id')throw e}}
     if(!p)throw{type:'unavailable-id'};
-    Object.assign(NET,{peer:p,role:'host',me:0,inMatch:false,lobby:[{conn:null,name}]});
+    Object.assign(NET,{peer:p,role:'host',me:0,inMatch:false,lobby:[{conn:null,name,skin:WAL.skin}]});
     p.on('connection',hostConn);
     p.on('disconnected',()=>{if(NET.peer===p&&!p.destroyed)try{p.reconnect()}catch(_){}});
     enterLobby();onStatus('');
@@ -1125,7 +1332,7 @@ async function joinRoom(){
     Object.assign(NET,{peer:p,conn,role:'client',code,inMatch:false,lobby:[]});
     conn.on('data',d=>{try{clientData(d)}catch(e){console.error(e)}});
     conn.on('close',()=>netLost('The host closed the room.'));
-    conn.send({t:'hello',v:PROTO,name});
+    conn.send({t:'hello',v:PROTO,name,skin:WAL.skin});
     onStatus('Connected. Waiting for the room…');
   }catch(e){onStatus(netMsg(e),true);if(p)try{p.destroy()}catch(_){}}
   netBusy=false;
@@ -1148,8 +1355,8 @@ function renderLobby(){
   const host=NET.role==='host';
   $('#roomCode').textContent=NET.code;$('#roomLink').value=roomLink();
   $('#lobbyPlayers').innerHTML=[0,1,2,3].map(i=>{const e=NET.lobby[i],c=COLORS[i];
-    return e?`<div class="chip">${tankSvg(c)}<b style="color:${c.lt}">${esc(e.name||c.name)}</b><small>${[i===0?'host':'',i===NET.me?'you':''].filter(Boolean).join(' · ')||'ready'}</small></div>`
-      :`<div class="chip off">${tankSvg(c)}<b>Open</b><small>waiting…</small></div>`}).join('');
+    return e?`<div class="chip">${tankImg(c,e.skin)}<b style="color:${c.lt}">${esc(e.name||c.name)}</b><small>${[i===0?'host':'',i===NET.me?'you':''].filter(Boolean).join(' · ')||'ready'}</small></div>`
+      :`<div class="chip off">${tankImg(c,'classic')}<b>Open</b><small>waiting…</small></div>`}).join('');
   for(const b of $('#ft2').children)b.classList.toggle('on',+b.dataset.n===G.target);
   $('#ft2').classList.toggle('ro',!host);
   $('#lobbyStart').classList.toggle('hide',!host);$('#lobbyStart').disabled=NET.lobby.length<2;
@@ -1170,7 +1377,7 @@ function hostData(conn,d){
     if(NET.inMatch)return refuse(conn,'busy');
     if(NET.lobby.length>=4)return refuse(conn,'full');
     if(NET.lobby.some(e=>e.conn===conn))return;
-    NET.lobby.push({conn,name:String(d.name||'').slice(0,12)});sfx('pick');broadcastLobby();return}
+    NET.lobby.push({conn,name:String(d.name||'').slice(0,12),skin:skinOf(d.skin)});sfx('pick');broadcastLobby();return}
   if(d.t==='in'&&NET.inMatch){
     const p=G.players.find(q=>q.conn===conn);if(!p)return;
     const n=v=>Number.isFinite(v)?clamp(v,-1,1):0;
@@ -1191,23 +1398,23 @@ function hostDrop(conn){
   }else broadcastLobby();
 }
 function broadcastLobby(){
-  const players=NET.lobby.map((e,i)=>({i,name:e.name}));
+  const players=NET.lobby.map((e,i)=>({i,name:e.name,skin:e.skin}));
   NET.lobby.forEach((e,i)=>{if(e.conn&&e.conn.open)try{e.conn.send({t:'lobby',you:i,code:NET.code,players,target:G.target})}catch(_){}});
   renderLobby();
 }
-function beginMatch(names){
-  G.reseat=false;G.preview=false;touches.clear();
-  makePlayers(G.n,names);G.round=0;G.layout=-1;G.state='play';G.overT=0;G.result=null;G.count=0;G.goT=0;G.bullets=[];G.pups=[];G.parts=[];
+function beginMatch(names,skins){
+  G.reseat=false;G.preview=false;G.paid=false;touches.clear();
+  makePlayers(G.n,names,skins||[]);G.round=0;G.layout=-1;G.state='play';G.overT=0;G.result=null;G.count=0;G.goT=0;G.bullets=[];G.pups=[];G.parts=[];
   for(const p of G.players)resetTank(p);
   Object.assign(NET,{snaps:[],evq:[],q:[],ev:[],off:null,s0:null});NET.btr.clear();
   resize();showScreen(null);
 }
 function startOnline(){
   if(NET.role!=='host'||NET.lobby.length<2)return;
-  const names=NET.lobby.map(e=>e.name);
+  const names=NET.lobby.map(e=>e.name),skins=NET.lobby.map(e=>e.skin);
   G.n=NET.lobby.length;NET.inMatch=true;
-  NET.lobby.forEach((e,i)=>{if(e.conn)try{e.conn.send({t:'start',n:G.n,you:i,names,target:G.target})}catch(_){}});
-  beginMatch(names);
+  NET.lobby.forEach((e,i)=>{if(e.conn)try{e.conn.send({t:'start',n:G.n,you:i,names,skins,target:G.target})}catch(_){}});
+  beginMatch(names,skins);
   G.players.forEach((p,i)=>{p.conn=NET.lobby[i].conn;p.lastIn=performance.now()});
   newRound();
 }
@@ -1234,13 +1441,13 @@ function clientData(d){
   if(NET.role!=='client'||!d||typeof d!=='object')return;
   if(d.t==='bye')return netLost(d.why==='full'?'That room is full (4 players).':d.why==='busy'?'That room is in the middle of a match. Try again when it ends.':'That room runs a different version of Tanky. Reload the page and try again.');
   if(d.t==='lobby'){
-    NET.me=+d.you||0;NET.lobby=Array.isArray(d.players)?d.players.slice(0,4).map(e=>({name:String(e&&e.name||'').slice(0,12)})):[];
+    NET.me=+d.you||0;NET.lobby=Array.isArray(d.players)?d.players.slice(0,4).map(e=>({name:String(e&&e.name||'').slice(0,12),skin:skinOf(e&&e.skin)})):[];
     NET.code=String(d.code||NET.code).slice(0,4);if([3,5,7].includes(d.target))G.target=d.target;
     if(NET.inMatch||$('#lobby').classList.contains('hide')){NET.inMatch=false;enterLobby()}else renderLobby();
     return}
   if(d.t==='start'){
     NET.me=+d.you||0;G.n=clamp(+d.n|0,2,4);if([3,5,7].includes(d.target))G.target=d.target;
-    NET.inMatch=true;beginMatch(Array.isArray(d.names)?d.names:[]);return}
+    NET.inMatch=true;beginMatch(Array.isArray(d.names)?d.names:[],Array.isArray(d.skins)?d.skins:[]);return}
   if(d.t==='s'&&NET.inMatch&&Array.isArray(d.p))applySnap(d);
 }
 function applySnap(d){
@@ -1297,8 +1504,8 @@ function clientUpdate(dt){
   updateParts(dt);G.shake=Math.max(0,G.shake-dt*30);
 }
 
-$('#onlineBtn').addEventListener('click',()=>{audio();openOnline()});
-$('#onBack').addEventListener('click',()=>showScreen('#menu'));
+$('#goOnline').addEventListener('click',()=>{audio();sfx('pick');openOnline()});
+$('#onBack').addEventListener('click',()=>showScreen('#home'));
 $('#create').addEventListener('click',()=>{audio();createRoom()});
 $('#join').addEventListener('click',()=>{audio();joinRoom()});
 $('#code').addEventListener('keydown',e=>{if(e.key==='Enter')joinRoom()});
@@ -1316,6 +1523,7 @@ G.layout=Math.random()*MAPS.length|0;buildMap(G.layout);
 applyLayout();
 addEventListener('resize',resize);
 resize();
+for(const e of document.querySelectorAll('.ci'))if(!e.innerHTML)e.innerHTML=COIN;
 toMenu();
 try{$('#pname').value=localStorage.getItem('tanky-name')||''}catch(e){}
 {const rc=(QS.get('room')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4);

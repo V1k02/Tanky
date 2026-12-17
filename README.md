@@ -1,11 +1,32 @@
 # Tanky
 
-A 2D tank battle for 2–4 players, either sharing one iPad or online with each player on their own device. No build step: it is a static site (`index.html` plus a few assets) that runs on GitHub Pages.
+A 2D tank battle for 1–4 players: alone against computer tanks, 2–4 players sharing one iPad, or online with each player on their own device. No build step: it is a static site (`index.html` plus a few assets) that runs on GitHub Pages.
 
 **Play now: https://v1k02.github.io/Tanky/**
 
 ## Home screen
-The home screen has two big buttons, **Local battle** (everyone around one iPad) and **Online battle** (each player on their own device), plus **Garage**, **Controls** and **Sound**. Your coin balance is in the top-right corner, and tanks roam the arena behind the menu.
+The home screen has three big buttons, **Solo vs bots** (you against computer tanks), **Local battle** (everyone around one iPad) and **Online battle** (each player on their own device), plus **Garage**, **Controls** and **Sound**. Your coin balance is in the top-right corner, and tanks roam the arena behind the menu.
+
+## Solo vs bots
+Play alone against 1–3 computer tanks (Rusty, Bolt and Sprocket), first to 3, 5 or 7 rounds.
+- **Easy:** bots drive slowly, aim loosely and take their time to shoot.
+- **Normal:** bots lead moving targets, sometimes dodge shells, try ricochet shots and pick up power-ups.
+- **Hard:** quick, accurate bots that dodge most shells, bank shots off walls to hit you behind cover and grab every power-up.
+
+Bots plan routes around walls and water, shoot through crates in the way, and also fight each other. You play with your equipped skin and your controls sit at the bottom (landscape) or below the arena (portrait). Solo wins don't pay coins.
+
+## Modifiers
+Every setup screen (solo, local and the online room) has a **Modifiers** panel. Turn on any mix of them, or tap **Surprise me** for 2 random ones:
+- **Ice Age:** the whole arena turns to slippery ice
+- **Super Bounce:** shells bounce 6 times and fly longer
+- **One Hit:** every tank has just 1 health
+- **Turbo:** tanks drive and turn much faster
+- **Trigger Happy:** everyone always has rapid fire
+- **Power-up Rain:** power-ups drop every couple of seconds
+- **Trick Shots:** shells only hurt after a bounce
+- **Night:** the arena is dark and you only see what is near the tanks and shells
+
+Active modifiers are shown under the arena name at the start of each round. Online, the room creator picks them and everyone else sees the choice live. Your last choice is remembered.
 
 ## Portrait phones and tablets
 Tanky also plays with the device held upright. The arena turns a quarter turn so it runs down the screen, and the controls move into the space above and below it instead of covering the map:

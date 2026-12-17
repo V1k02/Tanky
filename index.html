@@ -174,7 +174,11 @@ button.chip{cursor:pointer}
 .chip em{font-style:normal;font-size:12px;font-weight:800;color:var(--gold);background:rgba(0,0,0,.25);border-radius:8px;padding:1px 8px;margin-top:3px}
 /* game modes */
 .gmbox{margin:12px 0 4px}
-.gmodes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.gmodes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gtm{display:flex;align-items:center;justify-content:center;gap:10px;background:rgba(0,0,0,.18);box-shadow:inset 0 0 0 2px rgba(255,215,150,.18)}
+.sw{position:relative;flex:none;width:36px;height:22px;border-radius:11px;background:rgba(255,255,255,.18);transition:background .15s}
+.sw::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#e9d6b6;transition:transform .15s}
+.gtm.on .sw{background:var(--gold)}.gtm.on .sw::after{transform:translateX(14px);background:#3a220c}
 .gm{min-height:52px;padding:6px 8px;border-radius:14px;background:rgba(0,0,0,.28);font-family:"Lilita One";font-size:18px;line-height:1.1;color:#e9d6b6;box-shadow:inset 0 0 0 2px transparent}
 .gm.on{background:rgba(255,197,61,.15);box-shadow:inset 0 0 0 2px var(--gold);color:var(--gold)}
 .gmodes.ro .gm{pointer-events:none}.gmodes.ro .gm:not(.on){opacity:.45}
@@ -217,7 +221,7 @@ button.chip{cursor:pointer}
   .modes{flex-direction:column;gap:16px;margin:20px 0 18px;width:100%;align-items:center}
   .mode{width:min(360px,100%);display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;padding:16px 18px}
   .mode svg{width:84px;height:54px;margin:0;grid-row:span 2}.mode b{font-size:28px}.mode small{margin-top:2px;font-size:13px}
-  .modes.three .mode{width:min(360px,100%)}.modgrid,.gmodes{grid-template-columns:1fr 1fr}
+  .modes.three .mode{width:min(360px,100%)}.modgrid,.gmodes{grid-template-columns:1fr 1fr}.gtm{grid-column:1/-1}
   .mode .badge{top:10px;right:10px;font-size:0;gap:0;padding:3px}.mode .badge svg{width:22px;height:22px}
   .pill{padding:0 16px 0 12px;font-size:15px}
   .skins{grid-template-columns:repeat(2,1fr);gap:8px}.skin img{width:108px;height:94px;margin:-10px 0 -12px}
@@ -453,16 +457,21 @@ const winPrize=n=>50+25*Math.max(0,n-2);
 /* solo coins: harder bots and more of them pay more */
 const SOLOPRIZE={easy:[10,15,20],normal:[25,35,45],hard:[50,70,90]};
 const soloPrize=(d,b)=>(SOLOPRIZE[d]||SOLOPRIZE.normal)[clamp(b|0,1,3)-1];
-/* game modes */
-const MODES=[
-  {id:'ffa',name:'Battle',d:'Last tank standing wins the round.'},
-  {id:'koth',name:'King of the Hill',d:'Hold the hill on your own for 10 seconds in total to win the round; after 90 seconds the most hill time wins. Destroyed tanks come back after 4 seconds.'},
-  {id:'teams',name:'Teams 2v2',d:'Red & Gold against Blue & Mint. Shells pass through teammates; last team standing wins the round.'},
-  {id:'tkoth',name:'2v2 King of the Hill',d:'Red & Gold against Blue & Mint. Your team scores while you are on the hill and no enemy is: 10 seconds in total wins the round. Destroyed tanks come back after 4 seconds.'}];
-/* team rules (Teams 2v2, 2v2 King of the Hill) and hill rules (King of the Hill, 2v2 King of the Hill) */
-const TM=m=>m==='teams'||m==='tkoth',KH=m=>m==='koth'||m==='tkoth';
-const modeOk=v=>MODES.some(m=>m.id===v);
-let GMODE=(()=>{try{const v=localStorage.getItem('tanky-gmode');return modeOk(v)?v:'ffa'}catch(e){return'ffa'}})();
+/* game modes: a goal (Battle, King of the Hill, ...) that can be played alone or in teams of two.
+   A mode is written as the goal plus '+teams' when teams are on: 'ffa', 'koth', 'ffa+teams', 'koth+teams' */
+const GOALS=[
+  {id:'ffa',name:'Battle',d:'Last tank standing wins the round.',dt:'Last team standing wins the round.'},
+  {id:'koth',name:'King of the Hill',d:'Hold the hill on your own for 10 seconds in total to win the round; after 90 seconds the most hill time wins. Destroyed tanks come back after 4 seconds.',
+   dt:'Your team scores while you are on the hill and no enemy is: 10 seconds in total wins the round; after 90 seconds the most hill time wins. Destroyed tanks come back after 4 seconds.'}];
+function parseMode(m){const [g,t,x]=String(m||'').split('+');return{goal:GOALS.some(o=>o.id===g)?g:'ffa',teams:t==='teams'&&x===undefined}}
+const mkMode=(g,t)=>g+(t?'+teams':'');
+const modeOk=v=>typeof v==='string'&&(({goal,teams})=>mkMode(goal,teams))(parseMode(v))===v;
+const MCACHE=new Map(),pm=m=>{let r=MCACHE.get(m);if(!r){r=parseMode(m);MCACHE.set(m,r)}return r};
+/* team rules and hill rules, whichever goal they come with */
+const TM=m=>pm(m).teams,KH=m=>pm(m).goal==='koth';
+function modeName(m){const {goal,teams}=pm(m);return[goal!=='ffa'?GOALS.find(o=>o.id===goal).name:'',teams?'Teams 2v2':''].filter(Boolean).join(' · ')}
+function modeDesc(m){const {goal,teams}=pm(m),g=GOALS.find(o=>o.id===goal);return teams?'Red & Gold against Blue & Mint; shells pass through teammates. '+g.dt:g.d}
+let GMODE=(()=>{try{let v=localStorage.getItem('tanky-gmode');v={teams:'ffa+teams',tkoth:'koth+teams'}[v]||v;return modeOk(v)?v:'ffa'}catch(e){return'ffa'}})();
 function saveMode(){try{localStorage.setItem('tanky-gmode',GMODE)}catch(e){}}
 const HOLD=10,TEAMC=['#ff9440','#45c8ff'];
 const team=p=>p.i%2;
@@ -1352,7 +1361,7 @@ function seatMessage(p){
   const R=G.result,me=wonBy(p),tm=TM(G.mode),vb=tm?' win':' wins';
   if(G.state==='over'&&R&&R.w)return me?[tm?'Your team wins the match!':'You win the match!',tm?32:38]:[wname(R.w)+vb+' the match',28];
   if(R)return!R.w?['Draw!',40]:me?[tm?'Your team wins the round!':'You win the round!',tm?30:34]:[wname(R.w)+vb+' the round',26];
-  if(G.count>0)return[String(Math.ceil(G.count)),72,MAPS[G.layout].name+(G.mode!=='ffa'?' · '+MODES.find(m=>m.id===G.mode).name:''),modsLine()];
+  if(G.count>0)return[String(Math.ceil(G.count)),72,MAPS[G.layout].name+(modeName(G.mode)?' · '+modeName(G.mode):''),modsLine()];
   if(G.goT>0)return['Go!',72];
   return null;
 }
@@ -1650,7 +1659,7 @@ $('#garage').addEventListener('click',e=>{const b=e.target.closest('button');if(
 $('#garageBack').addEventListener('click',()=>{showScreen('#home');renderCoins()});
 function segment(id,cb){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   for(const x of $(id).children)x.classList.toggle('on',x===b);cb(+b.dataset.n)})}
-segment('#pc',n=>{G.n=n;if(n<4&&TM(GMODE)){GMODE='ffa';saveMode();renderModes()}renderChips()});
+segment('#pc',n=>{G.n=n;if(n<4&&TM(GMODE)){GMODE=mkMode(pm(GMODE).goal,false);saveMode();renderModes()}renderChips()});
 let LOCALT=5;
 segment('#ft',n=>{LOCALT=n});
 function showOver(){
@@ -1718,18 +1727,18 @@ $('#soloBack').addEventListener('click',()=>{G.solo=false;showScreen('#home')});
 $('#soloStart').addEventListener('click',()=>{audio();G.solo=true;startMatch()});
 $('#layoutSolo').addEventListener('click',()=>openLayout('solo'));
 function renderModes(){
-  for(const box of document.querySelectorAll('.gmbox')){const lobby=!!box.closest('#lobby'),ro=lobby&&NET.role==='client',cur=ro?(NET.lmode||'ffa'):GMODE;
+  for(const box of document.querySelectorAll('.gmbox')){const lobby=!!box.closest('#lobby'),ro=lobby&&NET.role==='client',cur=ro?(NET.lmode||'ffa'):GMODE,{goal,teams}=pm(cur);
     const gr=box.querySelector('.gmodes');gr.classList.toggle('ro',ro);
-    gr.innerHTML=MODES.map(m=>`<button class="gm${m.id===cur?' on':''}" data-gm="${m.id}" aria-pressed="${m.id===cur}">${m.name}</button>`).join('');
-    const solo=!!box.closest('#solo');
-    const md=MODES.find(m=>m.id===cur).d;
-    box.querySelector('.gmnote').textContent=solo&&TM(cur)?'You and Bolt (Gold) against Rusty and Sprocket. '+(cur==='tkoth'?'Your team scores while you hold the hill and no enemy is on it.':'Shells pass through teammates.')
-      :lobby&&TM(cur)?md+' Empty seats are filled with bots.':md}
+    gr.innerHTML=GOALS.map(g=>`<button class="gm${g.id===goal?' on':''}" data-goal="${g.id}" aria-pressed="${g.id===goal}">${g.name}</button>`).join('')+
+      `<button class="gm gtm${teams?' on':''}" role="switch" aria-checked="${teams}"><span class="sw"></span>Teams 2v2</button>`;
+    box.querySelector('.gmnote').textContent=box.closest('#solo')&&teams?'You and Bolt (Gold) against Rusty and Sprocket. '+GOALS.find(o=>o.id===goal).dt
+      :modeDesc(cur)+(lobby&&teams?' Empty seats are filled with bots.':'')}
   for(const b of $('#pc').children)b.classList.toggle('on',+b.dataset.n===G.n);
 }
 document.addEventListener('click',e=>{const b=e.target.closest('.gm');if(!b)return;
   if(b.closest('#lobby')&&NET.role!=='host')return;
-  GMODE=modeOk(b.dataset.gm)?b.dataset.gm:'ffa';saveMode();sfx('pick');
+  const m=parseMode(GMODE);if(b.classList.contains('gtm'))m.teams=!m.teams;else if(b.dataset.goal)m.goal=b.dataset.goal;
+  GMODE=mkMode(m.goal,m.teams);saveMode();sfx('pick');
   if(TM(GMODE)){G.n=4;renderChips()}
   renderModes();renderSolo();if(NET.role==='host'&&!NET.inMatch){unready();broadcastLobby()}});
 function renderSolo(){
@@ -1799,7 +1808,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&!NET.role)
 /* ---------- online multiplayer ----------
    Devices connect peer to peer (WebRTC) through PeerJS; its public server only introduces them.
    The room creator's device runs the game; the others send their controls and draw the snapshots it sends back. */
-const PROTO=4,PREFIX='tanky-v1-',CODECH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',INTERP=100;
+const PROTO=5,PREFIX='tanky-v1-',CODECH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',INTERP=100;
 const r1=v=>Math.round(v*10)/10,r2=v=>Math.round(v*100)/100,r3=v=>Math.round(v*1000)/1000;
 let netBusy=false;
 function loadPeer(){

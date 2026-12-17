@@ -174,7 +174,7 @@ button.chip{cursor:pointer}
 .chip em{font-style:normal;font-size:12px;font-weight:800;color:var(--gold);background:rgba(0,0,0,.25);border-radius:8px;padding:1px 8px;margin-top:3px}
 /* game modes */
 .gmbox{margin:12px 0 4px}
-.gmodes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gmodes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .gm{min-height:52px;padding:6px 8px;border-radius:14px;background:rgba(0,0,0,.28);font-family:"Lilita One";font-size:18px;line-height:1.1;color:#e9d6b6;box-shadow:inset 0 0 0 2px transparent}
 .gm.on{background:rgba(255,197,61,.15);box-shadow:inset 0 0 0 2px var(--gold);color:var(--gold)}
 .gmodes.ro .gm{pointer-events:none}.gmodes.ro .gm:not(.on){opacity:.45}
@@ -217,7 +217,7 @@ button.chip{cursor:pointer}
   .modes{flex-direction:column;gap:16px;margin:20px 0 18px;width:100%;align-items:center}
   .mode{width:min(360px,100%);display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;padding:16px 18px}
   .mode svg{width:84px;height:54px;margin:0;grid-row:span 2}.mode b{font-size:28px}.mode small{margin-top:2px;font-size:13px}
-  .modes.three .mode{width:min(360px,100%)}.modgrid{grid-template-columns:1fr 1fr}
+  .modes.three .mode{width:min(360px,100%)}.modgrid,.gmodes{grid-template-columns:1fr 1fr}
   .mode .badge{top:10px;right:10px;font-size:0;gap:0;padding:3px}.mode .badge svg{width:22px;height:22px}
   .pill{padding:0 16px 0 12px;font-size:15px}
   .skins{grid-template-columns:repeat(2,1fr);gap:8px}.skin img{width:108px;height:94px;margin:-10px 0 -12px}
@@ -457,14 +457,17 @@ const soloPrize=(d,b)=>(SOLOPRIZE[d]||SOLOPRIZE.normal)[clamp(b|0,1,3)-1];
 const MODES=[
   {id:'ffa',name:'Battle',d:'Last tank standing wins the round.'},
   {id:'koth',name:'King of the Hill',d:'Hold the hill on your own for 10 seconds in total to win the round; after 90 seconds the most hill time wins. Destroyed tanks come back after 4 seconds.'},
-  {id:'teams',name:'Teams 2v2',d:'Red & Gold against Blue & Mint. Shells pass through teammates; last team standing wins the round.'}];
+  {id:'teams',name:'Teams 2v2',d:'Red & Gold against Blue & Mint. Shells pass through teammates; last team standing wins the round.'},
+  {id:'tkoth',name:'2v2 King of the Hill',d:'Red & Gold against Blue & Mint. Your team scores while you are on the hill and no enemy is: 10 seconds in total wins the round. Destroyed tanks come back after 4 seconds.'}];
+/* team rules (Teams 2v2, 2v2 King of the Hill) and hill rules (King of the Hill, 2v2 King of the Hill) */
+const TM=m=>m==='teams'||m==='tkoth',KH=m=>m==='koth'||m==='tkoth';
 const modeOk=v=>MODES.some(m=>m.id===v);
 let GMODE=(()=>{try{const v=localStorage.getItem('tanky-gmode');return modeOk(v)?v:'ffa'}catch(e){return'ffa'}})();
 function saveMode(){try{localStorage.setItem('tanky-gmode',GMODE)}catch(e){}}
 const HOLD=10,TEAMC=['#ff9440','#45c8ff'];
 const team=p=>p.i%2;
-const ally=(a,b)=>G.mode==='teams'&&!!a&&!!b&&a!==b&&team(a)===team(b);
-const winners=w=>!w?[]:G.mode==='teams'?G.players.filter(q=>team(q)===team(w)):[w];
+const ally=(a,b)=>TM(G.mode)&&!!a&&!!b&&a!==b&&team(a)===team(b);
+const winners=w=>!w?[]:TM(G.mode)?G.players.filter(q=>team(q)===team(w)):[w];
 const wname=w=>winners(w).map(pname).join(' & ');
 const wonBy=p=>!!(G.result&&G.result.w&&winners(G.result.w).includes(p));
 const COIN='<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17.5" r="13" fill="#a76a12"/><circle cx="16" cy="15" r="13" fill="#ffc53d"/><circle cx="16" cy="15" r="9.6" fill="none" stroke="#e8960f" stroke-width="2"/><path d="M16 8.6l1.9 3.9 4.3.6-3.1 3 .7 4.3-3.8-2-3.8 2 .7-4.3-3.1-3 4.3-.6z" fill="#fff3c4"/></svg>';
@@ -568,7 +571,7 @@ let PORT=false,ML=0,MR=0;
 /* FLIP: with one player on this device and the screen upright, the view turns the other way round when this
    player starts at the right end, so your own tank always starts at the bottom of the screen */
 let FLIP=false;
-function rightStart(i,n){if(G.mode==='teams')return i%2===1;const s=SEATS[n]&&SEATS[n][i];return s==='R'||s==='B'}
+function rightStart(i,n){if(TM(G.mode))return i%2===1;const s=SEATS[n]&&SEATS[n][i];return s==='R'||s==='B'}
 const uiSeat=()=>PORT?(FLIP?'R':'L'):'B';
 const PROT=()=>FLIP?-Math.PI/2:Math.PI/2;
 const vx0=()=>PORT?-ML:0,vx1=()=>PORT?W+MR:W;
@@ -787,7 +790,7 @@ function teamSpawn(p){return freeSpot(team(p)?W-cw*1.5:cw*1.5,(p.i>>1)?H-rh*3.5:
 /* King of the Hill: everyone starts in a corner, the same distance from the middle */
 function cornerSpawn(p){const k={L:[0,1],R:[1,0],B:[1,1],T:[0,0]}[p.seat]||[0,0];return freeSpot(k[0]?W-cw*1.5:cw*1.5,k[1]?H-rh*1.5:rh*1.5)}
 function resetTank(p){
-  const play=G.state!=='menu',[x,y]=play&&G.mode==='teams'?teamSpawn(p):play&&(G.mode==='koth'||single()&&G.players.length>2)?cornerSpawn(p):spawnPos(p.seat);
+  const play=G.state!=='menu',[x,y]=play&&TM(G.mode)?teamSpawn(p):play&&(KH(G.mode)||single()&&G.players.length>2)?cornerSpawn(p):spawnPos(p.seat);
   const a=Math.atan2(H/2-y,W/2-x);
   Object.assign(p,{x,y,a,ta:a,vx:0,vy:0,rev:false,ammo:AMMO,reload:0,idle:0,trickle:0,aimA:null,fireQ:null,kt:0,hp:maxHp(),alive:true,cool:0,shield:0,triple:0,rapid:0,flash:0,recoil:0,tl:0,tr:0,lx:x,ly:y});
   if(p.gone){p.alive=false;p.x=p.y=-999}
@@ -795,7 +798,7 @@ function resetTank(p){
 function newRound(){
   G.round++;let li;do{li=Math.random()*MAPS.length|0}while(li===G.layout);G.layout=li;
   G.seed=(Math.random()*1e9)|0;buildMap(li);
-  if(G.mode==='koth')pickHill();else G.hill=null;G.rt=0;
+  if(KH(G.mode))pickHill();else G.hill=null;G.rt=0;
   G.bullets=[];G.parts=[];G.pups=[];G.endT=-1;G.result=null;G.count=3;G.goT=0;G.pupT=mod('rain')?1:rand(6,9);
   for(const p of G.players){resetTank(p);p.hold=0;p.respawn=0}
   paintStatic();fx('sfx','beep');
@@ -803,10 +806,10 @@ function newRound(){
 function startMatch(){
   if(NET.role==='host')return startOnline();
   G.reseat=false;G.preview=false;G.state='play';G.mods=new Set(LMODS);G.mode=GMODE;G.paid=false;G.newChal=[];resize();
-  if(G.solo){G.n=G.mode==='teams'?4:SOLO.bots+1;G.target=SOLO.target;G.diff=SOLO.diff;
+  if(G.solo){G.n=TM(G.mode)?4:SOLO.bots+1;G.target=SOLO.target;G.diff=SOLO.diff;
     makePlayers(G.n,['You',...BOTNAMES],[WAL.skin,...BOTNAMES.map(()=>SKINS[1+Math.random()*(SKINS.length-1)|0].id)]);
     for(const p of G.players)if(p.i>0){p.bot=newBot(SOLO.diff);p.isBot=true}}
-  else{G.target=LOCALT;G.diff=null;if(G.mode==='teams')G.n=4;makePlayers(G.n)}
+  else{G.target=LOCALT;G.diff=null;if(TM(G.mode))G.n=4;makePlayers(G.n)}
   G.round=0;G.overT=0;
   touches.clear();
   $('#menu').classList.add('hide');$('#solo').classList.add('hide');$('#home').classList.add('hide');$('#over').classList.add('hide');$('#paused').classList.add('hide');$('#pause').classList.remove('hide');
@@ -836,6 +839,12 @@ function kothUpdate(dt){
   G.rt=(G.rt||0)+dt;
   if(G.rt>90){const best=G.players.filter(p=>!p.gone).sort((a,b)=>b.hold-a.hold)[0];if(best&&best.hold>0){roundWon(best);return}}
   const on=G.players.filter(p=>p.alive&&Math.hypot(p.x-h.x,p.y-h.y)<h.r);
+  if(TM(G.mode)){/* 2v2: a team scores while only its own tanks are on the hill; teammates share one timer */
+    const ts=new Set(on.map(team));h.owner=ts.size===1?on[0].i:-1;h.contested=ts.size>1;
+    if(ts.size===1){const mem=G.players.filter(q=>team(q)===team(on[0])),b=Math.floor(mem[0].hold);
+      for(const q of mem)q.hold+=dt;if(Math.floor(mem[0].hold)>b)for(const q of on)st(q,'hill');
+      if(mem[0].hold>=HOLD){for(const q of mem)q.hold=HOLD;roundWon(on[0])}}
+    return}
   h.owner=on.length===1?on[0].i:-1;h.contested=on.length>1;
   if(on.length===1){const p=on[0],b=Math.floor(p.hold);p.hold+=dt;if(Math.floor(p.hold)>b)st(p,'hill');
     if(p.hold>=HOLD){p.hold=HOLD;roundWon(p)}}
@@ -848,7 +857,7 @@ function roundWon(w){
     for(const p of G.players)st(p,'play');
     const bots=G.players.some(p=>p.isBot);
     for(const p of ws){st(p,'win');if(NET.role)st(p,'winOnline');if(bots&&G.diff==='hard')st(p,'winHard');
-      if(G.mode==='koth')st(p,'winKoth');if(G.mode==='teams')st(p,'winTeams');if(G.mods&&G.mods.size)st(p,'modwin')}}
+      if(KH(G.mode))st(p,'winKoth');if(TM(G.mode))st(p,'winTeams');if(G.mods&&G.mods.size)st(p,'modwin')}}
   else fx('sfx','pick');
 }
 /* challenge progress: counted on the device of the player it belongs to (solo and online only) */
@@ -1084,7 +1093,7 @@ function hitTank(p,b){
 function killTank(p,b){
   p.alive=false;fx('kill',p.i,p.x,p.y);
   if(b&&b.o&&b.o!==p&&!ally(b.o,p)){st(b.o,'kill');if(b.b>0)st(b.o,'ric')}
-  if(G.mode==='koth')p.respawn=4;
+  if(KH(G.mode))p.respawn=4;
   for(const q of G.players){if(!q.alive)continue;const dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy);if(d<150&&d>0){const k=330*(1-d/150);q.vx+=dx/d*k;q.vy+=dy/d*k}}
 }
 
@@ -1168,12 +1177,12 @@ function update(dt){
     updateBullets(dt);updatePups(dt);
     for(const c of crates)c.hit=Math.max(0,c.hit-dt);
     if(G.state==='play'){
-      if(G.mode==='koth')kothUpdate(dt);
+      if(KH(G.mode))kothUpdate(dt);
       else{
-        const alive=G.players.filter(p=>p.alive),sides=G.mode==='teams'?new Set(alive.map(team)).size:alive.length;
+        const alive=G.players.filter(p=>p.alive),sides=TM(G.mode)?new Set(alive.map(team)).size:alive.length;
         if(sides<=1&&G.endT<0&&!G.result)G.endT=1.4;
         if(G.endT>=0){G.endT-=dt;if(G.endT<0&&!G.result){
-          const al=G.players.filter(p=>p.alive),w=G.mode==='teams'&&new Set(al.map(team)).size>1?null:al[0]||null;
+          const al=G.players.filter(p=>p.alive),w=TM(G.mode)&&new Set(al.map(team)).size>1?null:al[0]||null;
           roundWon(w)}}
       }
       if(G.result&&G.state==='play'){G.result.t-=dt;if(G.result.t<=0)newRound()}
@@ -1275,15 +1284,15 @@ function drawTankFx(g,p){
     circ(g,p.x,p.y,40);g.stroke();g.setLineDash([]);g.globalAlpha=1}
 }
 function drawHill(g){
-  const h=G.hill,o=h.owner>=0&&G.players[h.owner],col=o?o.col.c:h.contested?(G.time*4|0)%2?'#ffffff':'#ff5a4a':'#fff3c4';
+  const h=G.hill,tk=TM(G.mode),o=h.owner>=0&&G.players[h.owner],oc=o?(tk?TEAMC[team(o)]:o.col.c):null,col=oc||(h.contested?(G.time*4|0)%2?'#ffffff':'#ff5a4a':'#fff3c4');
   g.fillStyle=col;g.globalAlpha=.2;circ(g,h.x,h.y,h.r);g.fill();g.globalAlpha=.9;
   g.strokeStyle=col;g.lineWidth=4;g.setLineDash([14,10]);g.lineDashOffset=-G.time*18;circ(g,h.x,h.y,h.r);g.stroke();g.setLineDash([]);g.lineDashOffset=0;
   g.globalAlpha=1;g.strokeStyle='#5b4632';g.lineWidth=3;g.lineCap='round';g.beginPath();g.moveTo(h.x,h.y+14);g.lineTo(h.x,h.y-22);g.stroke();
-  g.fillStyle=o?o.col.c:'#fff3c4';g.beginPath();g.moveTo(h.x+1,h.y-22);g.lineTo(h.x+20,h.y-15);g.lineTo(h.x+1,h.y-8);g.closePath();g.fill();
+  g.fillStyle=oc||'#fff3c4';g.beginPath();g.moveTo(h.x+1,h.y-22);g.lineTo(h.x+20,h.y-15);g.lineTo(h.x+1,h.y-8);g.closePath();g.fill();
   let rr=h.r+9;
-  for(const p of G.players){if(p.gone)continue;
+  for(const p of tk?[0,1].map(t=>G.players.find(q=>team(q)===t)).filter(Boolean):G.players){if(p.gone&&!tk)continue;
     g.strokeStyle='rgba(40,25,10,.35)';g.lineWidth=5;circ(g,h.x,h.y,rr);g.stroke();
-    if(p.hold>0){g.strokeStyle=p.col.c;g.beginPath();g.arc(h.x,h.y,rr,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.min(1,p.hold/HOLD));g.stroke()}
+    if(p.hold>0){g.strokeStyle=tk?TEAMC[team(p)]:p.col.c;g.beginPath();g.arc(h.x,h.y,rr,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.min(1,p.hold/HOLD));g.stroke()}
     rr+=7}
 }
 function drawCrate(g,c){
@@ -1340,7 +1349,7 @@ function drawParts(g,layerTop){
   g.globalAlpha=1;
 }
 function seatMessage(p){
-  const R=G.result,me=wonBy(p),tm=G.mode==='teams',vb=tm?' win':' wins';
+  const R=G.result,me=wonBy(p),tm=TM(G.mode),vb=tm?' win':' wins';
   if(G.state==='over'&&R&&R.w)return me?[tm?'Your team wins the match!':'You win the match!',tm?32:38]:[wname(R.w)+vb+' the match',28];
   if(R)return!R.w?['Draw!',40]:me?[tm?'Your team wins the round!':'You win the round!',tm?30:34]:[wname(R.w)+vb+' the round',26];
   if(G.count>0)return[String(Math.ceil(G.count)),72,MAPS[G.layout].name+(G.mode!=='ffa'?' · '+MODES.find(m=>m.id===G.mode).name:''),modsLine()];
@@ -1422,9 +1431,9 @@ function drawNight(sx,sy){
   g.setTransform(K,0,0,K,0,0);g.globalCompositeOperation='destination-out';
   const light=(x,y,r)=>{const gr=g.createRadialGradient(x,y,r*.3,x,y,r);gr.addColorStop(0,'#000');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;circ(g,x,y,r);g.fill()};
   if(dark){/* one player per screen: only the area around your own tank is visible; once you are out, watch the survivors */
-    if(G.mode==='koth'&&G.hill)light(G.hill.x,G.hill.y,G.hill.r+45);
+    if(KH(G.mode)&&G.hill)light(G.hill.x,G.hill.y,G.hill.r+45);
     if(me&&me.alive&&!me.gone){light(me.x,me.y,NIGHTR*1.25);light(me.x,me.y,NIGHTR)}
-    if(me&&G.mode==='teams')for(const q of G.players)if(q.alive&&ally(q,me))light(q.x,q.y,NIGHTR*.75);
+    if(me&&TM(G.mode))for(const q of G.players)if(q.alive&&ally(q,me))light(q.x,q.y,NIGHTR*.75);
     else for(const p of G.players)if(p.alive)light(p.x,p.y,150);
     g.globalCompositeOperation='source-over';viewT(ctx,1,sx,sy);ctx.drawImage(nightCv,0,0);viewT(ctx,K,sx,sy);return}
   for(const p of G.players)if(p.alive)light(p.x,p.y,p.ui?210:150);
@@ -1444,13 +1453,13 @@ function draw(){
   for(const w of waters){const ph=(w.r*7+w.c*13)%10;for(let i=0;i<2;i++){const t=G.time*.8+ph+i*3.3,al=Math.max(0,Math.sin(t))*.7;if(al<.05)continue;
     const x=w.x+((ph*9+i*23)%(cw-24))+12,y=w.y+((ph*13+i*31)%(rh-20))+10;ctx.globalAlpha=al;ctx.beginPath();ctx.moveTo(x-6,y);ctx.lineTo(x+6,y);ctx.stroke()}}
   ctx.globalAlpha=1;
-  if(G.mode==='koth'&&G.hill&&G.state!=='menu')drawHill(ctx);
+  if(KH(G.mode)&&G.hill&&G.state!=='menu')drawHill(ctx);
   for(const u of G.pups)drawPup(ctx,u);
   for(const p of G.players)if(!p.alive&&!p.gone)drawTank(ctx,p);
   for(const c of crates)drawCrate(ctx,c);
   viewT(ctx,1,sx,sy);ctx.drawImage(wallCv,0,0);viewT(ctx,K,sx,sy);
   drawParts(ctx,false);
-  if(G.mode==='teams'&&G.state!=='menu')for(const p of G.players)if(p.alive){ctx.strokeStyle=TEAMC[team(p)];ctx.globalAlpha=.85;ctx.lineWidth=3.5;circ(ctx,p.x,p.y,31);ctx.stroke();ctx.globalAlpha=1}
+  if(TM(G.mode)&&G.state!=='menu')for(const p of G.players)if(p.alive){ctx.strokeStyle=TEAMC[team(p)];ctx.globalAlpha=.85;ctx.lineWidth=3.5;circ(ctx,p.x,p.y,31);ctx.stroke();ctx.globalAlpha=1}
   for(const p of G.players)if(p.alive)drawTank(ctx,p);
   if(G.state!=='menu')for(const p of G.players)if(p.alive)drawTankFx(ctx,p);
   drawBullets(ctx);
@@ -1530,7 +1539,7 @@ function botUpdate(p,dt){
   const B=p.bot,d=DIFF[B.diff]||DIFF.normal,trick=mod('trick'),maxB=mod('bounce')?6:2;
   p.twin=true;p.kt=0;p.fire=false;
   for(const k of ['think','fireT','pathT','dodgeT','strafeT','back','bankT'])B[k]-=dt;
-  const night=mod('night'),sight=night?NIGHTR*1.1:1e9,hill=G.mode==='koth'&&G.hill,koth=!!hill;
+  const night=mod('night'),sight=night?NIGHTR*1.1:1e9,hill=KH(G.mode)&&G.hill,koth=!!hill;
   let tgt=null,td=1e9,any=false;for(const q of G.players)if(q!==p&&q.alive&&!ally(p,q)){any=true;const e=Math.hypot(q.x-p.x,q.y-p.y);if(e<td&&e<sight){td=e;tgt=q}}
   if(!any&&!koth){p.jx=p.jy=0;p.aimA=null;return}
   /* at night a bot that sees nobody heads to where it last saw someone, or prowls the arena */
@@ -1641,12 +1650,12 @@ $('#garage').addEventListener('click',e=>{const b=e.target.closest('button');if(
 $('#garageBack').addEventListener('click',()=>{showScreen('#home');renderCoins()});
 function segment(id,cb){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   for(const x of $(id).children)x.classList.toggle('on',x===b);cb(+b.dataset.n)})}
-segment('#pc',n=>{G.n=n;if(n<4&&GMODE==='teams'){GMODE='ffa';saveMode();renderModes()}renderChips()});
+segment('#pc',n=>{G.n=n;if(n<4&&TM(GMODE)){GMODE='ffa';saveMode();renderModes()}renderChips()});
 let LOCALT=5;
 segment('#ft',n=>{LOCALT=n});
 function showOver(){
   const w=G.result&&G.result.w;
-  const iWon=!!w&&winners(w).some(p=>p.i===meI()),tm=G.mode==='teams';
+  const iWon=!!w&&winners(w).some(p=>p.i===meI()),tm=TM(G.mode);
   $('#winner').textContent=!w?'Game over':single()&&iWon?(tm?'Your team wins!':'You win!'):wname(w)+(tm?' win!':' wins!');
   $('#winner').style.color=w?w.col.lt:'';
   $('#final').innerHTML=G.players.slice().sort((a,b)=>b.score-a.score).map(p=>`<div class="chip">${tankImg(p.col,p.skin)}<b style="color:${p.col.lt}">${esc(pname(p))}</b><small>${p.gone?'left':p.score+' round'+(p.score===1?'':'s')}</small></div>`).join('');
@@ -1674,7 +1683,7 @@ function renderLayout(){
 }
 function openLayout(from){
   layoutFrom=from;G.lay=true;
-  if(from!=='pause'){G.solo=from==='solo';G.preview=true;resize();makePlayers(G.solo?(GMODE==='teams'?4:SOLO.bots+1):G.n);for(const p of G.players)resetTank(p);for(const s of ['#menu','#home','#solo'])$(s).classList.add('hide')}
+  if(from!=='pause'){G.solo=from==='solo';G.preview=true;resize();makePlayers(G.solo?(TM(GMODE)?4:SOLO.bots+1):G.n);for(const p of G.players)resetTank(p);for(const s of ['#menu','#home','#solo'])$(s).classList.add('hide')}
   else $('#paused').classList.add('hide');
   renderLayout();$('#layout').classList.remove('hide');
 }
@@ -1703,7 +1712,7 @@ $('#editDone').addEventListener('click',()=>setEdit(false));
 $('#editReset').addEventListener('click',()=>{for(const p of ctrlPlayers())delete LS.custom[editKey(p)];saveLayout();layoutControls()});
 $('#layoutDone').addEventListener('click',closeLayout);
 $('#layoutMenu').addEventListener('click',()=>openLayout('menu'));
-$('#goLocal').addEventListener('click',()=>{audio();sfx('pick');G.solo=false;if(GMODE==='teams')G.n=4;showScreen('#menu');renderChips();renderMods();renderModes()});
+$('#goLocal').addEventListener('click',()=>{audio();sfx('pick');G.solo=false;if(TM(GMODE))G.n=4;showScreen('#menu');renderChips();renderMods();renderModes()});
 $('#goSolo').addEventListener('click',()=>{audio();sfx('pick');toMenu('#solo')});
 $('#soloBack').addEventListener('click',()=>{G.solo=false;showScreen('#home')});
 $('#soloStart').addEventListener('click',()=>{audio();G.solo=true;startMatch()});
@@ -1713,20 +1722,21 @@ function renderModes(){
     const gr=box.querySelector('.gmodes');gr.classList.toggle('ro',ro);
     gr.innerHTML=MODES.map(m=>`<button class="gm${m.id===cur?' on':''}" data-gm="${m.id}" aria-pressed="${m.id===cur}">${m.name}</button>`).join('');
     const solo=!!box.closest('#solo');
-    box.querySelector('.gmnote').textContent=solo&&cur==='teams'?'You and Bolt (Gold) against Rusty and Sprocket. Shells pass through teammates.'
-      :lobby&&cur==='teams'?'Red & Gold against Blue & Mint. Empty seats are filled with bots.':MODES.find(m=>m.id===cur).d}
+    const md=MODES.find(m=>m.id===cur).d;
+    box.querySelector('.gmnote').textContent=solo&&TM(cur)?'You and Bolt (Gold) against Rusty and Sprocket. '+(cur==='tkoth'?'Your team scores while you hold the hill and no enemy is on it.':'Shells pass through teammates.')
+      :lobby&&TM(cur)?md+' Empty seats are filled with bots.':md}
   for(const b of $('#pc').children)b.classList.toggle('on',+b.dataset.n===G.n);
 }
 document.addEventListener('click',e=>{const b=e.target.closest('.gm');if(!b)return;
   if(b.closest('#lobby')&&NET.role!=='host')return;
   GMODE=modeOk(b.dataset.gm)?b.dataset.gm:'ffa';saveMode();sfx('pick');
-  if(GMODE==='teams'){G.n=4;renderChips()}
+  if(TM(GMODE)){G.n=4;renderChips()}
   renderModes();renderSolo();if(NET.role==='host'&&!NET.inMatch){unready();broadcastLobby()}});
 function renderSolo(){
   for(const b of $('#sbots').children)b.classList.toggle('on',+b.dataset.n===SOLO.bots);
   for(const b of $('#sdiff').children)b.classList.toggle('on',b.dataset.v===SOLO.diff);
   for(const b of $('#sft').children)b.classList.toggle('on',+b.dataset.n===SOLO.target);
-  const tm=GMODE==='teams';$('#sbots').classList.toggle('ro',tm);if(tm)for(const b of $('#sbots').children)b.classList.toggle('on',b.dataset.n==='3');
+  const tm=TM(GMODE);$('#sbots').classList.toggle('ro',tm);if(tm)for(const b of $('#sbots').children)b.classList.toggle('on',b.dataset.n==='3');
   $('#soloPrize').innerHTML=`<span class="ci">${COIN}</span>Win the match: ${soloPrize(SOLO.diff,tm?2:SOLO.bots)} coins`}
 $('#sbots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SOLO.bots=+b.dataset.n;saveSolo();renderSolo()});
 $('#sdiff').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SOLO.diff=b.dataset.v;saveSolo();renderSolo()});
@@ -1769,7 +1779,7 @@ $('#again').addEventListener('click',()=>NET.role?toggleReady():startMatch());
 $('#tomenu').addEventListener('click',()=>NET.role==='host'?backToLobby():NET.role?leaveRoom():toMenu(G.solo?undefined:'#menu'));
 /* coins a match win pays on this device: solo by bot level, online by the number of people beaten */
 function matchPrize(){const bots=G.players.filter(p=>p.isBot).length,hum=G.players.length-bots;
-  if(!NET.role||hum<2)return soloPrize(G.diff,G.mode==='teams'?2:bots);return winPrize(hum)}
+  if(!NET.role||hum<2)return soloPrize(G.diff,TM(G.mode)?2:bots);return winPrize(hum)}
 /* settings: volumes and the controls layout, from the home screen or the pause menu */
 let setFrom='home';
 function renderSettings(){$('#volMusic').value=Math.round(AV.music*100);$('#volSfx').value=Math.round(AV.sfx*100);
@@ -1789,7 +1799,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&!NET.role)
 /* ---------- online multiplayer ----------
    Devices connect peer to peer (WebRTC) through PeerJS; its public server only introduces them.
    The room creator's device runs the game; the others send their controls and draw the snapshots it sends back. */
-const PROTO=3,PREFIX='tanky-v1-',CODECH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',INTERP=100;
+const PROTO=4,PREFIX='tanky-v1-',CODECH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',INTERP=100;
 const r1=v=>Math.round(v*10)/10,r2=v=>Math.round(v*100)/100,r3=v=>Math.round(v*1000)/1000;
 let netBusy=false;
 function loadPeer(){
@@ -1982,7 +1992,7 @@ function beginMatch(names,skins,mods,mode,bots,bdiff){
 function startOnline(){
   if(NET.role!=='host'||!allReady())return;
   if(NET.goT){clearTimeout(NET.goT);NET.goT=0}unready();
-  if(GMODE==='teams')while(NET.lobby.length<4)addBot();
+  if(TM(GMODE))while(NET.lobby.length<4)addBot();
   const names=NET.lobby.map(e=>e.name),skins=NET.lobby.map(e=>e.skin),mods=[...LMODS],bots=NET.lobby.map((e,i)=>e.bot?i:-1).filter(i=>i>=0);
   G.n=NET.lobby.length;NET.inMatch=true;
   NET.lobby.forEach((e,i)=>{if(e.conn)try{e.conn.send({t:'start',n:G.n,you:i,names,skins,target:G.target,mods,mode:GMODE,bots,bdiff:NET.bdiff})}catch(_){}});

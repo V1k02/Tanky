@@ -12,6 +12,7 @@ Every setup screen (solo, local and the online room) lets you pick a mode:
 - **Battle:** last tank standing wins the round.
 - **King of the Hill:** a hill (a dashed circle with a flag) sits on the open patch nearest the middle. Hold it on your own for 10 seconds in total to win the round; while two or more tanks are on it, nobody scores. Coloured rings around the hill show each player's progress. Destroyed tanks come back in their corner after 4 seconds. If nobody makes it in 90 seconds, the tank with the most hill time wins the round.
 - **Teams 2v2:** Red & Gold against Blue & Mint, always 4 tanks. Teammates start side by side, wear a matching ring (orange or blue) and their shells pass through each other. The last team standing wins the round, and both teammates score. Solo: you and Bolt against Rusty and Sprocket. Online: empty seats are filled with bots.
+- **2v2 King of the Hill:** the same teams fight over the hill. Your team's timer runs while one or both of you are on the hill and no enemy is; teammates share one timer, and 10 seconds in total wins the round for both of you. The hill and its progress rings turn your team colour (orange or blue). Destroyed tanks come back after 4 seconds next to their teammate's start. Solo and online work just like Teams 2v2.
 
 ## Solo vs bots
 Play alone against 1–3 computer tanks (Rusty, Bolt and Sprocket), first to 3, 5 or 7 rounds.

@@ -615,7 +615,7 @@ cv.addEventListener('pointerdown',e=>{
     if(df<FR&&(df<bd||df<60*Z)){bd=df<60*Z?-1:df;best={p,k:'fire'}} /* a touch on the fire button itself always fires */
   }
   if(!best)return;
-  if(best.k==='joy'){const fx=LS.stick==='fixed';touches.set(e.pointerId,{p:best.p,k:'joy',fixed:fx,ox:fx?best.p.cj.x:pt.x,oy:fx?best.p.cj.y:pt.y,x:pt.x,y:pt.y});best.p.joyId=e.pointerId}
+  if(best.k==='joy'){const fixd=LS.stick==='fixed';touches.set(e.pointerId,{p:best.p,k:'joy',fixed:fixd,ox:fixd?best.p.cj.x:pt.x,oy:fixd?best.p.cj.y:pt.y,x:pt.x,y:pt.y});best.p.joyId=e.pointerId}
   else{touches.set(e.pointerId,{p:best.p,k:'fire',ox:pt.x,oy:pt.y,x:pt.x,y:pt.y,out:false});best.p.fireN++;best.p.fireId=e.pointerId}
   try{cv.setPointerCapture(e.pointerId)}catch(_){}
 },{passive:false});
@@ -708,12 +708,12 @@ function updateTank(p,dt,frozen){
     target=MAXSP*su.max*m*Math.max(0,Math.cos(d))*(p.rev?-.65:1);
   }
   /* split velocity into forward and sideways parts: engine and brakes act forward, grip kills sideways slide */
-  const fx=Math.cos(p.a),fy=Math.sin(p.a);
-  let vf=p.vx*fx+p.vy*fy,vl=-p.vx*fy+p.vy*fx;
+  const hx=Math.cos(p.a),hy=Math.sin(p.a);
+  let vf=p.vx*hx+p.vy*hy,vl=-p.vx*hy+p.vy*hx;
   const speeding=target*vf>=0&&Math.abs(target)>Math.abs(vf),acc=speeding?su.acc:su.brake;
   vf+=clamp(target-vf,-acc*dt,acc*dt);
   vl*=Math.exp(-su.grip*dt);
-  p.vx=vf*fx-vl*fy;p.vy=vf*fy+vl*fx;
+  p.vx=vf*hx-vl*hy;p.vy=vf*hy+vl*hx;
   p.x+=p.vx*dt;p.y+=p.vy*dt;collideTank(p);
   p.tl+=vf*dt;p.tr+=vf*dt;
   if(!twin)p.ta=p.a;
@@ -1081,21 +1081,21 @@ function drawControls(g){
     g.fillStyle=c.c;circ(g,kx,ky,27*Z);g.fill();
     g.fillStyle='rgba(255,255,255,.3)';circ(g,kx-7*Z,ky-8*Z,9*Z);g.fill();
     const ft=LS.aim==='twin'&&p.fireId!=null&&touches.get(p.fireId),pressed=p.fireN>0;
-    let fx=p.cf.x,fy=p.cf.y;const R=(ft?40:pressed?48:52)*Z;
-    if(ft){let dx=ft.x-ft.ox,dy=ft.y-ft.oy;const l=Math.hypot(dx,dy);if(l>KNOB){dx=dx/l*KNOB;dy=dy/l*KNOB}fx=ft.ox+dx;fy=ft.oy+dy;
+    let fbx=p.cf.x,fby=p.cf.y;const R=(ft?40:pressed?48:52)*Z;
+    if(ft){let dx=ft.x-ft.ox,dy=ft.y-ft.oy;const l=Math.hypot(dx,dy);if(l>KNOB){dx=dx/l*KNOB;dy=dy/l*KNOB}fbx=ft.ox+dx;fby=ft.oy+dy;
       g.fillStyle='rgba(40,25,10,.28)';circ(g,ft.ox,ft.oy,KNOB+16*Z);g.fill();g.strokeStyle=c.c;g.lineWidth=3;g.stroke();
       g.strokeStyle='rgba(255,250,235,.5)';g.setLineDash([3,6]);circ(g,ft.ox,ft.oy,AIMDZ);g.stroke();g.setLineDash([])}
-    else{g.fillStyle='rgba(40,25,10,.3)';circ(g,fx,fy+6*Z,56*Z);g.fill()}
-    g.fillStyle=c.dk;circ(g,fx,fy+(pressed?2:5)*Z,R);g.fill();
-    g.fillStyle=c.c;circ(g,fx,fy,R);g.fill();
-    g.fillStyle='rgba(255,255,255,.2)';g.beginPath();g.arc(fx,fy,R-6*Z,Math.PI*1.05,Math.PI*1.95);g.fill();
-    if(p.alive&&p.reload>0){g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=6;g.lineCap='round';g.beginPath();g.arc(fx,fy,R+8*Z,-Math.PI/2,-Math.PI/2+Math.PI*2*(1-p.reload/RELOAD));g.stroke()}
+    else{g.fillStyle='rgba(40,25,10,.3)';circ(g,fbx,fby+6*Z,56*Z);g.fill()}
+    g.fillStyle=c.dk;circ(g,fbx,fby+(pressed?2:5)*Z,R);g.fill();
+    g.fillStyle=c.c;circ(g,fbx,fby,R);g.fill();
+    g.fillStyle='rgba(255,255,255,.2)';g.beginPath();g.arc(fbx,fby,R-6*Z,Math.PI*1.05,Math.PI*1.95);g.fill();
+    if(p.alive&&p.reload>0){g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=6;g.lineCap='round';g.beginPath();g.arc(fbx,fby,R+8*Z,-Math.PI/2,-Math.PI/2+Math.PI*2*(1-p.reload/RELOAD));g.stroke()}
     const sr=seatInfo(p.ui).rot,ia=Math.atan2(-Math.cos(sr),Math.sin(sr));
     for(let i=0;i<AMMO;i++){const an=ia+(i-(AMMO-1)/2)*.3,px=p.cf.x+Math.cos(an)*68*Z,py=p.cf.y+Math.sin(an)*68*Z;
       circ(g,px,py,5.5*Z);g.fillStyle=i<p.ammo?'#fff3d0':'rgba(40,25,10,.35)';g.fill();g.strokeStyle=c.dk;g.lineWidth=1.5;g.stroke()}
     g.globalAlpha=a*(p.reload>0?.4:1);
-    g.strokeStyle='#fff8e8';g.lineWidth=4*Z;g.lineCap='round';circ(g,fx,fy,17*Z);g.stroke();
-    g.beginPath();for(let i=0;i<4;i++){const an=i*Math.PI/2;g.moveTo(fx+Math.cos(an)*10*Z,fy+Math.sin(an)*10*Z);g.lineTo(fx+Math.cos(an)*27*Z,fy+Math.sin(an)*27*Z)}g.stroke();
+    g.strokeStyle='#fff8e8';g.lineWidth=4*Z;g.lineCap='round';circ(g,fbx,fby,17*Z);g.stroke();
+    g.beginPath();for(let i=0;i<4;i++){const an=i*Math.PI/2;g.moveTo(fbx+Math.cos(an)*10*Z,fby+Math.sin(an)*10*Z);g.lineTo(fbx+Math.cos(an)*27*Z,fby+Math.sin(an)*27*Z)}g.stroke();
     g.globalAlpha=1;
     const si=seatInfo(p.ui);
     g.save();g.translate(p.cs.x,p.cs.y);g.rotate(si.rot);if(NET.role)g.globalAlpha=0;
@@ -1177,14 +1177,18 @@ function demoUpdate(dt){
 
 /* ---------- loop ---------- */
 let last=performance.now();
+let lastErr=0;
 function frame(now){
-  const dt=Math.min(1/30,(now-last)/1000);last=now;
-  if(NET.role==='client'&&NET.inMatch)clientUpdate(dt);
-  else if(G.state==='menu'&&!G.preview&&!G.lay&&!document.hidden)demoUpdate(dt);
-  else if(G.state!=='paused'){if(NET.role==='host'&&NET.inMatch)staleInputs();update(dt)}
-  if(NET.role==='host'&&NET.inMatch)hostSend(dt);
-  draw();
+  /* schedule the next frame first: an unexpected error in one frame must never stop the game */
   requestAnimationFrame(frame);
+  const dt=Math.min(1/30,(now-last)/1000);last=now;
+  try{
+    if(NET.role==='client'&&NET.inMatch)clientUpdate(dt);
+    else if(G.state==='menu'&&!G.preview&&!G.lay&&!document.hidden)demoUpdate(dt);
+    else if(G.state!=='paused'){if(NET.role==='host'&&NET.inMatch)staleInputs();update(dt)}
+    if(NET.role==='host'&&NET.inMatch)hostSend(dt);
+    draw();
+  }catch(e){if(now-lastErr>2000){lastErr=now;console.error(e)}}
 }
 
 /* ---------- menus ---------- */

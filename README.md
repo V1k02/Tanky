@@ -5,7 +5,13 @@ A 2D tank battle for 1–4 players: alone against computer tanks, 2–4 players 
 **Play now: https://v1k02.github.io/Tanky/**
 
 ## Home screen
-The home screen has three big buttons, **Solo vs bots** (you against computer tanks), **Local battle** (everyone around one iPad) and **Online battle** (each player on their own device), plus **Garage**, **Controls** and **Sound**. Your coin balance is in the top-right corner, and tanks roam the arena behind the menu.
+The home screen has three big buttons, **Solo vs bots** (you against computer tanks), **Local battle** (everyone around one iPad) and **Online battle** (each player on their own device), plus **Garage**, **Challenges** and **Settings**. Your coin balance is in the top-right corner, and tanks roam the arena behind the menu while gentle music plays.
+
+## Game modes
+Every setup screen (solo, local and the online room) lets you pick a mode:
+- **Battle:** last tank standing wins the round.
+- **King of the Hill:** a hill (a dashed circle with a flag) sits on the open patch nearest the middle. Hold it on your own for 10 seconds in total to win the round; while two or more tanks are on it, nobody scores. Coloured rings around the hill show each player's progress. Destroyed tanks come back in their corner after 4 seconds. If nobody makes it in 90 seconds, the tank with the most hill time wins the round.
+- **Teams 2v2:** Red & Gold against Blue & Mint, always 4 tanks. Teammates start side by side, wear a matching ring (orange or blue) and their shells pass through each other. The last team standing wins the round, and both teammates score. Solo: you and Bolt against Rusty and Sprocket. Online: empty seats are filled with bots.
 
 ## Solo vs bots
 Play alone against 1–3 computer tanks (Rusty, Bolt and Sprocket), first to 3, 5 or 7 rounds.
@@ -13,7 +19,7 @@ Play alone against 1–3 computer tanks (Rusty, Bolt and Sprocket), first to 3, 
 - **Normal:** bots lead moving targets, sometimes dodge shells, try ricochet shots and pick up power-ups.
 - **Hard:** quick, accurate bots that dodge most shells, bank shots off walls to hit you behind cover and grab every power-up.
 
-Bots plan routes around walls and water, shoot through crates in the way, and also fight each other. You play with your equipped skin and your controls sit at the bottom (landscape) or below the arena (portrait). Solo wins don't pay coins.
+Bots plan routes around walls and water, shoot through crates in the way, and also fight each other. You play with your equipped skin and your controls sit at the bottom (landscape) or below the arena (portrait). Winning a solo match pays coins: the harder the bots and the more of them, the more you earn (see below). After a solo match, **Home** takes you back to the home screen.
 
 ## Modifiers
 Every setup screen (solo, local and the online room) has a **Modifiers** bar. It starts folded up and shows which modifiers are on; tap it to open the full list (the game remembers whether you left it open). Turn on any mix of them, or tap **Surprise me** for 2 random ones:
@@ -28,6 +34,12 @@ Every setup screen (solo, local and the online room) has a **Modifiers** bar. It
 
 Active modifiers are shown under the arena name at the start of each round. Online, the room creator picks them and everyone else sees the choice live. Your last choice is remembered.
 
+## Daily and weekly challenges
+Tap **Challenges** on the home screen. There are 3 daily challenges (new every midnight) and 3 weekly ones (new every Monday), such as "Destroy 8 tanks", "Hold the hill for 30 seconds" or "Win 3 matches against Hard bots". Progress comes from solo and online battles. When one is done you'll see "Challenge complete!" in the game, a red badge appears on the Challenges button, and you tap **Claim** to collect its coins (30–50 for daily, 150–300 for weekly).
+
+## Settings
+**Settings** (home screen, or the pause menu during a match) has volume sliders for **Music** and **Sound effects**, and opens the **Controls layout**. The music is a light loop that only plays on the menus. Everything is saved on the device.
+
 ## Portrait phones and tablets
 Tanky also plays with the device held upright. The arena turns a quarter turn so it runs down the screen, and the controls move into the space above and below it instead of covering the map:
 - **Online:** the scoreboard runs across the top, the arena sits in the middle and your joystick and fire button are underneath. Turning the device mid-match switches layouts instantly.
@@ -35,7 +47,17 @@ Tanky also plays with the device held upright. The arena turns a quarter turn so
 - Arranged control positions are saved separately for portrait and landscape.
 
 ## Coins and the Garage
-- Win an online match to earn coins: 50 for beating one rival, plus 25 for each extra rival (75 with 3 players, 100 with 4). Local battles don't pay coins.
+- Win a **solo** match to earn coins:
+
+  | Bots | Easy | Normal | Hard |
+  |---|---|---|---|
+  | 1 | 10 | 25 | 50 |
+  | 2 | 15 | 35 | 70 |
+  | 3 | 20 | 45 | 90 |
+
+  (Teams 2v2 pays the 2-bot amount, since you have a teammate.)
+- Win an **online** match to earn 50 coins for beating one other person, plus 25 for each extra person (75 with 3 people, 100 with 4). In Teams, both winners get paid. A room with only you and bots pays like solo.
+- Finish **challenges** for more coins (below). Local battles don't pay coins.
 - Spend coins in the **Garage** on tank skins: Polka (100), Racer (120), Camo (150), General (180), Tiger (220), Shark (260), Hot Rod (320), Stealth (400), Chrome (500) and Royal (750). Preview each one in any team colour before buying.
 - Your equipped skin is what everyone sees in online rooms. In a local battle, tap a tank on the setup screen to pick its skin from the ones you own.
 - Skins keep the team colour on the turret, so players stay easy to tell apart.
@@ -55,7 +77,7 @@ Tanky also plays with the device held upright. The arena turns a quarter turn so
 Keyboard (for testing on a computer): Red = WASD, Q/E turret, Space fire; Blue = arrows, comma/period turret, Enter fire.
 
 ## Controls layout
-Open **Controls** from the home screen, or **Controls layout** from the local setup or pause menu, to change:
+Open **Settings → Controls layout** (from the home screen or the pause menu), or **Controls layout** on the solo and local setup screens, to change:
 - Button size (small / medium / large) and spacing (close / normal / wide)
 - Aiming: separate turret stick, or turret fixed to the tank (classic, hold to fire)
 - Joystick that follows your finger, or one fixed in place
@@ -70,7 +92,7 @@ Settings are saved on the device and preview live on the board behind the panel.
 ## Online play
 1. One player taps **Online battle → Create room**. They get a 4-character room code and a link.
 2. Up to 3 friends open the link (or tap **Online battle**, type the code and tap **Join room**) on their own phone, tablet or computer.
-3. The room creator picks *First to* and the modifiers. Every player then taps **I'm ready**; the battle starts 2 seconds after the last player is ready (tap **Cancel ready** to stop it). Changing a setting un-readies everyone so nobody is surprised.
+3. The room creator picks the mode, *First to* and the modifiers, and can tap an empty seat to **add a bot** (tap a bot to remove it; *Bot level* sets how good they are). If a friend joins a full room, they take a bot's seat. Every player then taps **I'm ready**; the battle starts 2 seconds after the last player is ready (tap **Cancel ready** to stop it). Changing a setting un-readies everyone so nobody is surprised.
 4. After a match everyone taps **Ready for rematch** to play again, or the room creator taps **Back to lobby** to change settings.
 
 How it works: devices connect directly to each other with WebRTC using [PeerJS](https://peerjs.com) (bundled in `vendor/`). The free PeerJS cloud server only introduces the devices; if a direct connection is impossible (some mobile or office networks), PeerJS's public relay is used. The room creator's device runs the game, so it should be the one with the steadiest connection, and it has to stay in the foreground: if that tab or app is put in the background, the match freezes for everyone.

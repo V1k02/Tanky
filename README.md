@@ -42,7 +42,7 @@ Tap **Challenges** on the home screen. There are 3 daily challenges (new every m
 
 ## Portrait phones and tablets
 Tanky also plays with the device held upright. The arena turns a quarter turn so it runs down the screen, and the controls move into the space above and below it instead of covering the map:
-- **Online:** the scoreboard runs across the top, the arena sits in the middle and your joystick and fire button are underneath. Turning the device mid-match switches layouts instantly.
+- **Online and solo:** the scoreboard runs across the top, the arena sits in the middle and your joystick and fire button are underneath. Your own tank always starts at the bottom of your screen: if you start at the far end, your view is simply turned round. With 3–4 tanks, everyone starts in a corner at one of the two ends. Turning the device mid-match switches layouts instantly.
 - **One device:** with 2 players, one sits at each end of the phone or tablet and each gets their own controls beyond their end of the arena. With 3–4 players, the extra players take the long sides as usual.
 - Arranged control positions are saved separately for portrait and landscape.
 

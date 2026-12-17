@@ -565,9 +565,15 @@ let OX=0,OY=0;
 /* PORT: portrait screen. The arena is drawn turned a quarter turn (its left end at the bottom of the screen)
    and the spare space beyond its ends (ML below, MR above, in world units) holds the controls. */
 let PORT=false,ML=0,MR=0;
+/* FLIP: with one player on this device and the screen upright, the view turns the other way round when this
+   player starts at the right end, so your own tank always starts at the bottom of the screen */
+let FLIP=false;
+function rightStart(i,n){if(G.mode==='teams')return i%2===1;const s=SEATS[n]&&SEATS[n][i];return s==='R'||s==='B'}
+const uiSeat=()=>PORT?(FLIP?'R':'L'):'B';
+const PROT=()=>FLIP?-Math.PI/2:Math.PI/2;
 const vx0=()=>PORT?-ML:0,vx1=()=>PORT?W+MR:W;
 function seatMargin(s){return PORT?(s==='L'?ML:s==='R'?MR:0):0}
-function viewT(g,k,dx,dy){if(PORT)g.setTransform(0,-k,k,0,dx,dy+W*K);else g.setTransform(k,0,0,k,dx,dy)}
+function viewT(g,k,dx,dy){if(!PORT)g.setTransform(k,0,0,k,dx,dy);else if(FLIP)g.setTransform(0,k,-k,0,dx+H*K,dy);else g.setTransform(0,-k,k,0,dx,dy+W*K)}
 const bgCv=document.createElement('canvas'),bg=bgCv.getContext('2d');
 const decCv=document.createElement('canvas'),dec=decCv.getContext('2d');
 const wallCv=document.createElement('canvas'),wg=wallCv.getContext('2d');
@@ -640,8 +646,9 @@ function toWorld(si,lx,ly){const c=Math.cos(si.rot),s=Math.sin(si.rot);return{x:
 function layoutControls(){const x0=vx0(),x1=vx1();for(const p of G.players){if(!p.ui)continue;const si=seatInfo(p.ui),sw=LS.swap[p.i]?-1:1;
   const m=seatMargin(p.ui),out=m>=2*(KNOB+20*Z)+10,ly=out?Math.max(KNOB+20*Z,Math.min(m*.55,m-KNOB-24*Z)):-CM;
   p.cj=toWorld(si,-CD*sw,ly);p.cf=toWorld(si,CD*sw,ly);p.cs=toWorld(si,0,out?30:-34);
-  const cu=LS.custom[editKey(p)];
-  if(cu)for(const [k,f] of [['j','cj'],['f','cf'],['s','cs']])if(Array.isArray(cu[k]))p[f]={x:x0+clamp(+cu[k][0],0,1)*(x1-x0),y:clamp(+cu[k][1],0,1)*H}}}
+  const cu=LS.custom[editKey(p)]||(single()&&PORT?LS.custom['0-L-p']:null);
+  if(cu)for(const [k,f] of [['j','cj'],['f','cf'],['s','cs']])if(Array.isArray(cu[k])){let fx=clamp(+cu[k][0],0,1),fy=clamp(+cu[k][1],0,1);
+    if(FLIP){fx=1-fx;fy=1-fy}p[f]={x:x0+fx*(x1-x0),y:fy*H}}}}
 function spawnPos(s){return{L:[cw*1.5,H/2],R:[W-cw*1.5,H/2],B:[W/2,H-rh*1.5],T:[W/2,rh*1.5]}[s]}
 
 function buildMap(li){
@@ -666,18 +673,18 @@ function resize(){
   const sw=innerWidth,sh=innerHeight,oldW=W;
   /* online every device uses the same 4:3 arena (letterboxed); on one device the arena fills the screen.
      Portrait screens turn the arena a quarter turn (see PORT). */
-  PORT=sh>sw;ML=MR=0;H=WH;
+  PORT=sh>sw;ML=MR=0;H=WH;FLIP=PORT&&single()&&G.state!=='menu'&&rightStart(meI(),G.n);
   if(PORT&&G.state==='menu'&&!G.preview){/* menus: the arena fills the screen behind them */
     scale=sw/H;W=sh/scale;OX=OY=0}
   else if(PORT&&single()){/* scoreboard strip on top, arena, then this player's controls underneath */
     const top=46,c=clamp(sh*.24,170,300);W=1024;scale=Math.min(sw/H,(sh-top-c)/W);
-    OX=(sw-H*scale)/2;OY=top;ML=(sh-top-W*scale)/scale;MR=top/scale}
+    OX=(sw-H*scale)/2;OY=top;ML=(sh-top-W*scale)/scale;MR=top/scale;if(FLIP)[ML,MR]=[MR,ML]}
   else if(PORT){/* one device: players at the top and bottom ends get the space beyond the arena for their controls */
     const c=clamp(sh*.17,150,210);scale=Math.min(sw/H,(sh-2*c)/820);W=clamp((sh-2*c)/scale,820,1400);
     OX=(sw-H*scale)/2;OY=(sh-W*scale)/2;ML=MR=OY/scale}
   else if(NET.role){W=1024;scale=Math.min(sw/W,sh/H);OX=(sw-W*scale)/2;OY=(sh-H*scale)/2}
   else{scale=sh/WH;W=sw/scale;OX=OY=0}
-  if(single())for(const p of G.players)if(p.ui)p.ui=PORT?'L':'B';
+  if(single())for(const p of G.players)if(p.ui)p.ui=uiSeat();
   $('#pause').classList.toggle('mid',PORT&&!single());
   K=scale*dpr;
   cv.width=Math.round(sw*dpr);cv.height=Math.round(sh*dpr);
@@ -763,7 +770,7 @@ function paintWalls(g){
 /* ---------- players / rounds ---------- */
 function makePlayers(n,names,skins){
   const seats=single()?SEATS[n]:seatsFor(n);
-  G.players=seats.map((s,i)=>({i,seat:s,ui:single()?(i===meI()?(PORT?'L':'B'):null):s,name:names&&names[i]?String(names[i]).slice(0,12):'',
+  G.players=seats.map((s,i)=>({i,seat:s,ui:single()?(i===meI()?uiSeat():null):s,name:names&&names[i]?String(names[i]).slice(0,12):'',
     col:COLORS[i],skin:skins?skinOf(skins[i]):NET.role?'classic':WAL.local[i],score:0,joyId:null,fireId:null,fireN:0,jx:0,jy:0,fire:false,fq:[]}));
   layoutControls();
 }
@@ -780,7 +787,7 @@ function teamSpawn(p){return freeSpot(team(p)?W-cw*1.5:cw*1.5,(p.i>>1)?H-rh*3.5:
 /* King of the Hill: everyone starts in a corner, the same distance from the middle */
 function cornerSpawn(p){const k={L:[0,1],R:[1,0],B:[1,1],T:[0,0]}[p.seat]||[0,0];return freeSpot(k[0]?W-cw*1.5:cw*1.5,k[1]?H-rh*1.5:rh*1.5)}
 function resetTank(p){
-  const play=G.state!=='menu',[x,y]=play&&G.mode==='teams'?teamSpawn(p):play&&G.mode==='koth'?cornerSpawn(p):spawnPos(p.seat);
+  const play=G.state!=='menu',[x,y]=play&&G.mode==='teams'?teamSpawn(p):play&&(G.mode==='koth'||single()&&G.players.length>2)?cornerSpawn(p):spawnPos(p.seat);
   const a=Math.atan2(H/2-y,W/2-x);
   Object.assign(p,{x,y,a,ta:a,vx:0,vy:0,rev:false,ammo:AMMO,reload:0,idle:0,trickle:0,aimA:null,fireQ:null,kt:0,hp:maxHp(),alive:true,cool:0,shield:0,triple:0,rapid:0,flash:0,recoil:0,tl:0,tr:0,lx:x,ly:y});
   if(p.gone){p.alive=false;p.x=p.y=-999}
@@ -849,10 +856,10 @@ function st(p,k,n){if(p&&!p.isBot)fx('st',p.i,k,n||1)}
 
 /* ---------- input ---------- */
 function worldPt(e){const r=cv.getBoundingClientRect(),u=e.clientX-r.left,v=e.clientY-r.top;
-  return PORT?{x:W-(v-OY)/scale,y:(u-OX)/scale}:{x:(u-OX)/scale,y:(v-OY)/scale}}
+  return!PORT?{x:(u-OX)/scale,y:(v-OY)/scale}:FLIP?{x:(v-OY)/scale,y:H-(u-OX)/scale}:{x:W-(v-OY)/scale,y:(u-OX)/scale}}
 const edits=new Map();
 function editItems(p){return single()?[['cj',KNOB+20*Z],['cf',62*Z]]:[['cj',KNOB+20*Z],['cf',62*Z],['cs',78]]}
-function editKey(p){return p.i+'-'+p.ui+(PORT?'-p':'')}
+function editKey(p){return single()&&PORT?'me-p':p.i+'-'+p.ui+(PORT?'-p':'')}
 cv.addEventListener('pointerdown',e=>{
   e.preventDefault();audio();
   if(G.edit){const pt=worldPt(e);let best=null,bd=1e9;
@@ -878,7 +885,8 @@ cv.addEventListener('pointermove',e=>{const ed=edits.get(e.pointerId);
   const t=touches.get(e.pointerId);if(!t)return;e.preventDefault();const pt=worldPt(e);t.x=pt.x;t.y=pt.y},{passive:false});
 function endTouch(e){const ed=edits.get(e.pointerId);
   if(ed){edits.delete(e.pointerId);const k=editKey(ed.p),cu=LS.custom[k]||(LS.custom[k]={}),q=ed.p[ed.it];
-    cu[{cj:'j',cf:'f',cs:'s'}[ed.it]]=[+((q.x-vx0())/(vx1()-vx0())).toFixed(4),+(q.y/H).toFixed(4)];saveLayout();return}
+    let fx=(q.x-vx0())/(vx1()-vx0()),fy=q.y/H;if(FLIP){fx=1-fx;fy=1-fy}
+    cu[{cj:'j',cf:'f',cs:'s'}[ed.it]]=[+fx.toFixed(4),+fy.toFixed(4)];saveLayout();return}
   const t=touches.get(e.pointerId);if(!t)return;touches.delete(e.pointerId);const p=t.p;
   if(t.k==='fire'){p.fireN=Math.max(0,p.fireN-1);if(p.fireId===e.pointerId)p.fireId=null;
     if(LS.aim==='twin'&&e.type==='pointerup'){const dx=t.x-t.ox,dy=t.y-t.oy;
@@ -1253,7 +1261,7 @@ function drawTankFx(g,p){
   for(const k of ['triple','rapid'])if(p[k]>0){
     g.strokeStyle=PUPS[k].c;g.lineWidth=3;g.lineCap='round';g.beginPath();
     g.arc(p.x,p.y,r,-Math.PI/2,-Math.PI/2+Math.PI*2*p[k]/PUPS[k].t);g.stroke();r+=5}
-  g.save();if(PORT){g.translate(p.x,p.y);g.rotate(Math.PI/2);g.translate(-p.x,-p.y)}
+  g.save();if(PORT){g.translate(p.x,p.y);g.rotate(PROT());g.translate(-p.x,-p.y)}
   for(let i=0;i<maxHp();i++){const x=p.x-17+i*12,y=p.y-40;
     g.fillStyle='rgba(40,25,10,.45)';rr(g,x-1,y-1,12,7,3);g.fill();
     g.fillStyle=i<p.hp?p.col.c:'rgba(255,255,255,.25)';rr(g,x,y,10,5,2.5);g.fill()}
@@ -1327,7 +1335,7 @@ function drawParts(g,layerTop){
     else if(q.type==='debris'){g.globalAlpha=Math.min(1,k*2);g.fillStyle=q.color;g.save();g.translate(q.x,q.y);g.rotate(q.rot);g.fillRect(-q.size/2,-q.size/3,q.size,q.size*.66);g.restore()}
     else if(q.type==='ring'){g.globalAlpha=k;g.strokeStyle=q.color;g.lineWidth=4*k+1;circ(g,q.x,q.y,q.size);g.stroke()}
     else if(q.type==='text'){g.globalAlpha=Math.min(1,k*2);g.font='20px "Lilita One",system-ui';g.textAlign='center';g.lineWidth=5;g.strokeStyle='rgba(40,20,5,.8)';
-      g.save();g.translate(q.x,q.y);if(PORT)g.rotate(Math.PI/2);g.strokeText(q.text,0,0);g.fillStyle=q.color;g.fillText(q.text,0,0);g.restore()}
+      g.save();g.translate(q.x,q.y);if(PORT)g.rotate(PROT());g.strokeText(q.text,0,0);g.fillStyle=q.color;g.fillText(q.text,0,0);g.restore()}
   }
   g.globalAlpha=1;
 }

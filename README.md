@@ -22,6 +22,7 @@ Open **Controls layout** from the main menu or the pause menu to change:
 - Button size (small / medium / large) and spacing (close / normal / wide)
 - Aiming: separate turret stick, or turret fixed to the tank (classic, hold to fire)
 - Joystick that follows your finger, or one fixed in place
+- Joystick reach (Normal, Large or Huge): how far from the joystick a touch still grabs it. A dashed ring shows the area while the settings are open. Touching the fire button itself always fires
 - 2-player seating: short ends or long sides
 - Fire button on the right or left hand, per player
 

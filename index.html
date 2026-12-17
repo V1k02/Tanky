@@ -144,6 +144,9 @@ input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
       <div class="seg txt" data-k="aim"><button data-v="twin">Separate turret stick</button><button data-v="hull">Turret follows tank</button></div></div>
     <div class="row"><span class="lbl">Joystick</span>
       <div class="seg txt" data-k="stick"><button data-v="float">Follows finger</button><button data-v="fixed">Fixed in place</button></div></div>
+    <div class="row"><span class="lbl">Joystick reach</span>
+      <div class="seg txt" data-k="reach"><button data-v="n">Normal</button><button data-v="l">Large</button><button data-v="x">Huge</button></div></div>
+    <p class="note">How far from the joystick a touch still grabs it. The dashed ring on the board shows the area.</p>
     <div class="row"><span class="lbl">2-player seats</span>
       <div class="seg txt" data-k="seat2"><button data-v="ends">Short ends</button><button data-v="sides">Long sides</button></div></div>
     <p class="note" id="seatNote">Changing seats mid-match restarts the current round; scores are kept.</p>
@@ -209,11 +212,11 @@ const WH=768,COLS=16,ROWS=12,TR=22,BR=5,MAXSP=175,BSPEED=440,TURN=6,TTURN=9,MAXH
 const SURF={s:{acc:560,brake:760,grip:12,max:1,turn:1},i:{acc:150,brake:40,grip:.8,max:1.2,turn:1},m:{acc:360,brake:1200,grip:16,max:.5,turn:.65}};
 let KNOB=56,JR=150,FR=100,CM=86,CD=185,Z=1,AIMDZ=16;
 /* GUI layout settings, saved on this device */
-const LDEF={size:'m',spread:'m',stick:'float',seat2:'ends',aim:'twin',swap:[false,false,false,false],custom:{}};
+const LDEF={size:'m',spread:'m',stick:'float',reach:'l',seat2:'ends',aim:'twin',swap:[false,false,false,false],custom:{}};
 const LS=(()=>{try{const o=JSON.parse(localStorage.getItem('tanky-layout'));if(o&&typeof o==='object')return Object.assign({},LDEF,o,{swap:LDEF.swap.map((v,i)=>!!(o.swap&&o.swap[i])),custom:o.custom&&typeof o.custom==='object'?o.custom:{}})}catch(e){}return Object.assign({},LDEF,{swap:LDEF.swap.slice(),custom:{}})})();
 function saveLayout(){try{localStorage.setItem('tanky-layout',JSON.stringify(LS))}catch(e){}}
 function applyLayout(){Z=({s:.8,m:1,l:1.25}[LS.size]||1)*(scale<.8?Math.min(1.7,.8/scale):1); /* bigger touch controls on small screens such as phones */
-  KNOB=56*Z;JR=150*Z;FR=100*Z;CM=86*Z;AIMDZ=16*Z;CD={n:140,m:185,w:235}[LS.spread]||185;layoutControls()}
+  KNOB=56*Z;JR=({n:150,l:215,x:290}[LS.reach]||215)*Z;FR=100*Z;CM=86*Z;AIMDZ=16*Z;CD={n:140,m:185,w:235}[LS.spread]||185;layoutControls()}
 function seatsFor(n){return n===2&&LS.seat2==='sides'?['B','T']:SEATS[n]}
 const COLORS=[
   {name:'Red', c:'#e8484a',lt:'#ff9a8f',dk:'#962228'},
@@ -469,7 +472,7 @@ cv.addEventListener('pointerdown',e=>{
   for(const p of ctrlPlayers()){
     const dj=Math.hypot(pt.x-p.cj.x,pt.y-p.cj.y),df=Math.hypot(pt.x-p.cf.x,pt.y-p.cf.y);
     if(dj<JR&&dj<bd&&p.joyId==null){bd=dj;best={p,k:'joy'}}
-    if(df<FR&&df<bd){bd=df;best={p,k:'fire'}}
+    if(df<FR&&(df<bd||df<60*Z)){bd=df<60*Z?-1:df;best={p,k:'fire'}} /* a touch on the fire button itself always fires */
   }
   if(!best)return;
   if(best.k==='joy'){const fx=LS.stick==='fixed';touches.set(e.pointerId,{p:best.p,k:'joy',fixed:fx,ox:fx?best.p.cj.x:pt.x,oy:fx?best.p.cj.y:pt.y,x:pt.x,y:pt.y});best.p.joyId=e.pointerId}
@@ -887,7 +890,7 @@ function drawControls(g){
     const t=p.joyId!=null&&touches.get(p.joyId);
     const bx=t?t.ox:p.cj.x,by=t?t.oy:p.cj.y;let kx=t?t.x:p.cj.x,ky=t?t.y:p.cj.y;
     if(t){const dx=kx-bx,dy=ky-by,l=Math.hypot(dx,dy);if(l>KNOB){kx=bx+dx/l*KNOB;ky=by+dy/l*KNOB}}
-    if(t&&!t.fixed){g.globalAlpha=a*.35;g.strokeStyle=c.lt;g.lineWidth=2;g.setLineDash([6,8]);circ(g,p.cj.x,p.cj.y,JR-30*Z);g.stroke();g.setLineDash([]);g.globalAlpha=a}
+    if(G.lay||(t&&!t.fixed)){g.globalAlpha=a*(G.lay?.6:.35);g.strokeStyle=c.lt;g.lineWidth=2;g.setLineDash([6,8]);circ(g,p.cj.x,p.cj.y,JR);g.stroke();g.setLineDash([]);g.globalAlpha=a}
     g.fillStyle='rgba(40,25,10,.28)';circ(g,bx,by,KNOB+16*Z);g.fill();
     g.strokeStyle=c.c;g.lineWidth=3;g.globalAlpha=a*.85;g.stroke();g.globalAlpha=a;
     if(!t){g.fillStyle='rgba(255,250,235,.55)';for(let i=0;i<4;i++){const an=i*Math.PI/2;g.save();g.translate(bx+Math.cos(an)*(KNOB+3*Z),by+Math.sin(an)*(KNOB+3*Z));g.rotate(an);g.scale(Z,Z);
@@ -1009,13 +1012,13 @@ function renderLayout(){
   $('#seatNote').classList.toggle('hide',!(layoutFrom==='pause'&&G.n===2&&!NET.role));
 }
 function openLayout(from){
-  layoutFrom=from;
+  layoutFrom=from;G.lay=true;
   if(from==='menu'){makePlayers(G.n);for(const p of G.players)resetTank(p);G.preview=true;$('#menu').classList.add('hide')}
   else $('#paused').classList.add('hide');
   renderLayout();$('#layout').classList.remove('hide');
 }
 function closeLayout(){
-  setEdit(false);$('#layout').classList.add('hide');
+  setEdit(false);$('#layout').classList.add('hide');G.lay=false;
   $('#layout').classList.add('hide');G.preview=false;
   if(layoutFrom==='menu')toMenu();else $('#paused').classList.remove('hide');
 }

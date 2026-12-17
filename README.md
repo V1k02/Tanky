@@ -1,6 +1,6 @@
 # Tanky
 
-A 2D tank battle for 2–4 players sharing one iPad. Single file, no build step: open `index.html`.
+A 2D tank battle for 2–4 players, either sharing one iPad or online with each player on their own device. No build step: it is a static site (`index.html` plus a few assets) that runs on GitHub Pages.
 
 ## Play
 - Lay the iPad flat in landscape. With 2 players, sit at the left and right ends; 3–4 players also take the bottom and top edges.
@@ -27,6 +27,22 @@ Tap **Drag controls to arrange them** to move any joystick, fire button or score
 
 Settings are saved on the device and preview live on the board behind the panel.
 
+## Online play
+1. One player taps **Play online → Create room**. They get a 4-character room code and a link.
+2. Up to 3 friends open the link (or tap **Play online**, type the code and tap **Join room**) on their own phone, tablet or computer.
+3. The room creator picks *First to* and taps **Start battle**.
+
+How it works: devices connect directly to each other with WebRTC using [PeerJS](https://peerjs.com) (bundled in `vendor/`). The free PeerJS cloud server only introduces the devices; if a direct connection is impossible (some mobile or office networks), PeerJS's public relay is used. The room creator's device runs the game, so it should be the one with the steadiest connection, and it has to stay in the foreground: if that tab or app is put in the background, the match freezes for everyone.
+
+Online play does not work when the game is opened inside Claude (that sandbox blocks WebRTC); use the GitHub Pages address.
+
+Self-hosting the matchmaking server (optional): run [`peer`](https://github.com/peers/peerjs-server) somewhere and add `?peerhost=your.host&peerport=443&peerpath=/` to the game URL.
+
+## Hosting on GitHub Pages
+The repository is ready to serve as is (`.nojekyll` makes GitHub serve the files unchanged).
+1. On GitHub open the repository → **Settings → Pages**.
+2. Under *Build and deployment* choose **Deploy from a branch**, pick the branch with the game and the **/ (root)** folder, then **Save**.
+3. After a minute the game is live at `https://<your-user>.github.io/<repo>/`. Open it in Safari on the iPad and use **Share → Add to Home Screen** for a full-screen app with its own icon.
+
 ## iPad tips
-- Host the file (e.g. GitHub Pages) and use Safari → Share → **Add to Home Screen** for full-screen play.
 - Turn off **Settings → Multitasking & Gestures → Gestures** (or use Guided Access) so four-finger swipes don't switch apps mid-battle.

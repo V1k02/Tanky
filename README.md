@@ -7,6 +7,12 @@ A 2D tank battle for 2–4 players, either sharing one iPad or online with each 
 ## Home screen
 The home screen has two big buttons, **Local battle** (everyone around one iPad) and **Online battle** (each player on their own device), plus **Garage**, **Controls** and **Sound**. Your coin balance is in the top-right corner, and tanks roam the arena behind the menu.
 
+## Portrait phones and tablets
+Tanky also plays with the device held upright. The arena turns a quarter turn so it runs down the screen, and the controls move into the space above and below it instead of covering the map:
+- **Online:** the scoreboard runs across the top, the arena sits in the middle and your joystick and fire button are underneath. Turning the device mid-match switches layouts instantly.
+- **One device:** with 2 players, one sits at each end of the phone or tablet and each gets their own controls beyond their end of the arena. With 3–4 players, the extra players take the long sides as usual.
+- Arranged control positions are saved separately for portrait and landscape.
+
 ## Coins and the Garage
 - Win an online match to earn coins: 50 for beating one rival, plus 25 for each extra rival (75 with 3 players, 100 with 4). Local battles don't pay coins.
 - Spend coins in the **Garage** on tank skins: Polka (100), Racer (120), Camo (150), General (180), Tiger (220), Shark (260), Hot Rod (320), Stealth (400), Chrome (500) and Royal (750). Preview each one in any team colour before buying.

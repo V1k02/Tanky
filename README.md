@@ -47,7 +47,7 @@ Active modifiers are shown under the arena name at the start of each round. Onli
 Tap **Challenges** on the home screen. There are 3 daily challenges (new every midnight) and 3 weekly ones (new every Monday), such as "Destroy 8 tanks", "Hold the hill for 30 seconds", "Capture 2 flags", "Collect 25 coins in Coin Rush" or "Win 3 matches against Hard bots". Progress comes from solo and online battles. When one is done you'll see "Challenge complete!" in the game, a red badge appears on the Challenges button, and you tap **Claim** to collect its coins (30–50 for daily, 150–300 for weekly).
 
 ## Settings
-**Settings** (home screen, or the pause menu during a match) has volume sliders for **Music** and **Sound effects**, and opens the **Controls layout**. The music is a light loop that only plays on the menus. Everything is saved on the device.
+**Settings** (home screen, or the pause menu during a match) has volume sliders for **Menu music**, **Battle music** and **Sound effects**, and opens the **Controls layout**. Menu music is a light loop on the home and setup screens. Battle music is a driving D-minor track (132 bpm) that plays during matches. It builds up from drums and bass to chord stabs and two lead riffs, gets quieter while the game is paused, and fades out when the match ends. Both are generated live by the browser, so there are no audio files to download. Everything is saved on the device.
 
 ## Portrait phones and tablets
 Tanky also plays with the device held upright. The arena turns a quarter turn so it runs down the screen, and the controls move into the space above and below it instead of covering the map:

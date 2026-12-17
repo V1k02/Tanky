@@ -277,9 +277,10 @@ button.chip{cursor:pointer}
 <div id="settings" class="screen hide">
   <div class="card">
     <h2>Settings</h2>
-    <div class="vol"><label for="volMusic">Music</label><input type="range" id="volMusic" min="0" max="100" step="5"><output id="volMusicV"></output></div>
+    <div class="vol"><label for="volMusic">Menu music</label><input type="range" id="volMusic" min="0" max="100" step="5"><output id="volMusicV"></output></div>
+    <div class="vol"><label for="volBattle">Battle music</label><input type="range" id="volBattle" min="0" max="100" step="5"><output id="volBattleV"></output></div>
     <div class="vol"><label for="volSfx">Sound effects</label><input type="range" id="volSfx" min="0" max="100" step="5"><output id="volSfxV"></output></div>
-    <p class="note">Music plays on the menus.</p>
+    <p class="note">Menu music plays on the home and setup screens, battle music during matches.</p>
     <div class="btns"><button id="setControls" class="alt">Controls layout</button>
     <button id="setDone" class="big">Done</button></div>
   </div>
@@ -603,7 +604,7 @@ const wallCv=document.createElement('canvas'),wg=wallCv.getContext('2d');
 let ac=null,master=null,nbuf=null,lastPing=0;
 /* volume settings, saved on this device */
 const AV=(()=>{let o=null;try{o=JSON.parse(localStorage.getItem('tanky-audio'))}catch(e){}const v=(x,d)=>Number.isFinite(x)?clamp(x,0,1):d;
-  return{music:v(o&&o.music,.6),sfx:v(o&&o.sfx,1)}})();
+  return{music:v(o&&o.music,.6),battle:v(o&&o.battle,.5),sfx:v(o&&o.sfx,1)}})();
 function saveAV(){try{localStorage.setItem('tanky-audio',JSON.stringify(AV))}catch(e){}}
 function audio(){
   try{
@@ -637,30 +638,60 @@ const SFX={
   win:t=>{[392,523,659,784,1047].forEach((f,i)=>tone(t+i*.1,.25,f,f,'triangle',.2))}};
 function sfx(n){if(!ac||AV.sfx<=0)return;if(n==='ping'){if(ac.currentTime-lastPing<.05)return;lastPing=ac.currentTime}try{SFX[n](ac.currentTime)}catch(e){}}
 
-/* menu music: a gentle generated loop (Am, F, C, G) that plays while a menu is open */
+/* music, generated as it plays: a gentle menu loop (Am, F, C, G) and a driving battle track for matches */
 const MUS={on:false,next:0,step:0,gain:null};
 const PROG=[[57,60,64],[53,57,60],[48,52,55],[55,59,62]],BASS=[45,41,36,43],ARP=[0,1,2,1,0,2,1,2],MEL=[[76,null,74,72,null,72,74,76],[72,null,null,69,null,72,null,74],[76,null,79,76,null,74,72,null],[74,null,71,null,74,null,null,null]];
 const mtof=m=>440*2**((m-69)/12);
-function mnote(t,dur,f,type,peak,att){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;
+/* one note into a music track's gain; cut puts a low-pass filter on it */
+function mnote(t,dur,f,type,peak,att,dst,cut){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-  o.connect(g);g.connect(MUS.gain);o.start(t);o.stop(t+dur+.05)}
+  if(cut){const fl=ac.createBiquadFilter();fl.type='lowpass';fl.frequency.value=cut;o.connect(fl);fl.connect(g)}else o.connect(g);
+  g.connect(dst||MUS.gain);o.start(t);o.stop(t+dur+.05)}
+function mnoise(t,dur,type,freq,peak,dst,q){const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=nbuf;f.type=type;f.frequency.value=freq;if(q)f.Q.value=q;
+  g.gain.setValueAtTime(peak,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(g);g.connect(dst);s.start(t,Math.random()*.5);s.stop(t+dur+.05)}
 function musicStep(t,k){const bar=k>>3,i=k&7,ch=PROG[bar%4],beat=60/92;
   if(i===0)for(const m of ch)mnote(t,beat*4.2,mtof(m),'sine',.045,.35);
   if(i===0||i===4)mnote(t,beat*1.6,mtof(BASS[bar%4]),'triangle',.16,.02);
   mnote(t,.32,mtof(ch[ARP[i]]+12),'triangle',.05,.01);
   if(bar%8>=4){const m=MEL[bar%4][i];if(m)mnote(t,beat*.9,mtof(m),'sine',.06,.03)}
-  if(i%2){const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=nbuf;f.type='highpass';f.frequency.value=7000;
-    g.gain.setValueAtTime(.02,t);g.gain.exponentialRampToValueAtTime(.0001,t+.05);s.connect(f);f.connect(g);g.connect(MUS.gain);s.start(t);s.stop(t+.08)}}
+  if(i%2)mnoise(t,.05,'highpass',7000,.02,MUS.gain)}
+/* battle music: D minor at 132 bpm in sixteenth notes, Dm–Bb–C–A. A 16-bar loop that builds up:
+   drums and bass, then chord stabs, then a lead riff, then a higher riff; after the first time it loops from bar 4 */
+const BPM=132,BSTEP=60/BPM/4;
+const BCH=[[62,65,69],[58,62,65],[60,64,67],[61,64,69]],BROOT=[38,34,36,33];
+const BBASS=[0,null,0,0,null,0,12,null,0,null,0,0,null,0,12,7];
+const BLEAD=[[[74,null,74,77,null,74,81,79],[77,null,77,74,null,70,74,77],[79,null,79,76,null,72,76,79],[81,null,79,null,76,null,73,null]],
+  [[86,null,null,84,null,null,81,null],[82,null,null,81,null,null,77,null],[84,null,null,86,null,null,88,null],[85,null,null,null,81,null,null,null]]];
+function battleStep(t,k){const D=BAT.gain,bar=k>>4,i=k&15,c=bar%4,sec=bar>>2,ch=BCH[c];
+  /* drums */
+  if(i%4===0||(c===3&&i===10)){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(42,t+.13);
+    g.gain.setValueAtTime(.42,t);g.gain.exponentialRampToValueAtTime(.0001,t+.22);o.connect(g);g.connect(D);o.start(t);o.stop(t+.25)}
+  if(i===4||i===12||(c===3&&i>=13)){const pk=i>12?.1:.17;mnoise(t,.14,'bandpass',1900,pk,D,.8);mnote(t,.09,210,'triangle',pk*.5,.002,D)}
+  if(sec>=2?true:i%2===0)mnoise(t,i%4===2?.06:.03,'highpass',8000,i%4===2?.035:.018,D);
+  if(i===0&&c===0&&bar>0)mnoise(t,1.2,'highpass',4500,.05,D);
+  /* bass */
+  const b=BBASS[i];if(b!=null)mnote(t,BSTEP*1.6,mtof(BROOT[c]+b),'sawtooth',.11,.004,D,520+(sec>=1?240:0));
+  /* chord stabs on the off-beats */
+  if(sec>=1&&i%4===2)for(const m of ch)mnote(t,.11,mtof(m),'square',.013,.003,D,1800);
+  /* lead riff */
+  if(sec>=2&&i%2===0){const m=BLEAD[sec-2][c][i>>1];if(m){const len=sec===3?BSTEP*5:BSTEP*1.7;
+    mnote(t,len,mtof(m),'square',.03,.008,D,2600);mnote(t,len,mtof(m-12),'triangle',.03,.008,D)}}}
+const BAT={on:false,next:0,step:0,gain:null};
+const TRACKS=[{T:MUS,vol:()=>AV.music*.5,want:()=>G.state==='menu',dt:60/92/2,fn:musicStep,len:256,loop:0,fade:.8},
+  {T:BAT,vol:()=>AV.battle*.42*(G.state==='paused'?.35:1),want:()=>G.state==='play'||G.state==='paused',dt:BSTEP,fn:battleStep,len:256,loop:64,fade:.12,restart:true}];
 function musicTick(){
   if(!ac||ac.state!=='running')return;
-  if(!MUS.gain){MUS.gain=ac.createGain();MUS.gain.gain.value=0;MUS.gain.connect(ac.destination)}
-  const t=ac.currentTime,want=G.state==='menu'&&AV.music>0&&!document.hidden;
-  if(want!==MUS.on){MUS.on=want;MUS.gain.gain.cancelScheduledValues(t);MUS.gain.gain.setTargetAtTime(want?AV.music*.5:0,t,want?.8:.25);
-    if(want&&MUS.next<t)MUS.next=t+.08}
-  if(!MUS.on)return;
-  while(MUS.next<t+.3){musicStep(MUS.next,MUS.step);MUS.next+=60/92/2;MUS.step=(MUS.step+1)%256}
+  const t=ac.currentTime;
+  for(const k of TRACKS){const T=k.T;if(!T.gain){T.gain=ac.createGain();T.gain.gain.value=0;T.gain.connect(ac.destination)}
+    const lvl=k.vol(),want=k.want()&&lvl>0&&!document.hidden;
+    if(want!==T.on||(want&&lvl!==T.lvl)){
+      if(want&&!T.on){if(k.restart){T.step=0;T.next=t+.08}else if(T.next<t)T.next=t+.08}
+      T.gain.gain.cancelScheduledValues(t);T.gain.gain.setTargetAtTime(want?lvl:0,t,want?(T.on?.05:k.fade):.25);T.on=want;T.lvl=lvl}
+    if(!T.on)continue;
+    if(T.next<t-.5)T.next=t+.05;
+    while(T.next<t+.3){k.fn(T.next,T.step);T.next+=k.dt;T.step=T.step+1>=k.len?k.loop:T.step+1}}
 }
-function setVolumes(){if(master)master.gain.value=.55*AV.sfx;if(MUS.gain&&MUS.on&&ac)MUS.gain.gain.setTargetAtTime(AV.music*.5,ac.currentTime,.05)}
+function setVolumes(){if(master)master.gain.value=.55*AV.sfx;MUS.lvl=BAT.lvl=-1}
 document.addEventListener('pointerdown',()=>audio(),true);
 
 /* ---------- layout ---------- */
@@ -1917,8 +1948,8 @@ function matchPrize(){const bots=G.players.filter(p=>p.isBot).length,hum=G.playe
   if(!NET.role||hum<2)return soloPrize(G.diff,TM(G.mode)?2:bots);return winPrize(hum)}
 /* settings: volumes and the controls layout, from the home screen or the pause menu */
 let setFrom='home';
-function renderSettings(){$('#volMusic').value=Math.round(AV.music*100);$('#volSfx').value=Math.round(AV.sfx*100);
-  $('#volMusicV').textContent=Math.round(AV.music*100)+'%';$('#volSfxV').textContent=Math.round(AV.sfx*100)+'%'}
+function renderSettings(){$('#volMusic').value=Math.round(AV.music*100);$('#volSfx').value=Math.round(AV.sfx*100);$('#volBattle').value=Math.round(AV.battle*100);
+  $('#volMusicV').textContent=Math.round(AV.music*100)+'%';$('#volBattleV').textContent=Math.round(AV.battle*100)+'%';$('#volSfxV').textContent=Math.round(AV.sfx*100)+'%'}
 function openSettings(from){setFrom=from;renderSettings();
   if(from==='pause'){$('#paused').classList.add('hide');$('#settings').classList.remove('hide')}else showScreen('#settings')}
 function closeSettings(){if(setFrom==='pause'){$('#settings').classList.add('hide');$('#paused').classList.remove('hide')}else showScreen('#home')}
@@ -1927,6 +1958,7 @@ $('#setPause').addEventListener('click',()=>openSettings('pause'));
 $('#setDone').addEventListener('click',closeSettings);
 $('#setControls').addEventListener('click',()=>{$('#settings').classList.add('hide');layoutBack=true;openLayout(setFrom==='pause'?'pause':'home')});
 $('#volMusic').addEventListener('input',e=>{audio();AV.music=clamp(+e.target.value/100,0,1);saveAV();setVolumes();renderSettings()});
+$('#volBattle').addEventListener('input',e=>{audio();AV.battle=clamp(+e.target.value/100,0,1);saveAV();setVolumes();renderSettings()});
 $('#volSfx').addEventListener('input',e=>{audio();AV.sfx=clamp(+e.target.value/100,0,1);saveAV();setVolumes();renderSettings()});
 $('#volSfx').addEventListener('change',()=>sfx('pick'));
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!NET.role)pause()});

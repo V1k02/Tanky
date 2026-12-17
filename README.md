@@ -2,6 +2,8 @@
 
 A 2D tank battle for 2–4 players, either sharing one iPad or online with each player on their own device. No build step: it is a static site (`index.html` plus a few assets) that runs on GitHub Pages.
 
+**Play now: https://v1k02.github.io/Tanky/**
+
 ## Play
 - Lay the iPad flat in landscape. With 2 players, sit at the left and right ends; 3–4 players also take the bottom and top edges.
 - Drag on your round pad to drive. Tanks have momentum: they accelerate, brake and drift. Pull the stick backwards to reverse.

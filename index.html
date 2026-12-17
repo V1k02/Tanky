@@ -46,6 +46,8 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .chip.off{opacity:.25;transform:scale(.92)}
 .chip b{font-family:"Lilita One";font-weight:400;font-size:20px}
 .chip small{font-size:13px;opacity:.8}
+.chip.rdy{box-shadow:inset 0 0 0 2px #7fe08f}.chip small.rdy{color:#7fe08f;opacity:1;font-weight:800}
+.big.waiting{background:rgba(255,255,255,.14);color:#e9d6b6;box-shadow:0 6px 0 rgba(0,0,0,.25)}
 .big{margin-top:18px;min-height:64px;padding:0 48px;border-radius:20px;background:var(--gold);color:#3a220c;
   font-family:"Lilita One";font-size:32px;box-shadow:0 6px 0 #a76a12,0 12px 24px rgba(0,0,0,.3)}
 .big:active{transform:translateY(4px);box-shadow:0 2px 0 #a76a12}
@@ -110,9 +112,14 @@ input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
 /* modifiers */
 .modbox{margin:10px 0 2px}
 .modhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.modhead span{font-weight:800;font-size:17px}.modhead small{font-weight:600;opacity:.7;font-size:14px}
-.modhead button{min-height:40px;padding:0 10px;border-radius:12px;background:rgba(255,255,255,.1);font-weight:800;font-size:14px;color:var(--gold)}
-.modgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:8px;margin-top:6px;text-align:left}
+.modhead .modtog{display:flex;align-items:center;gap:8px;flex:1;min-width:0;min-height:44px;padding:0 12px 0 10px;background:rgba(0,0,0,.28);color:inherit;font-size:17px;border-radius:14px;text-align:left}
+.modtog span{flex:none}.modtog small{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;opacity:.7;font-size:14px}
+.modtog small.act{color:var(--gold);opacity:1;font-weight:800}
+.chev{flex:none;width:9px;height:9px;margin:0 3px 3px 2px;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg);transition:transform .2s}
+.modbox.open .chev{transform:rotate(-135deg);margin-bottom:-3px}
+.modbox:not(.open) .modgrid{display:none}
+.modhead .modrand{min-height:40px;padding:0 10px;border-radius:12px;background:rgba(255,255,255,.1);font-weight:800;font-size:14px;color:var(--gold)}
+.modgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:8px;margin-top:8px;text-align:left}
 .mod{display:flex;flex-direction:column;justify-content:center;gap:1px;min-height:56px;padding:7px 10px;border-radius:14px;background:rgba(0,0,0,.28);
   box-shadow:inset 0 0 0 2px transparent;text-align:left}
 .mod b{font-family:"Lilita One";font-weight:400;font-size:17px;line-height:1.1;color:#e9d6b6}
@@ -231,7 +238,7 @@ button.chip{cursor:pointer}
       <div class="seg txt" id="sdiff"><button data-v="easy">Easy</button><button data-v="normal">Normal</button><button data-v="hard">Hard</button></div></div>
     <div class="row"><span class="lbl">First to</span>
       <div class="seg" id="sft"><button data-n="3">3</button><button data-n="5">5</button><button data-n="7">7</button></div></div>
-    <div class="modbox"><div class="modhead"><span>Modifiers <small class="modn"></small></span><button class="modrand">Surprise me</button></div><div class="modgrid"></div></div>
+    <div class="modbox"><div class="modhead"><button class="modtog" aria-expanded="false"><i class="chev"></i><span>Modifiers</span><small class="modn"></small></button><button class="modrand">Surprise me</button></div><div class="modgrid"></div></div>
     <div class="btns"><button id="soloStart" class="big">Start battle</button>
     <div class="inline"><button id="soloBack" class="alt">Back</button><button id="layoutSolo" class="alt">Controls layout</button></div></div>
   </div>
@@ -245,7 +252,7 @@ button.chip{cursor:pointer}
       <div class="seg" id="pc"><button data-n="2" class="on">2</button><button data-n="3">3</button><button data-n="4">4</button></div></div>
     <div class="row"><span class="lbl">First to</span>
       <div class="seg" id="ft"><button data-n="3">3</button><button data-n="5" class="on">5</button><button data-n="7">7</button></div></div>
-    <div class="modbox"><div class="modhead"><span>Modifiers <small class="modn"></small></span><button class="modrand">Surprise me</button></div><div class="modgrid"></div></div>
+    <div class="modbox"><div class="modhead"><button class="modtog" aria-expanded="false"><i class="chev"></i><span>Modifiers</span><small class="modn"></small></button><button class="modrand">Surprise me</button></div><div class="modgrid"></div></div>
     <div class="chips" id="chips"></div>
     <div class="btns"><button id="start" class="big">Start battle</button>
     <div class="inline"><button id="localBack" class="alt">Back</button><button id="layoutMenu" class="alt">Controls layout</button></div></div>
@@ -321,8 +328,8 @@ button.chip{cursor:pointer}
     <div class="chips" id="lobbyPlayers"></div>
     <div class="row"><span class="lbl">First to</span>
       <div class="seg" id="ft2"><button data-n="3">3</button><button data-n="5">5</button><button data-n="7">7</button></div></div>
-    <div class="modbox"><div class="modhead"><span>Modifiers <small class="modn"></small></span><button class="modrand">Surprise me</button></div><div class="modgrid"></div></div>
-    <div class="btns"><button id="lobbyStart" class="big">Start battle</button>
+    <div class="modbox"><div class="modhead"><button class="modtog" aria-expanded="false"><i class="chev"></i><span>Modifiers</span><small class="modn"></small></button><button class="modrand">Surprise me</button></div><div class="modgrid"></div></div>
+    <div class="btns"><button id="lobbyReady" class="big">I'm ready</button>
     <p class="status" id="lobbyStatus" role="status"></p>
     <button id="lobbyLeave" class="alt">Leave room</button></div>
   </div>
@@ -377,7 +384,7 @@ const MODS=[
   {id:'rapid',name:'Trigger Happy',d:'Everyone always has rapid fire'},
   {id:'rain',name:'Power-up Rain',d:'Power-ups drop every couple of seconds'},
   {id:'trick',name:'Trick Shots',d:'Shells only hurt after a bounce'},
-  {id:'night',name:'Night',d:'You only see what is near the tanks'}];
+  {id:'night',name:'Night',d:'Pitch black: you only see around your own tank'}];
 const modOk=id=>MODS.some(m=>m.id===id);
 const LMODS=(()=>{let a=null;try{a=JSON.parse(localStorage.getItem('tanky-mods'))}catch(e){}return new Set(Array.isArray(a)?a.filter(modOk):[])})();
 function saveMods(){try{localStorage.setItem('tanky-mods',JSON.stringify([...LMODS]))}catch(e){}}
@@ -1192,11 +1199,17 @@ function drawScoreboard(g,x0,x1){
 }
 /* Night modifier: darkness with light around tanks, shells and explosions */
 const nightCv=document.createElement('canvas'),ngt=nightCv.getContext('2d');
+const NIGHTR=200;
 function drawNight(sx,sy){
   const w=Math.round(W*K),h=Math.round(H*K),g=ngt;if(nightCv.width!==w||nightCv.height!==h){nightCv.width=w;nightCv.height=h}
-  g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.clearRect(0,0,w,h);g.fillStyle='rgba(6,10,30,.88)';g.fillRect(0,0,w,h);
+  const dark=single(),me=dark&&G.players[meI()];
+  g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.clearRect(0,0,w,h);g.fillStyle=dark?'#000':'rgba(6,10,30,.88)';g.fillRect(0,0,w,h);
   g.setTransform(K,0,0,K,0,0);g.globalCompositeOperation='destination-out';
   const light=(x,y,r)=>{const gr=g.createRadialGradient(x,y,r*.3,x,y,r);gr.addColorStop(0,'#000');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;circ(g,x,y,r);g.fill()};
+  if(dark){/* one player per screen: only the area around your own tank is visible; once you are out, watch the survivors */
+    if(me&&me.alive&&!me.gone){light(me.x,me.y,NIGHTR*1.25);light(me.x,me.y,NIGHTR)}
+    else for(const p of G.players)if(p.alive)light(p.x,p.y,150);
+    g.globalCompositeOperation='source-over';viewT(ctx,1,sx,sy);ctx.drawImage(nightCv,0,0);viewT(ctx,K,sx,sy);return}
   for(const p of G.players)if(p.alive)light(p.x,p.y,p.ui?210:150);
   for(const b of G.bullets)light(b.x,b.y,50);
   let n=0;for(const q of G.parts)if(q.type==='fire'&&q.size>5&&n++<12)light(q.x,q.y,q.size*5);
@@ -1293,24 +1306,34 @@ function findPath(c0,r0,c1,r1){const N=COLS*ROWS,s=r0*COLS+c0,g=r1*COLS+c1;
       const t=grid[r][c];if(t==='#'||t==='~')continue;const v=r*COLS+c,nd=m+(t==='c'?5:1);if(nd<dist[v]){dist[v]=nd;prev[v]=u}}}
   if(g!==s&&prev[g]<0)return[];const out=[];for(let v=g;v!==s&&v>=0;v=prev[v])out.push(v);return out.reverse()}
 function newBot(diff){return{diff,think:0,fireT:1+Math.random(),pathT:0,path:[],goal:-1,dodgeT:0,dv:null,strafeT:0,side:1,back:0,bv:null,stuck:0,
-  seen:0,err:0,bankT:0,bankA:null,shot:null,crate:null,los:false,dz:new Map()}}
+  seen:0,err:0,bankT:0,bankA:null,shot:null,crate:null,los:false,dz:new Map(),mem:null,wg:null,wgT:0}}
 function botUpdate(p,dt){
   const B=p.bot,d=DIFF[B.diff]||DIFF.normal,trick=mod('trick'),maxB=mod('bounce')?6:2;
   p.twin=true;p.kt=0;p.fire=false;
   for(const k of ['think','fireT','pathT','dodgeT','strafeT','back','bankT'])B[k]-=dt;
-  let tgt=null,td=1e9;for(const q of G.players)if(q!==p&&q.alive){const e=Math.hypot(q.x-p.x,q.y-p.y);if(e<td){td=e;tgt=q}}
-  if(!tgt){p.jx=p.jy=0;p.aimA=null;return}
+  const night=mod('night'),sight=night?NIGHTR*1.1:1e9;
+  let tgt=null,td=1e9,any=false;for(const q of G.players)if(q!==p&&q.alive){any=true;const e=Math.hypot(q.x-p.x,q.y-p.y);if(e<td&&e<sight){td=e;tgt=q}}
+  if(!any){p.jx=p.jy=0;p.aimA=null;return}
+  /* at night a bot that sees nobody heads to where it last saw someone, or prowls the arena */
+  const blind=!tgt;
+  if(tgt)B.mem={x:tgt.x,y:tgt.y,t:G.time};
+  else{if(B.mem&&(G.time-B.mem.t>5||Math.hypot(B.mem.x-p.x,B.mem.y-p.y)<50))B.mem=null;
+    if(!B.mem&&(!B.wg||B.wgT<=0||Math.hypot(B.wg.x-p.x,B.wg.y-p.y)<50)){B.wgT=rand(4,8);
+      for(let k=0;k<40;k++){const c=Math.random()*COLS|0,r=Math.random()*ROWS|0,t=grid[r][c];if(t==='#'||t==='~')continue;B.wg={x:(c+.5)*cw,y:(r+.5)*rh};break}}
+    const m=B.mem||B.wg||{x:W/2,y:H/2};tgt={x:m.x,y:m.y,vx:0,vy:0};td=Math.max(1,Math.hypot(m.x-p.x,m.y-p.y))}
+  B.wgT=(B.wgT||0)-dt;
   /* --- route: to a nearby power-up, or to the enemy --- */
   let gx=tgt.x,gy=tgt.y,grab=false;
   if(d.pups>0){let bu=null,bd=1e9;for(const u of G.pups){const e=Math.hypot(u.x-p.x,u.y-p.y);if(e<bd){bd=e;bu=u}}
-    if(bu&&bd<320*d.pups&&bd<td*.8){gx=bu.x;gy=bu.y;grab=true}}
+    if(bu&&bd<320*d.pups&&bd<sight&&(blind||bd<td*.8)){gx=bu.x;gy=bu.y;grab=true}}
   const gc=(clamp(gy/rh|0,0,ROWS-1))*COLS+clamp(gx/cw|0,0,COLS-1);
   if(B.pathT<=0||B.goal!==gc){B.pathT=.5;B.goal=gc;B.path=findPath(clamp(p.x/cw|0,0,COLS-1),clamp(p.y/rh|0,0,ROWS-1),gc%COLS,gc/COLS|0)}
   while(B.path.length){const v=B.path[0],wx=(v%COLS+.5)*cw,wy=((v/COLS|0)+.5)*rh;if(Math.hypot(wx-p.x,wy-p.y)<28)B.path.shift();else break}
   B.crate=null;
   if(B.path.length){const v=B.path[0],c=v%COLS,r=v/COLS|0;if(grid[r][c]==='c'){const k=crates.find(o=>o.r===r&&o.c===c);if(k)B.crate={x:k.x+k.w/2,y:k.y+k.h/2}}}
   /* --- aim: direct shot, ricochet, or a crate in the way --- */
-  if(B.think<=0){B.think=rand(.12,.22);
+  if(blind){B.los=false;B.shot=B.crate&&Math.hypot(B.crate.x-p.x,B.crate.y-p.y)<230?Math.atan2(B.crate.y-p.y,B.crate.x-p.x):null}
+  else if(B.think<=0){B.think=rand(.12,.22);
     const t=td/BSPEED*d.lead,px=tgt.x+tgt.vx*t,py=tgt.y+tgt.vy*t;
     B.los=!trick&&shotClear(p.x,p.y,px,py);B.shot=null;
     if(B.los)B.shot=Math.atan2(py-p.y,px-p.x);
@@ -1321,7 +1344,7 @@ function botUpdate(p,dt){
   if(B.shot!=null){const aim=B.shot+B.err;p.aimA=aim;B.seen+=dt;
     if(G.count<=0&&B.seen>=d.react&&B.fireT<=0&&p.reload<=0&&p.ammo>0&&Math.abs(angDiff(p.ta,aim))<.07){
       p.fireQ={a:null};B.fireT=d.gap*rand(.75,1.35);B.err=rand(-1,1)*d.err;if(!B.los)B.bankT=0}}
-  else{B.seen=0;p.aimA=Math.atan2(tgt.y-p.y,tgt.x-p.x)}
+  else{B.seen=0;p.aimA=blind&&Math.hypot(p.vx,p.vy)>20?Math.atan2(p.vy,p.vx):Math.atan2(tgt.y-p.y,tgt.x-p.x)}
   /* --- movement: strafe in a gunfight, otherwise follow the route --- */
   let mx=0,my=0;
   if(B.los&&!grab&&td<440){const ux=(tgt.x-p.x)/td,uy=(tgt.y-p.y)/td,k=td<210?-1:td>360?.6:0;
@@ -1334,7 +1357,7 @@ function botUpdate(p,dt){
     mx=wx-p.x;my=wy-p.y}
   /* --- dodge shells heading this way --- */
   if(d.dodge>0)for(const b of G.bullets){if((b.o===p||trick)&&b.b===0&&!b.rc)continue;
-    const rx=p.x-b.x,ry=p.y-b.y,vv=b.vx*b.vx+b.vy*b.vy,t=(rx*b.vx+ry*b.vy)/vv;if(t<0||t>.6)continue;
+    const rx=p.x-b.x,ry=p.y-b.y,vv=b.vx*b.vx+b.vy*b.vy,t=(rx*b.vx+ry*b.vy)/vv;if(t<0||t>.6||Math.hypot(rx,ry)>sight)continue;
     const cx=rx-b.vx*t,cy=ry-b.vy*t,cd=Math.hypot(cx,cy);if(cd>TR+BR+10)continue;
     if(!B.dz.has(b.id)){if(B.dz.size>60)B.dz.clear();B.dz.set(b.id,Math.random()<d.dodge)}
     if(B.dz.get(b.id)){const sp=Math.sqrt(vv);B.dv=cd>2?{x:cx/cd,y:cy/cd}:{x:-b.vy/sp,y:b.vx/sp};B.dodgeT=.35}}
@@ -1408,10 +1431,10 @@ function showOver(){
     const n=rw.querySelector('b'),t0=performance.now();setTimeout(()=>sfx('pick'),350);
     (function tick(){const k=Math.min(1,(performance.now()-t0)/900);n.textContent='+'+Math.round(gain*(1-(1-k)**3));if(k<1)requestAnimationFrame(tick)})()}
   else if(NET.role)rw.innerHTML=`<span class="ci">${COIN}</span><span>Win an online match to earn ${prize} coins</span>`;
-  $('#again').classList.toggle('hide',NET.role==='client');
+  $('#again').classList.remove('hide');if(!NET.role){$('#again').textContent='Play again';$('#again').classList.remove('waiting');$('#again').disabled=false}
   $('#tomenu').textContent=NET.role==='host'?'Back to lobby':NET.role?'Leave room':G.solo?'Change settings':'Change players';
-  $('#overNote').textContent=NET.role==='client'?'Waiting for the host to start a rematch…':'';
-  $('#over').classList.remove('hide');$('#pause').classList.add('hide');
+  $('#overNote').textContent='';
+  $('#over').classList.remove('hide');$('#pause').classList.add('hide');renderReady();
 }
 let layoutFrom='menu';
 function renderLayout(){
@@ -1463,16 +1486,20 @@ $('#sbots').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 $('#sdiff').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SOLO.diff=b.dataset.v;saveSolo();renderSolo()});
 $('#sft').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SOLO.target=+b.dataset.n;saveSolo();renderSolo()});
 /* modifier toggles: the same panel appears on the local, solo and online lobby screens */
+let MODOPEN=(()=>{try{return localStorage.getItem('tanky-modopen')==='1'}catch(e){return false}})();
 function renderMods(){
   for(const box of document.querySelectorAll('.modbox')){const lobby=!!box.closest('#lobby'),ro=lobby&&NET.role==='client',set=ro?(NET.lmods||new Set()):LMODS;
     const grid=box.querySelector('.modgrid');grid.classList.toggle('ro',ro);box.querySelector('.modrand').classList.toggle('hide',ro);
-    box.querySelector('.modn').textContent=set.size?'· '+set.size+' on':'· off';
+    const n=box.querySelector('.modn'),names=MODS.filter(m=>set.has(m.id)).map(m=>m.name);
+    box.classList.toggle('open',MODOPEN);box.querySelector('.modtog').setAttribute('aria-expanded',MODOPEN);
+    n.classList.toggle('act',names.length>0);n.textContent=names.length?(MODOPEN?names.length+' on':names.join(' · ')):'Off';
     grid.innerHTML=MODS.map(m=>`<button class="mod${set.has(m.id)?' on':''}" data-m="${m.id}" aria-pressed="${set.has(m.id)}"><b>${m.name}</b><small>${m.d}</small></button>`).join('')}}
 document.addEventListener('click',e=>{const b=e.target.closest('.modbox button');if(!b)return;
+  if(b.classList.contains('modtog')){MODOPEN=!MODOPEN;try{localStorage.setItem('tanky-modopen',MODOPEN?'1':'0')}catch(_){}sfx('pick');renderMods();return}
   if(b.closest('#lobby')&&NET.role!=='host')return;
   if(b.classList.contains('modrand')){LMODS.clear();for(const m of MODS.slice().sort(()=>Math.random()-.5).slice(0,2))LMODS.add(m.id)}
   else{const id=b.dataset.m;if(LMODS.has(id))LMODS.delete(id);else LMODS.add(id)}
-  saveMods();sfx('pick');renderMods();if(NET.role==='host'&&!NET.inMatch)broadcastLobby()});
+  saveMods();sfx('pick');renderMods();if(NET.role==='host'&&!NET.inMatch){unready();broadcastLobby()}});
 $('#localBack').addEventListener('click',()=>showScreen('#home'));
 $('#goGarage').addEventListener('click',()=>{audio();openGarage()});
 $('#layoutPause').addEventListener('click',()=>openLayout('pause'));
@@ -1493,7 +1520,7 @@ $('#pause').addEventListener('click',pause);
 $('#resume').addEventListener('click',resume);
 $('#restart').addEventListener('click',startMatch);
 $('#quit').addEventListener('click',()=>NET.role?leaveRoom():toMenu());
-$('#again').addEventListener('click',startMatch);
+$('#again').addEventListener('click',()=>NET.role?toggleReady():startMatch());
 $('#tomenu').addEventListener('click',()=>NET.role==='host'?backToLobby():NET.role?leaveRoom():toMenu(G.solo?'#solo':'#menu'));
 function toggleSound(){muted=!muted;$('#snd').textContent='Sound: '+(muted?'off':'on');$('#sndHome span').textContent='Sound '+(muted?'off':'on');
   $('#sndHome .wave').style.opacity=muted?.2:1;if(!muted){audio();sfx('pick')}}
@@ -1503,7 +1530,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&!NET.role)
 /* ---------- online multiplayer ----------
    Devices connect peer to peer (WebRTC) through PeerJS; its public server only introduces them.
    The room creator's device runs the game; the others send their controls and draw the snapshots it sends back. */
-const PROTO=1,PREFIX='tanky-v1-',CODECH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',INTERP=100;
+const PROTO=2,PREFIX='tanky-v1-',CODECH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',INTERP=100;
 const r1=v=>Math.round(v*10)/10,r2=v=>Math.round(v*100)/100,r3=v=>Math.round(v*1000)/1000;
 let netBusy=false;
 function loadPeer(){
@@ -1569,8 +1596,8 @@ async function joinRoom(){
 }
 function leaveRoom(msg){
   if(!NET.role)return;
-  const p=NET.peer;
-  Object.assign(NET,{role:null,inMatch:false,conn:null,peer:null,lobby:[],snaps:[],evq:[],q:[],ev:[],off:null,s0:null});NET.btr.clear();
+  const p=NET.peer;if(NET.goT){clearTimeout(NET.goT);NET.goT=0}
+  Object.assign(NET,{role:null,go:false,inMatch:false,conn:null,peer:null,lobby:[],snaps:[],evq:[],q:[],ev:[],off:null,s0:null});NET.btr.clear();
   if(p)try{p.destroy()}catch(_){}
   resize();toMenu();
   if(msg){openOnline();onStatus(msg,true)}
@@ -1585,13 +1612,12 @@ function renderLobby(){
   const host=NET.role==='host';
   $('#roomCode').textContent=NET.code;$('#roomLink').value=roomLink();
   $('#lobbyPlayers').innerHTML=[0,1,2,3].map(i=>{const e=NET.lobby[i],c=COLORS[i];
-    return e?`<div class="chip">${tankImg(c,e.skin)}<b style="color:${c.lt}">${esc(e.name||c.name)}</b><small>${[i===0?'host':'',i===NET.me?'you':''].filter(Boolean).join(' · ')||'ready'}</small></div>`
+    return e?`<div class="chip${e.ready?' rdy':''}">${tankImg(c,e.skin)}<b style="color:${c.lt}">${esc(e.name||c.name)}</b><small>${[i===0?'host':'',i===NET.me?'you':''].filter(Boolean).join(' · ')||'&nbsp;'}</small><small class="${e.ready?'rdy':''}">${e.ready?'✓ Ready':'Not ready'}</small></div>`
       :`<div class="chip off">${tankImg(c,'classic')}<b>Open</b><small>waiting…</small></div>`}).join('');
   for(const b of $('#ft2').children)b.classList.toggle('on',+b.dataset.n===G.target);
   $('#ft2').classList.toggle('ro',!host);
   renderMods();
-  $('#lobbyStart').classList.toggle('hide',!host);$('#lobbyStart').disabled=NET.lobby.length<2;
-  $('#lobbyStatus').textContent=host?(NET.lobby.length<2?'Waiting for at least one more player to join…':NET.lobby.length+' players ready. Start when everyone is in.'):'Waiting for the host to start…';
+  readyBtn($('#lobbyReady'));$('#lobbyStatus').textContent=readyText();
 }
 
 /* host side */
@@ -1608,7 +1634,8 @@ function hostData(conn,d){
     if(NET.inMatch)return refuse(conn,'busy');
     if(NET.lobby.length>=4)return refuse(conn,'full');
     if(NET.lobby.some(e=>e.conn===conn))return;
-    NET.lobby.push({conn,name:String(d.name||'').slice(0,12),skin:skinOf(d.skin)});sfx('pick');broadcastLobby();return}
+    NET.lobby.push({conn,name:String(d.name||'').slice(0,12),skin:skinOf(d.skin),ready:false});sfx('pick');broadcastLobby();return}
+  if(d.t==='ready'){const e=NET.lobby.find(q=>q.conn===conn);if(!e||(NET.inMatch&&G.state!=='over'))return;e.ready=!!d.r;syncReady();return}
   if(d.t==='in'&&NET.inMatch){
     const p=G.players.find(q=>q.conn===conn);if(!p)return;
     const n=v=>Number.isFinite(v)?clamp(v,-1,1):0;
@@ -1625,14 +1652,45 @@ function hostDrop(conn){
     const p=G.players.find(q=>q.conn===conn);
     if(p){p.gone=true;p.conn=null;p.alive=false;p.x=p.y=-999;
       part({type:'text',x:W/2,y:80,vy:-10,life:2.5,text:pname(p)+' left',color:p.col.lt,drag:1})}
-    if(G.players.filter(q=>!q.gone).length<2)backToLobby();
+    if(G.players.filter(q=>!q.gone).length<2)backToLobby();else syncReady();
   }else broadcastLobby();
 }
 function broadcastLobby(){
-  const players=NET.lobby.map((e,i)=>({i,name:e.name,skin:e.skin}));
-  NET.lobby.forEach((e,i)=>{if(e.conn&&e.conn.open)try{e.conn.send({t:'lobby',you:i,code:NET.code,players,target:G.target,mods:[...LMODS]})}catch(_){}});
+  armGo();
+  const players=NET.lobby.map((e,i)=>({i,name:e.name,skin:e.skin,ready:!!e.ready}));
+  NET.lobby.forEach((e,i)=>{if(e.conn&&e.conn.open)try{e.conn.send({t:'lobby',you:i,code:NET.code,players,target:G.target,mods:[...LMODS],go:NET.goT?1:0})}catch(_){}});
   renderLobby();
 }
+/* ready check: a match (or a rematch from the results screen) starts only once every player in the room has tapped Ready */
+function allReady(){return NET.lobby.length>=2&&NET.lobby.every(e=>e.ready)}
+function canGo(){return NET.role==='host'&&allReady()&&(!NET.inMatch||G.state==='over')}
+function armGo(){const ok=canGo();
+  if(ok&&!NET.goT)NET.goT=setTimeout(()=>{NET.goT=0;if(canGo())startOnline();else syncReady()},2000);
+  else if(!ok&&NET.goT){clearTimeout(NET.goT);NET.goT=0}}
+function unready(){for(const e of NET.lobby)e.ready=false}
+function syncReady(){
+  if(NET.role!=='host')return;
+  if(!NET.inMatch)return broadcastLobby();
+  armGo();const r=NET.lobby.map(e=>!!e.ready);
+  for(const e of NET.lobby)if(e.conn&&e.conn.open)try{e.conn.send({t:'rdy',r,go:NET.goT?1:0})}catch(_){}
+  renderReady();
+}
+function myEntry(){return NET.lobby[NET.role==='host'?0:NET.me]}
+function toggleReady(){
+  const e=myEntry();if(!e)return;audio();
+  if(NET.inMatch&&G.state!=='over')return;
+  e.ready=!e.ready;sfx('pick');
+  if(NET.role==='host')syncReady();
+  else{send({t:'ready',r:e.ready});NET.go=false;if(NET.inMatch)renderReady();else renderLobby()}
+}
+function readyBtn(b){const r=!!(myEntry()&&myEntry().ready);
+  b.textContent=r?'Cancel ready':b.id==='again'?'Ready for rematch':"I'm ready";b.classList.toggle('waiting',r);b.disabled=NET.lobby.length<2&&!r}
+function readyText(){const n=NET.lobby.length,k=NET.lobby.filter(e=>e.ready).length;
+  if(n<2)return 'Waiting for at least one more player to join…';
+  if(NET.role==='host'?NET.goT:NET.go)return 'Everyone is ready. Starting…';
+  const wait=NET.lobby.filter(e=>!e.ready).map(e=>e.name||'Player');
+  return `${k}/${n} ready. Waiting for ${wait.length>2?wait.length+' players':wait.join(' and ')}.`}
+function renderReady(){if($('#over').classList.contains('hide')||!NET.role)return;readyBtn($('#again'));$('#overNote').textContent=readyText()}
 function beginMatch(names,skins,mods){
   G.reseat=false;G.preview=false;G.paid=false;G.solo=false;G.mods=new Set((Array.isArray(mods)?mods:[]).filter(modOk));touches.clear();
   makePlayers(G.n,names,skins||[]);G.round=0;G.layout=-1;G.state='play';G.overT=0;G.result=null;G.count=0;G.goT=0;G.bullets=[];G.pups=[];G.parts=[];
@@ -1641,7 +1699,8 @@ function beginMatch(names,skins,mods){
   resize();showScreen(null);
 }
 function startOnline(){
-  if(NET.role!=='host'||NET.lobby.length<2)return;
+  if(NET.role!=='host'||!allReady())return;
+  if(NET.goT){clearTimeout(NET.goT);NET.goT=0}unready();
   const names=NET.lobby.map(e=>e.name),skins=NET.lobby.map(e=>e.skin),mods=[...LMODS];
   G.n=NET.lobby.length;NET.inMatch=true;
   NET.lobby.forEach((e,i)=>{if(e.conn)try{e.conn.send({t:'start',n:G.n,you:i,names,skins,target:G.target,mods})}catch(_){}});
@@ -1649,7 +1708,7 @@ function startOnline(){
   G.players.forEach((p,i)=>{p.conn=NET.lobby[i].conn;p.lastIn=performance.now()});
   newRound();
 }
-function backToLobby(){if(NET.role!=='host')return;NET.inMatch=false;enterLobby();broadcastLobby()}
+function backToLobby(){if(NET.role!=='host')return;NET.inMatch=false;unready();enterLobby();broadcastLobby()}
 function staleInputs(){const now=performance.now();for(const p of G.players)if(p.conn&&now-(p.lastIn||0)>700){p.jx=p.jy=0;p.fire=false;p.aimA=null}}
 function snapshot(){
   return{t:'s',ts:Math.round(performance.now()),st:G.state,c:r2(G.count),go:r2(G.goT),r:G.round,l:G.layout,sd:G.seed,tg:G.target,
@@ -1672,14 +1731,15 @@ function clientData(d){
   if(NET.role!=='client'||!d||typeof d!=='object')return;
   if(d.t==='bye')return netLost(d.why==='full'?'That room is full (4 players).':d.why==='busy'?'That room is in the middle of a match. Try again when it ends.':'That room runs a different version of Tanky. Reload the page and try again.');
   if(d.t==='lobby'){
-    NET.me=+d.you||0;NET.lobby=Array.isArray(d.players)?d.players.slice(0,4).map(e=>({name:String(e&&e.name||'').slice(0,12),skin:skinOf(e&&e.skin)})):[];
+    NET.me=+d.you||0;NET.go=!!d.go;NET.lobby=Array.isArray(d.players)?d.players.slice(0,4).map(e=>({name:String(e&&e.name||'').slice(0,12),skin:skinOf(e&&e.skin),ready:!!(e&&e.ready)})):[];
     NET.code=String(d.code||NET.code).slice(0,4);if([3,5,7].includes(d.target))G.target=d.target;
     NET.lmods=new Set((Array.isArray(d.mods)?d.mods:[]).filter(modOk));
     if(NET.inMatch||$('#lobby').classList.contains('hide')){NET.inMatch=false;enterLobby()}else renderLobby();
     return}
   if(d.t==='start'){
     NET.me=+d.you||0;G.n=clamp(+d.n|0,2,4);if([3,5,7].includes(d.target))G.target=d.target;
-    NET.inMatch=true;beginMatch(Array.isArray(d.names)?d.names:[],Array.isArray(d.skins)?d.skins:[],d.mods);return}
+    NET.inMatch=true;NET.go=false;for(const e of NET.lobby)e.ready=false;beginMatch(Array.isArray(d.names)?d.names:[],Array.isArray(d.skins)?d.skins:[],d.mods);return}
+  if(d.t==='rdy'&&Array.isArray(d.r)){d.r.forEach((r,i)=>{if(NET.lobby[i])NET.lobby[i].ready=!!r});NET.go=!!d.go;renderReady();return}
   if(d.t==='s'&&NET.inMatch&&Array.isArray(d.p))applySnap(d);
 }
 function applySnap(d){
@@ -1742,9 +1802,9 @@ $('#create').addEventListener('click',()=>{audio();createRoom()});
 $('#join').addEventListener('click',()=>{audio();joinRoom()});
 $('#code').addEventListener('keydown',e=>{if(e.key==='Enter')joinRoom()});
 $('#code').addEventListener('input',e=>{const t=e.target,v=t.value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(v!==t.value)t.value=v});
-$('#lobbyStart').addEventListener('click',()=>{audio();startOnline()});
+$('#lobbyReady').addEventListener('click',toggleReady);
 $('#lobbyLeave').addEventListener('click',()=>leaveRoom());
-segment('#ft2',n=>{if(NET.role!=='host')return;G.target=n;broadcastLobby()});
+segment('#ft2',n=>{if(NET.role!=='host'||n===G.target)return;G.target=n;unready();broadcastLobby()});
 $('#copyLink').addEventListener('click',async e=>{const b=e.currentTarget;
   try{await navigator.clipboard.writeText($('#roomLink').value);b.textContent='Copied'}catch(_){$('#roomLink').select();b.textContent='Select and copy'}
   setTimeout(()=>b.textContent='Copy link',1800)});

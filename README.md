@@ -16,7 +16,7 @@ Play alone against 1–3 computer tanks (Rusty, Bolt and Sprocket), first to 3, 
 Bots plan routes around walls and water, shoot through crates in the way, and also fight each other. You play with your equipped skin and your controls sit at the bottom (landscape) or below the arena (portrait). Solo wins don't pay coins.
 
 ## Modifiers
-Every setup screen (solo, local and the online room) has a **Modifiers** panel. Turn on any mix of them, or tap **Surprise me** for 2 random ones:
+Every setup screen (solo, local and the online room) has a **Modifiers** bar. It starts folded up and shows which modifiers are on; tap it to open the full list (the game remembers whether you left it open). Turn on any mix of them, or tap **Surprise me** for 2 random ones:
 - **Ice Age:** the whole arena turns to slippery ice
 - **Super Bounce:** shells bounce 6 times and fly longer
 - **One Hit:** every tank has just 1 health
@@ -24,7 +24,7 @@ Every setup screen (solo, local and the online room) has a **Modifiers** panel. 
 - **Trigger Happy:** everyone always has rapid fire
 - **Power-up Rain:** power-ups drop every couple of seconds
 - **Trick Shots:** shells only hurt after a bounce
-- **Night:** the arena is dark and you only see what is near the tanks and shells
+- **Night:** solo and online, the arena is pitch black and you only see the area around your own tank (bots can't see in the dark either, so they hunt for you). Once you're knocked out you can watch the survivors. On a shared iPad, where everyone looks at the same screen, it's dark with light around every tank
 
 Active modifiers are shown under the arena name at the start of each round. Online, the room creator picks them and everyone else sees the choice live. Your last choice is remembered.
 
@@ -70,7 +70,8 @@ Settings are saved on the device and preview live on the board behind the panel.
 ## Online play
 1. One player taps **Online battle → Create room**. They get a 4-character room code and a link.
 2. Up to 3 friends open the link (or tap **Online battle**, type the code and tap **Join room**) on their own phone, tablet or computer.
-3. The room creator picks *First to* and taps **Start battle**.
+3. The room creator picks *First to* and the modifiers. Every player then taps **I'm ready**; the battle starts 2 seconds after the last player is ready (tap **Cancel ready** to stop it). Changing a setting un-readies everyone so nobody is surprised.
+4. After a match everyone taps **Ready for rematch** to play again, or the room creator taps **Back to lobby** to change settings.
 
 How it works: devices connect directly to each other with WebRTC using [PeerJS](https://peerjs.com) (bundled in `vendor/`). The free PeerJS cloud server only introduces the devices; if a direct connection is impossible (some mobile or office networks), PeerJS's public relay is used. The room creator's device runs the game, so it should be the one with the steadiest connection, and it has to stay in the foreground: if that tab or app is put in the background, the match freezes for everyone.
 

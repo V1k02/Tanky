@@ -7,16 +7,26 @@ A 2D tank battle for 1–4 players: alone against computer tanks, 2–4 players 
 ## First visit: the tour and your name
 The first time the page opens, a short illustrated tour walks through the game: choosing your name, driving with the left stick, aiming and firing with the right stick, power-ups, the game modes, and coins and skins. The welcome and name steps can't be skipped; after that, **Skip tour** jumps straight to the end. The last step offers a **Practice battle** (first to 3 against one Easy bot) with on-screen hints ("Drag to drive", "Drag to aim, let go to fire"), or **Go to the menu**. You can replay the tour any time from **Settings → How to play**.
 
-Your name (up to 12 letters, numbers or spaces) is shown at the top-left of the home screen next to your equipped tank. It is used as your name in solo battles and online rooms, and it fills the name box on the Online screen; changing either one changes both. Tap the name to edit it. The dice button suggests a fun name. If you open an invite link before you have a name, you're asked for one first and then taken straight to the room.
+Your name (up to 12 letters, numbers or spaces) is shown at the top-left of the home screen next to your equipped tank, with your level. It is used as your name in solo battles and online rooms, and it fills the name box on the Online screen; changing either one changes both. Tap it to open your profile, then tap the pencil to edit the name. The dice button suggests a fun name. If you open an invite link before you have a name, you're asked for one first and then taken straight to the room.
 
 ## Results screen
 At the end of every match a results card shows:
 - **Victory / Defeat** and the winner, with confetti when you win, plus the mode, bots, target, number of rounds and match time.
 - A **stats table** for every tank: rounds won, kills, deaths, hit % and a column for the mode (hill time, flags captured, coins collected, or power-ups picked up in Battle). Rows are ranked, your row is highlighted and, in Teams, each row has its team colour on the left.
 - Up to three **awards**, such as Top gun (most kills), Sharpshooter (best hit rate), Trick shot (ricochet kills), Survivor, Crate crusher, or the mode's own award (King of the Hill, Flag runner, Gold digger).
-- The **coins** you earned (they fly into your new total) or how many you could have earned, and any challenge you completed.
+- The **XP** you earned, with a breakdown, and your level bar filling up. Reaching a new level opens a **Level up!** card with its coins and any cosmetic it unlocks.
+- The **coins** you earned (they fly into your new total) or how many a win would have paid, and any challenge you completed.
 
-Online, everyone sees the same stats.
+Online, everyone sees the same stats. Each player's level and nameplate are shown next to their name.
+
+## Profile, levels and achievements
+Tap your name on the home screen to open your **profile**. It shows your banner, tank, name, level and XP bar, eight lifetime stats (matches, wins, win rate, tanks destroyed, best win streak, flawless wins, flags captured and coins earned), and two tabs: **Achievements** and **Level rewards**.
+
+**XP.** Every finished solo or online match (practice battles too) gives XP: 40 for playing, 60 for winning, 10 per round won and 8 per tank destroyed, plus the mode (hill time, flags or Rush coins). Normal bots give ×1.25, Hard bots ×1.5 and online matches against other people ×1.25. Your first win of each day adds a 100 XP bonus. Local battles don't give XP, because the game can't tell which player is you.
+
+**Levels** go up to 50, each needing a little more XP than the last. Every level pays coins (35 at level 2, then 5 more each level), and many unlock a cosmetic: the Level rewards tab lists them all and shows what's next.
+
+**Achievements** each have Bronze, Silver and Gold tiers, paying 25, 100 and 300 coins the moment you reach them, with an "Achievement unlocked" card at the top of the screen: Victor (win 5 / 50 / 250 matches), Veteran (finish matches), Destroyer (tanks destroyed), Trick shooter (ricochet kills), Untouchable (wins without being destroyed), Hot streak (wins in a row), Bot breaker (wins against Hard bots), Online ace, Team player, Wild card (wins with modifiers), King of the hill (hill time), Flag bearer, Gold digger (Rush coins), Power hungry (power-ups), Crate crusher, Rising star (level 5 / 15 / 30), Collector (cosmetics owned) and Tycoon (coins earned). Each card shows your progress to the next tier.
 
 ## Home screen
 The home screen has three big buttons, **Solo vs bots** (you against computer tanks), **Local battle** (everyone around one iPad) and **Online battle** (each player on their own device), plus **Garage**, **Challenges** and **Settings**. Your name and tank are in the top-left corner, your coin balance is in the top-right corner, and tanks roam the arena behind the menu while gentle music plays.
@@ -81,10 +91,16 @@ Tanky also plays with the device held upright. The arena turns a quarter turn so
   (Teams 2v2 pays the 2-bot amount, since you have a teammate.)
 - Win an **online** match to earn 50 coins for beating one other person, plus 25 for each extra person (75 with 3 people, 100 with 4). In Teams, both winners get paid. A room with only you and bots pays like solo.
 - Finish **challenges** for more coins (below). Local battles don't pay coins.
-- Spend coins in the **Garage** on tank skins: Polka (100), Racer (120), Camo (150), General (180), Tiger (220), Shark (260), Hot Rod (320), Stealth (400), Chrome (500) and Royal (750). Preview each one in any team colour before buying.
-- Your equipped skin is what everyone sees in online rooms. In a local battle, tap a tank on the setup screen to pick its skin from the ones you own.
+- Level up for more coins: every level pays them (see Profile, levels and achievements above), and so does every achievement tier.
+- The **Garage** has five tabs. Each item either costs coins or unlocks at a level (shown with a lock); trails, explosions and nameplates play live previews.
+  - **Skins:** Polka (100), Racer (120), Camo (150), General (180), Tiger (220), Shark (260), Hot Rod (320), Stealth (400), Chrome (500) and Royal (750), plus Neon (level 8), Lava (level 16), Galaxy (level 24) and Gold Plated (level 35). Preview each one in any team colour.
+  - **Shell trails** behind every shell you fire: Smoke (150), Sparkle (250), Bubbles (300), Pixel (400), Rainbow (600), Fire (level 6), Hearts (level 12), Zap (level 20) and Stardust (level 30).
+  - **Explosions** when one of your shells destroys a tank: Party (300), Pixel (350), Toxic (450), Fireworks (800), Frost (level 10), Starburst (level 18), Ka-boom! (level 26) and Black hole (level 40).
+  - **Nameplates** for your name on the scoreboard, the results screen and in online rooms: Sand (100), Mint (150), Ocean (200), Berry (250), Midnight (350), Gold (level 15), Ruby (level 22), Diamond (level 32) and an animated Rainbow (level 42).
+  - **Banners** behind your profile card, home-screen name and online room card: Dunes (200), Camo (250), Deep sea (300), Lava (500), Sunset (level 4), Finish line (level 14), Starry night (level 20), Aurora (level 28), Royal (level 38) and Champion (level 50).
+- Your equipped skin, trail, explosion, nameplate and banner are what everyone sees in solo and online matches. Local battles use the classic look except for skins. In a local battle, tap a tank on the setup screen to pick its skin from the ones you own.
 - Skins keep the team colour on the turret, so players stay easy to tell apart.
-- Coins and skins are saved on the device, in the browser's storage. Clearing the browser's site data resets them.
+- Coins, cosmetics, XP, stats and achievements are saved on the device, in the browser's storage. Clearing the browser's site data resets them.
 
 ## Play
 - Lay the iPad flat in landscape. With 2 players, sit at the left and right ends; 3–4 players also take the bottom and top edges.

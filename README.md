@@ -4,8 +4,22 @@ A 2D tank battle for 1–4 players: alone against computer tanks, 2–4 players 
 
 **Play now: https://v1k02.github.io/Tanky/**
 
+## First visit: the tour and your name
+The first time the page opens, a short illustrated tour walks through the game: choosing your name, driving with the left stick, aiming and firing with the right stick, power-ups, the game modes, and coins and skins. The welcome and name steps can't be skipped; after that, **Skip tour** jumps straight to the end. The last step offers a **Practice battle** (first to 3 against one Easy bot) with on-screen hints ("Drag to drive", "Drag to aim, let go to fire"), or **Go to the menu**. You can replay the tour any time from **Settings → How to play**.
+
+Your name (up to 12 letters, numbers or spaces) is shown at the top-left of the home screen next to your equipped tank. It is used as your name in solo battles and online rooms, and it fills the name box on the Online screen; changing either one changes both. Tap the name to edit it. The dice button suggests a fun name. If you open an invite link before you have a name, you're asked for one first and then taken straight to the room.
+
+## Results screen
+At the end of every match a results card shows:
+- **Victory / Defeat** and the winner, with confetti when you win, plus the mode, bots, target, number of rounds and match time.
+- A **stats table** for every tank: rounds won, kills, deaths, hit % and a column for the mode (hill time, flags captured, coins collected, or power-ups picked up in Battle). Rows are ranked, your row is highlighted and, in Teams, each row has its team colour on the left.
+- Up to three **awards**, such as Top gun (most kills), Sharpshooter (best hit rate), Trick shot (ricochet kills), Survivor, Crate crusher, or the mode's own award (King of the Hill, Flag runner, Gold digger).
+- The **coins** you earned (they fly into your new total) or how many you could have earned, and any challenge you completed.
+
+Online, everyone sees the same stats.
+
 ## Home screen
-The home screen has three big buttons, **Solo vs bots** (you against computer tanks), **Local battle** (everyone around one iPad) and **Online battle** (each player on their own device), plus **Garage**, **Challenges** and **Settings**. Your coin balance is in the top-right corner, and tanks roam the arena behind the menu while gentle music plays.
+The home screen has three big buttons, **Solo vs bots** (you against computer tanks), **Local battle** (everyone around one iPad) and **Online battle** (each player on their own device), plus **Garage**, **Challenges** and **Settings**. Your name and tank are in the top-left corner, your coin balance is in the top-right corner, and tanks roam the arena behind the menu while gentle music plays.
 
 ## Game modes
 Every setup screen (solo, local and the online room) lets you pick a goal, and separately switch **Teams 2v2** on or off. Teams works with any goal, so you can play Battle, King of the Hill or Coin Rush either free-for-all or 2v2. Capture the Flag is always played in teams.

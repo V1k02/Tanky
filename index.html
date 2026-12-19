@@ -1737,10 +1737,12 @@ function drawScoreboard(g,x0,x1){
     if(p.i===meI()){g.strokeStyle=p.col.lt;g.lineWidth=2;g.stroke()}
     const tight=w<130,dx=tight?14:22,nx=tight?24:36,sx=tight?12:16;
     g.fillStyle=p.col.c;circ(g,x+dx,25,tight?5:7);g.fill();
-    g.font=(tight?15:18)+'px "Lilita One",system-ui';g.fillStyle=p.col.lt;
-    const sc=p.gone?'left':String(p.score),sw=g.measureText(sc).width;
-    let nm=pname(p);while(nm.length>1&&g.measureText(nm).width>w-nx-sx-sw-12)nm=nm.slice(0,-1);
-    g.fillText(nm,x+nx,26);g.textAlign='right';g.fillStyle='#fff6e2';g.fillText(sc,x+w-sx,26);g.textAlign='left';
+    const fs=tight?15:18,F=n=>n+'px "Lilita One",system-ui';g.font=F(fs);g.fillStyle=p.col.lt;
+    const sc=p.gone?'left':String(p.score),sw=g.measureText(sc).width,av=w-nx-sx-sw-10;
+    /* long names: shrink a little first, then end with an ellipsis */
+    let nm=pname(p),nf=fs;while(nf>fs*.75&&g.measureText(nm).width>av)g.font=F(--nf);
+    if(g.measureText(nm).width>av){while(nm.length>1&&g.measureText(nm+'…').width>av)nm=nm.slice(0,-1);nm=nm.trimEnd()+'…'}
+    g.fillText(nm,x+nx,26);g.font=F(fs);g.textAlign='right';g.fillStyle='#fff6e2';g.fillText(sc,x+w-sx,26);g.textAlign='left';
     const pr=!p.gone&&goalProg(p);if(pr){const bw=w-36;g.fillStyle='rgba(38,24,12,.62)';rr(g,x+18,45,bw,7,3.5);g.fill();
       g.fillStyle=TM(G.mode)?TEAMC[team(p)]:p.col.c;if(pr[0]>0){rr(g,x+18,45,Math.max(7,bw*Math.min(1,pr[0]/pr[1])),7,3.5);g.fill()}}
     x+=w}

@@ -1,0 +1,42 @@
+rules_version = '2';
+// Security rules for Tanky. Paste this whole file into
+// Firebase console > Firestore Database > Rules, then press Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Each player's saved progress. Only the signed-in owner can read or change it.
+    match /users/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['v', 'name', 'coins', 'skins', 'skin', 'local', 'xp', 's', 'ach', 'own', 'eq', 'streak', 'day', 'chal', 't'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 16
+        && request.resource.data.coins is int && request.resource.data.xp is int;
+      allow delete: if false;
+    }
+
+    // Weekly wins leaderboard: weeks/{Monday's date in UTC, like 2026-12-14}/wins/{uid}
+    function weekId() {
+      let m = request.time - duration.value(request.time.dayOfWeek() - 1, 'd');
+      return string(m.year()) + '-' + string(m.month()) + '-' + string(m.day());
+    }
+    function goodEntry() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['name', 'wins', 'lv', 'skin', 't'])
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 16
+        && d.lv is int && d.lv >= 1 && d.lv <= 50
+        && d.skin is string && d.skin.size() <= 24;
+    }
+    match /weeks/{week}/wins/{uid} {
+      allow read: if true;
+      // the first win of the week, in the current week only
+      allow create: if request.auth != null && request.auth.uid == uid && week == weekId() && goodEntry()
+        && request.resource.data.wins == 1 && request.resource.data.t == request.time;
+      // one more win, at most one every 15 seconds; or a new name, level or skin with the wins unchanged
+      allow update: if request.auth != null && request.auth.uid == uid && week == weekId() && goodEntry()
+        && ((request.resource.data.wins == resource.data.wins + 1 && request.resource.data.t == request.time
+             && request.time > resource.data.t + duration.value(15, 's'))
+          || (request.resource.data.wins == resource.data.wins && request.resource.data.t == resource.data.t));
+      allow delete: if false;
+    }
+  }
+}

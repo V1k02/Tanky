@@ -267,6 +267,44 @@ button.chip{cursor:pointer}
   .back{min-height:44px;width:44px;padding:0;justify-content:center}.back span{display:none}
   .mhead,.ghead{margin:-6px -4px 0;gap:8px}.mhead{grid-template-columns:44px 1fr 44px}.mhead h2{font-size:34px}
   .ghead .gwal{width:100%;justify-content:center}}
+/* accounts and leaderboard */
+.pacct{display:flex;align-items:center;gap:12px;margin:12px 24px 0;padding:10px 12px 10px 14px;border-radius:18px;background:rgba(0,0,0,.22);box-shadow:inset 0 0 0 2px rgba(255,215,150,.12);text-align:left}
+.pacct .big,.pacct .alt{margin:0;min-height:46px;padding:0 22px;font-size:17px;flex:none}.pacct .big{font-family:inherit;font-weight:800}
+.aic{position:relative;flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.1);color:#bfe3ff}
+.aic svg{width:28px;height:21px}.aic.ok{background:rgba(95,211,122,.18);color:#9fe8b0}.aic.off{color:#a89580}
+.aic i{position:absolute;right:-2px;bottom:-2px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#5fd37a;color:#14361d;font-style:normal;font-size:12px;font-weight:900}
+.atx{flex:1;min-width:0}.atx b{display:block;font-size:17px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.atx small{display:block;font-size:13px;opacity:.75;line-height:1.3;margin-top:2px}
+.abtns{display:flex;gap:8px;flex:none}.alt.danger{background:#b8403c}
+.profile.synced .pav::after{content:"";position:absolute;right:-1px;bottom:-1px;width:14px;height:14px;border-radius:50%;background:#5fd37a;box-shadow:0 0 0 3px rgba(38,25,15,.9)}.profile .pav{position:relative}
+.acard{width:min(520px,100%)}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:12px;width:min(360px,100%);min-height:56px;margin:4px auto 0;border-radius:16px;background:#fff;color:#2b2724;font-weight:800;font-size:18px;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.gbtn svg{width:24px;height:24px}.gbtn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.25)}.gbtn:disabled,.aform button:disabled{opacity:.55}
+.aform{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:8px}
+.aform input{width:min(360px,100%);min-height:52px;padding:0 16px;border-radius:14px;border:0;background:rgba(0,0,0,.3);color:inherit;font:inherit;font-size:17px;box-shadow:inset 0 0 0 2px rgba(255,215,150,.16)}
+.aform input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--gold)}
+.abtn2{display:flex;gap:10px;width:min(360px,100%)}.abtn2 .big,.abtn2 .alt{flex:1;margin:4px 0 0;padding:0 12px;min-height:56px}.abtn2 .big{font-size:22px}
+.linkbtn{background:none;color:var(--gold);font-weight:800;font-size:15px;padding:8px;text-decoration:underline;text-underline-offset:3px}
+#tutAcct{display:block;margin:8px auto 0}
+.bcard{width:min(620px,100%)}.btabs{margin:4px auto 0}.btime{margin:8px 0 6px;font-size:14px;opacity:.7}
+.blist{display:flex;flex-direction:column;gap:6px;text-align:left}
+.brow{display:flex;align-items:center;gap:12px;padding:6px 16px 6px 10px;border-radius:16px;background:rgba(255,255,255,.06)}
+.brow.me{background:rgba(255,197,61,.16);box-shadow:inset 0 0 0 2px rgba(255,197,61,.55)}
+.rk{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;font-family:"Lilita One";font-size:19px;color:#e9d6b6;background:rgba(0,0,0,.25)}
+.rk.m0{background:linear-gradient(#ffe27a,#e3a52a);color:#5a3a06}.rk.m1{background:linear-gradient(#f2f2f2,#a9b3bd);color:#38424c}.rk.m2{background:linear-gradient(#f0b27a,#b06a30);color:#4a2608}
+.rk.me{background:var(--gold);color:#3a220c}
+.btk{flex:none;width:58px;height:44px;display:grid;place-items:center;overflow:hidden}.btk img{width:64px;height:55px}
+.bnm{flex:1;min-width:0}.bnm b{display:block;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bnm small{font-size:12px;opacity:.7}
+.bw{flex:none;text-align:right}.bw b{display:block;font-family:"Lilita One";font-size:26px;line-height:1;color:var(--gold)}.bw small{font-size:12px;opacity:.7}
+.bmsg{display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 12px;text-align:center}
+.bmsg svg{width:64px;height:56px;color:#bfe3ff}.bmsg b{font-size:19px}.bmsg small{font-size:14px;opacity:.75;max-width:420px}
+.bme{display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px 12px 10px 14px;border-radius:18px;background:rgba(0,0,0,.25);text-align:left}.bme:empty{display:none}
+.bme .big{margin:0;min-height:48px;padding:0 24px;flex:none}
+.toast .medal.cl{display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#cfeaff,#5aa7e8);color:#fff}.toast .medal.cl svg{width:30px;height:22px}
+.toast em{display:block;font-style:normal;font-size:13px;opacity:.8}
+@media (orientation:portrait) and (max-width:700px){
+  .pacct{margin:10px 12px 0;flex-wrap:wrap}.pacct .atx{min-width:calc(100% - 70px)}.pacct>button,.pacct .abtns{width:100%}.pacct .abtns button{flex:1}
+  .brow{gap:8px;padding:6px 12px 6px 8px}.btk{width:46px}.btk img{width:52px;height:45px}.bnm b{font-size:16px}
+  .bme{flex-wrap:wrap}.bme .big{width:100%}}
 /* profile screen */
 #prof .card{width:min(820px,100%);padding:0 0 18px}
 .phead{display:flex;align-items:center;gap:18px;padding:20px 26px;border-radius:28px 28px 0 0;text-align:left;box-shadow:inset 0 -2px 0 rgba(255,215,150,.12)}
@@ -530,6 +568,7 @@ canvas.pv-s{width:60px;height:34px;border-radius:8px}
     <div class="homebar">
       <button id="goGarage" class="pill gold"><svg viewBox="0 0 26 26" aria-hidden="true"><g transform="translate(12 13) scale(.58)" fill="currentColor"><rect x="-17" y="-15" width="34" height="8" rx="4"/><rect x="-17" y="7" width="34" height="8" rx="4"/><rect x="-14" y="-10" width="28" height="20" rx="6"/><rect x="0" y="-3.5" width="22" height="7" rx="2.5"/><circle r="8" fill="rgba(0,0,0,.18)"/></g></svg>Garage</button>
       <button id="goChal" class="pill"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M7 3h12v6a6 6 0 0 1-12 0z" fill="currentColor"/><path d="M7 5H3.5a3.5 3.5 0 0 0 4 5M19 5h3.5a3.5 3.5 0 0 1-4 5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="11.5" y="14" width="3" height="5" fill="currentColor"/><rect x="7.5" y="18.5" width="11" height="4" rx="1.5" fill="currentColor"/></svg>Challenges<em class="dot hide" id="chalDot"></em></button>
+      <button id="goBoard" class="pill"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="9" y="8" width="8" height="15" rx="1.5" fill="currentColor"/><rect x="2" y="13" width="7" height="10" rx="1.5" fill="currentColor" opacity=".75"/><rect x="17" y="16" width="7" height="7" rx="1.5" fill="currentColor" opacity=".75"/><path d="M13 1.5l1.3 2.6 2.9.4-2.1 2 .5 2.9L13 8l-2.6 1.4.5-2.9-2.1-2 2.9-.4z" fill="currentColor"/></svg>Leaderboard</button>
       <button id="goSettings" class="pill"><svg viewBox="0 0 26 26" aria-hidden="true"><g transform="translate(13 13)" fill="currentColor"><rect x="-2.6" y="-11.5" width="5.2" height="23" rx="1.6"/><rect x="-2.6" y="-11.5" width="5.2" height="23" rx="1.6" transform="rotate(45)"/><rect x="-2.6" y="-11.5" width="5.2" height="23" rx="1.6" transform="rotate(90)"/><rect x="-2.6" y="-11.5" width="5.2" height="23" rx="1.6" transform="rotate(135)"/><circle r="8.2"/></g><circle cx="13" cy="13" r="3.4" fill="#2b1c10"/></svg>Settings</button>
     </div>
   </div>
@@ -550,6 +589,7 @@ canvas.pv-s{width:60px;height:34px;border-radius:8px}
     <div class="phead" id="phead"><button id="profBack" class="back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button><div class="pava" id="pTank"></div>
       <div class="pinfo"><div class="pname"><b id="pName">Player</b><button id="pEdit" class="pedit" aria-label="Change your name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M13.5 6.5l4 4" stroke="currentColor" stroke-width="2.4"/></svg></button></div>
         <div class="plv"><span class="lvb" id="pLv">1</span><div class="pxp"><div class="xpbar"><i id="pBar"></i></div><small id="pXp"></small></div></div></div></div>
+    <div class="pacct hide" id="pAcct"></div>
     <div class="pstats" id="pStats"></div>
     <div class="seg txt ptabs" id="pTabs" role="tablist"><button data-t="ach" class="on" role="tab">Achievements <small id="pAchN"></small></button><button data-t="road" role="tab">Level rewards</button></div>
     <div class="pbody" id="pBody"></div>
@@ -562,6 +602,36 @@ canvas.pv-s{width:60px;height:34px;border-radius:8px}
     <p class="sub">Solo and online battles count. Finish a challenge, then claim its coins.</p>
     <div class="chsec"><h3>Daily <small id="chDT"></small></h3><div id="chDaily"></div></div>
     <div class="chsec"><h3>Weekly <small id="chWT"></small></h3><div id="chWeekly"></div></div>
+  </div>
+</div>
+
+<div id="acct" class="screen hide">
+  <div class="card acard">
+    <div class="mhead"><button id="acctBack" class="back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button><h2>Account</h2><i></i></div>
+    <div id="aOn">
+      <p class="sub">Sign in to keep your coins, skins, levels and achievements on all your devices, and to get on the weekly leaderboard.</p>
+      <button id="aGoogle" class="gbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z" fill="#4285f4"/><path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z" fill="#34a853"/><path d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2z" fill="#fbbc05"/><path d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.8 9.4 6 12 6z" fill="#ea4335"/></svg>Continue with Google</button>
+      <p class="or">or use your email</p>
+      <form id="aForm" class="aform" novalidate>
+        <input id="aEmail" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="Email" aria-label="Email">
+        <input id="aPass" type="password" autocomplete="current-password" placeholder="Password (at least 6 characters)" aria-label="Password">
+        <div class="abtn2"><button id="aIn" class="big" type="submit">Sign in</button><button id="aNew" class="alt" type="button">Create account</button></div>
+        <button id="aForgot" class="linkbtn" type="button">Forgot password?</button>
+      </form>
+      <p class="status" id="aStatus" role="status"></p>
+    </div>
+    <div id="aOff" class="bmsg hide"><b>Accounts aren't switched on yet</b><small>Whoever runs this copy of Tanky can set them up for free. See "Accounts and leaderboard setup" in the README.</small></div>
+  </div>
+</div>
+
+<div id="board" class="screen hide">
+  <div class="card bcard">
+    <div class="mhead"><button id="boardBack" class="back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button><h2>Leaderboard</h2><i></i></div>
+    <p class="sub">Most wins this week. Online wins and solo wins on Normal or Hard count.</p>
+    <div class="seg txt btabs" id="bTabs"><button data-w="0" class="on">This week</button><button data-w="1">Last week</button></div>
+    <p class="btime" id="bTime"></p>
+    <div class="blist" id="bList"></div>
+    <div class="bme" id="bMe"></div>
   </div>
 </div>
 
@@ -713,6 +783,7 @@ canvas.pv-s{width:60px;height:34px;border-radius:8px}
 </div>
 
 
+<script src="firebase-config.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -738,10 +809,16 @@ const SKINS=[
   {id:'neon',name:'Neon',lv:8},{id:'lava',name:'Lava',lv:16},{id:'galaxy',name:'Galaxy',lv:24},{id:'gold',name:'Gold Plated',lv:35}];
 const SKIN=Object.fromEntries(SKINS.map(k=>[k.id,k]));
 const skinOf=id=>typeof id==='string'&&Object.hasOwn(SKIN,id)?id:'classic';
+/* online accounts: firebase-config.js sets window.TANKY_FIREBASE; ?emu on localhost uses the local Firebase emulators (for testing) */
+const EMU=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&new URLSearchParams(location.search).has('emu');
+const FBC=EMU?{apiKey:'demo-key',authDomain:'demo-tanky.firebaseapp.com',projectId:'demo-tanky'}:(window.TANKY_FIREBASE&&typeof window.TANKY_FIREBASE==='object'&&window.TANKY_FIREBASE.apiKey?window.TANKY_FIREBASE:null);
+const CL={fb:null,app:null,auth:null,db:null,user:null,initP:null,state:FBC?'loading':'off',timer:0,pulled:0,synced:0,offline:false,applying:false,confirm:false,note:''};
+let CLS=(()=>{try{const o=JSON.parse(localStorage.getItem('tanky-cloud'));if(o&&typeof o.uid==='string'&&o.uid)return{uid:o.uid,base:o.base&&typeof o.base==='object'?o.base:null}}catch(e){}return{uid:'',base:null}})();
+function saveCLS(){try{localStorage.setItem('tanky-cloud',JSON.stringify(CLS))}catch(e){}}
 const WAL=(()=>{let o=null;try{o=JSON.parse(localStorage.getItem('tanky-wallet'))}catch(e){}if(!o||typeof o!=='object')o={};
   const owned=new Set(['classic',...(Array.isArray(o.owned)?o.owned.map(skinOf):[])]),ok=id=>owned.has(skinOf(id))?skinOf(id):'classic';
   return{coins:Math.max(0,Math.floor(+o.coins||0)),owned,skin:ok(o.skin),local:[0,1,2,3].map(i=>ok(Array.isArray(o.local)&&o.local[i]))}})();
-function saveWallet(){try{localStorage.setItem('tanky-wallet',JSON.stringify({coins:WAL.coins,owned:[...WAL.owned],skin:WAL.skin,local:WAL.local}))}catch(e){}}
+function saveWallet(){try{localStorage.setItem('tanky-wallet',JSON.stringify({coins:WAL.coins,owned:[...WAL.owned],skin:WAL.skin,local:WAL.local}))}catch(e){}cloudDirty()}
 /* modifiers chosen before a match; G.mods holds the ones active in the current match */
 const MODS=[
   {id:'ice',name:'Ice Age',d:'The whole arena turns to slippery ice'},
@@ -809,7 +886,7 @@ function pickCh(pool,seed){const R=mulberry(hashStr(seed)),a=pool.slice();for(le
 const CH=(()=>{let o=null;try{o=JSON.parse(localStorage.getItem('tanky-chal'))}catch(e){}if(!o||typeof o!=='object')o={};
   const obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{},arr=v=>Array.isArray(v)?v.map(String):[];
   return{d:String(o.d||''),dp:obj(o.dp),dc:arr(o.dc),w:String(o.w||''),wp:obj(o.wp),wc:arr(o.wc)}})();
-function saveCh(){try{localStorage.setItem('tanky-chal',JSON.stringify(CH))}catch(e){}}
+function saveCh(){try{localStorage.setItem('tanky-chal',JSON.stringify(CH))}catch(e){}cloudDirty()}
 function chRoll(){const now=new Date(),d=dayKey(now),w=dayKey(weekStart(now));
   if(CH.d!==d){CH.d=d;CH.dp={};CH.dc=[]}if(CH.w!==w){CH.w=w;CH.wp={};CH.wc=[]}}
 function chList(){chRoll();
@@ -818,6 +895,7 @@ function chList(){chRoll();
 function addStat(k,n){
   const before=new Set(chList().filter(c=>c.p>=c.n).map(c=>c.id));
   CH.dp[k]=(+CH.dp[k]||0)+n;CH.wp[k]=(+CH.wp[k]||0)+n;saveCh();lifeAdd(k,n);
+  if(k==='win'&&!G.practice&&(NET.role||G.diff!=='easy'))boardWin();
   for(const c of chList())if(c.p>=c.n&&!before.has(c.id)){(G.newChal||(G.newChal=[])).push(c.t);sfx('win');
     const me=G.players[meI()];if(me)part({type:'text',x:me.x,y:me.y-56,vy:-22,life:2.6,text:'Challenge complete!',color:'#ffd54a',drag:1})}
 }
@@ -2400,7 +2478,7 @@ function netMsg(e){const t=e&&e.type;
 const genCode=()=>Array.from({length:4},()=>CODECH[Math.random()*CODECH.length|0]).join('');
 function myName(){const n=cleanName($('#pname').value);if(nameOk(n)&&n!==PNAME)setName(n);return n}
 function onStatus(msg,err){const s=$('#onStatus');s.textContent=msg||'';s.classList.toggle('err',!!err)}
-function showScreen(id){$('#lvup').classList.add('hide');for(const s of ['#home','#prof','#garage','#chal','#settings','#solo','#menu','#online','#lobby','#over','#paused','#layout'])$(s).classList.toggle('hide',s!==id);$('#pause').classList.toggle('hide',id!==null);
+function showScreen(id){$('#lvup').classList.add('hide');for(const s of ['#home','#prof','#acct','#board','#garage','#chal','#settings','#solo','#menu','#online','#lobby','#over','#paused','#layout'])$(s).classList.toggle('hide',s!==id);$('#pause').classList.toggle('hide',id!==null);
   if(id==='#home'){renderChalDot();renderProfile();setTimeout(flushToasts,400)}}
 $('#goChal').addEventListener('click',()=>{audio();sfx('pick');showScreen('#chal');renderChal();$('#chal .card').scrollTop=0});
 $('#chalBack').addEventListener('click',()=>showScreen('#home'));
@@ -2732,7 +2810,7 @@ const PROF=(()=>{let o=null;try{o=JSON.parse(localStorage.getItem('tanky-prof'))
   for(const [k,v] of Object.entries(obj(o.s)))if(Number.isFinite(+v))s[k]=Math.max(0,+v);
   for(const [k,v] of Object.entries(obj(o.ach)))ach[k]=clamp(v|0,0,3);
   return{xp:Math.max(0,Math.floor(+o.xp||0)),s,ach,own:new Set(Array.isArray(o.own)?o.own.map(String):[]),eq:obj(o.eq),streak:Math.max(0,o.streak|0),day:String(o.day||'')}})();
-function saveProf(){try{localStorage.setItem('tanky-prof',JSON.stringify({xp:PROF.xp,s:PROF.s,ach:PROF.ach,own:[...PROF.own],eq:PROF.eq,streak:PROF.streak,day:PROF.day}))}catch(e){}}
+function saveProf(){try{localStorage.setItem('tanky-prof',JSON.stringify({xp:PROF.xp,s:PROF.s,ach:PROF.ach,own:[...PROF.own],eq:PROF.eq,streak:PROF.streak,day:PROF.day}))}catch(e){}cloudDirty()}
 const level=()=>lvInfo(PROF.xp).lv;
 function owns(c,id){const k=cosItem(c,id);if(!k)return false;if(k.lv)return level()>=k.lv||c==='skin'&&WAL.owned.has(id);if(!k.price)return true;return c==='skin'?WAL.owned.has(id):PROF.own.has(c+':'+id)}
 const equipped=c=>c==='skin'?WAL.skin:cosOk(c,PROF.eq[c]);
@@ -2907,8 +2985,9 @@ function toast(o){TQ.push(o);
   if(holdToasts()){const me=single()&&G.players[meI()];if(me&&G.state==='play')part({type:'text',x:me.x,y:me.y-80,vy:-22,life:2.6,text:'Achievement unlocked!',color:'#ffd54a',drag:1})}
   else flushToasts()}
 function flushToasts(){if(tBusy||!TQ.length||holdToasts()||!$('#lvup').classList.contains('hide')||!$('#tut').classList.contains('hide'))return;
-  tBusy=true;const {a,t}=TQ.shift(),T=TIERS[t-1],el=document.createElement('div');el.className='toast';el.setAttribute('role','status');
-  el.innerHTML=`${medal(a,t)}<span><small>Achievement unlocked</small><b>${a.name} · ${T.n}</b></span><span class="tr"><span class="ci">${COIN}</span>+${T.r}</span>`;
+  tBusy=true;const o=TQ.shift(),el=document.createElement('div');el.className='toast';el.setAttribute('role','status');
+  if(o.msg)el.innerHTML=`<span class="medal cl">${CLOUDI}</span><span><small>Account</small><b>${esc(o.msg)}</b><em>${esc(o.sub||'')}</em></span>`;
+  else{const {a,t}=o,T=TIERS[t-1];el.innerHTML=`${medal(a,t)}<span><small>Achievement unlocked</small><b>${a.name} · ${T.n}</b></span><span class="tr"><span class="ci">${COIN}</span>+${T.r}</span>`}
   $('#toasts').appendChild(el);sfx('win');renderCoins();
   setTimeout(()=>{el.classList.add('out');setTimeout(()=>{el.remove();tBusy=false;flushToasts()},380)},2600)}
 
@@ -2947,7 +3026,7 @@ $('#luEq').addEventListener('click',()=>{$('#lvup').classList.add('hide');sfx('p
 
 /* ---- profile screen: opened from your name on the home screen ---- */
 let pTab='ach';
-function openProfile(){showScreen('#prof');renderProf();$('#prof .card').scrollTop=0}
+function openProfile(){showScreen('#prof');renderProf();renderAcct();clPull();$('#prof .card').scrollTop=0}
 const LOCK='<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="11" rx="3" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>';
 function renderProf(){const I=lvInfo(PROF.xp),n=k=>+PROF.s[k]||0;
   $('#phead').style.background=bannerBg(equipped('banner'),true);$('#pTank').innerHTML=tankImg(COLORS[0],WAL.skin,true);
@@ -2977,7 +3056,7 @@ $('#profBack').addEventListener('click',()=>{sfx('pick');showScreen('#home')});
 function cleanName(v){return String(v||'').replace(/[\u0000-\u001f\u007f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,12)}
 const nameOk=v=>/[\p{L}\p{N}]/u.test(v);
 let PNAME=(()=>{try{const n=cleanName(localStorage.getItem('tanky-name'));return nameOk(n)?n:''}catch(e){return''}})();
-function setName(v){PNAME=cleanName(v);try{localStorage.setItem('tanky-name',PNAME)}catch(e){}$('#pname').value=PNAME;renderProfile()}
+function setName(v){PNAME=cleanName(v);try{localStorage.setItem('tanky-name',PNAME)}catch(e){}$('#pname').value=PNAME;renderProfile();if(!CL.applying){cloudDirty();boardRename()}}
 function renderProfile(){$('#profName').textContent=PNAME||'Player';$('#profTank').innerHTML=tankImg(COLORS[0],WAL.skin);
   const I=lvInfo(PROF.xp);$('#profLv').textContent=I.lv>=MAXLV?'Max level':'Level '+I.lv;$('#profLvB').textContent=I.lv;$('#profBar').style.width=(I.need?I.cur/I.need*100:100)+'%';
   $('#profile').style.background=bannerBg(equipped('banner'),true);if(!$('#prof').classList.contains('hide'))renderProf()}
@@ -3039,6 +3118,8 @@ function renderTut(dir){
   const past=TUT.list.indexOf('name')<TUT.i||TUT.mode.startsWith('replay')&&!!PNAME;
   sk.classList.toggle('hide',TUT.mode==='join'||TUT.mode==='name'?!(TUT.mode==='name'&&PNAME):!past);sk.textContent=TUT.mode==='name'?'Cancel':'Skip tour';
   $('#tutDots').innerHTML=TUT.list.length>1?TUT.list.map((_,k)=>`<i class="${k===TUT.i?'on':k<TUT.i?'done':''}"></i>`).join(''):'';
+  if(id==='name'&&FBC&&TUT.mode!=='name'&&!CL.user){const a=document.createElement('button');a.id='tutAcct';a.className='linkbtn';a.textContent='Already have an account? Sign in';
+    a.onclick=()=>{closeTut();openAcct(TUT.mode==='join'?'tutjoin':'tut')};body.appendChild(a)}
   if(id==='name'){const inp=$('#tutName'),tag=$('#tutTag'),upd=()=>{const v=cleanName(inp.value);tag.textContent=v||'Your name';tag.classList.remove('bump');void tag.offsetWidth;tag.classList.add('bump');
       $('#tutHint').textContent='';n.disabled=!nameOk(v)};
     inp.addEventListener('input',upd);inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();tutNext()}});
@@ -3072,6 +3153,208 @@ addEventListener('keydown',e=>{if($('#tut').classList.contains('hide'))return;
 addEventListener('resize',fitStage);
 $('#setTut').addEventListener('click',()=>{audio();sfx('pick');$('#settings').classList.add('hide');if(setFrom==='pause')$('#paused').classList.remove('hide');else showScreen('#home');openTut(setFrom==='pause'?'replayp':'replay')});
 
+/* ---------- accounts (Firebase) and the weekly wins leaderboard ----------
+   Progress lives in localStorage as before. When signed in, it is also kept in Firestore at users/{uid}.
+   CLS.base is the last state both sides agreed on: local changes go up as differences from it
+   (coins, XP and stats as increments, owned items as unions), so two devices never overwrite each other. */
+function loadFB(){return new Promise((res,rej)=>{if(window.TankyFB)return res(window.TankyFB);
+  const s=document.createElement('script');s.src='vendor/firebase.js';s.onload=()=>window.TankyFB?res(window.TankyFB):rej(new Error('sdk'));s.onerror=()=>rej(new Error('sdk'));document.head.appendChild(s)})}
+let CLQ=Promise.resolve();
+function clQueue(fn){const p=CLQ.then(fn);CLQ=p.catch(()=>{});return p}
+const clRef=()=>CL.fb.doc(CL.db,'users',CL.user.uid);
+function linked(){return!!(CL.user&&CLS.uid===CL.user.uid&&CLS.base)}
+const keysOf=(...o)=>[...new Set(o.flatMap(x=>Object.keys(x||{})))];
+const jeq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const clone=o=>JSON.parse(JSON.stringify(o));
+function curState(){return{name:PNAME||'',coins:WAL.coins,skins:[...WAL.owned].sort(),skin:WAL.skin,local:WAL.local.slice(),xp:Math.round(PROF.xp),
+  s:{...PROF.s},ach:{...PROF.ach},own:[...PROF.own].sort(),eq:{...PROF.eq},streak:PROF.streak,day:PROF.day,chal:clone(CH)}}
+function normState(d){d=d&&typeof d==='object'?d:{};const obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{},arr=v=>Array.isArray(v)?[...new Set(v.map(String))].sort():[];
+  const s={},ach={},eq={};for(const [k,v] of Object.entries(obj(d.s)))if(Number.isFinite(+v))s[k]=Math.max(0,+v);
+  for(const [k,v] of Object.entries(obj(d.ach)))ach[k]=clamp(v|0,0,3);for(const [k,v] of Object.entries(obj(d.eq)))eq[k]=String(v);
+  const c=obj(d.chal),co=v=>{const o={};for(const [k,x] of Object.entries(obj(v)))if(Number.isFinite(+x))o[k]=+x;return o};
+  return{name:typeof d.name==='string'?d.name:'',coins:Math.max(0,Math.floor(+d.coins||0)),skins:arr(d.skins),skin:String(d.skin||'classic'),
+    local:Array.isArray(d.local)?d.local.slice(0,4).map(String):['classic','classic','classic','classic'],xp:Math.max(0,Math.floor(+d.xp||0)),s,ach,own:arr(d.own),eq,
+    streak:Math.max(0,d.streak|0),day:String(d.day||''),chal:{d:String(c.d||''),dp:co(c.dp),dc:arr(c.dc),w:String(c.w||''),wp:co(c.wp),wc:arr(c.wc)}}}
+/* the Firestore update that turns base B into local L */
+function clDiff(L,B){const F=CL.fb,u={};
+  for(const k of ['coins','xp'])if(L[k]!==B[k])u[k]=F.increment(L[k]-B[k]);
+  for(const k of keysOf(L.s,B.s)){const a=+L.s[k]||0,b=+B.s[k]||0;if(a!==b)u['s.'+k]=k==='best'?a:F.increment(a-b)}
+  for(const k of ['skins','own']){const add=L[k].filter(x=>!B[k].includes(x));if(add.length)u[k]=F.arrayUnion(...add)}
+  for(const k of ['ach','eq'])for(const kk of keysOf(L[k],B[k]))if(L[k][kk]!==B[k][kk]&&L[k][kk]!==undefined)u[k+'.'+kk]=L[k][kk];
+  for(const k of ['name','skin','streak','day'])if(L[k]!==B[k])u[k]=L[k];
+  for(const k of ['local','chal'])if(!jeq(L[k],B[k]))u[k]=L[k];
+  return u}
+/* the cloud changed from B to C while this device went from B to L: keep both */
+function clRebase(C,B,L){const R=clone(C);
+  for(const k of ['coins','xp'])R[k]=Math.max(0,C[k]+L[k]-B[k]);
+  for(const k of keysOf(L.s,B.s,C.s)){const c=+C.s[k]||0,l=+L.s[k]||0,b=+B.s[k]||0;
+    if(k==='best')R.s.best=l!==b?Math.max(l,c):c;else if(c+l-b)R.s[k]=Math.max(0,c+l-b)}
+  for(const k of ['skins','own'])R[k]=[...new Set([...C[k],...L[k].filter(x=>!B[k].includes(x))])].sort();
+  for(const kk of keysOf(L.ach,B.ach))if(L.ach[kk]!==B.ach[kk])R.ach[kk]=Math.max(L.ach[kk]|0,C.ach[kk]|0);
+  for(const kk of keysOf(L.eq,B.eq))if(L.eq[kk]!==B.eq[kk])R.eq[kk]=L.eq[kk];
+  for(const k of ['name','skin','streak','day'])if(L[k]!==B[k])R[k]=L[k];
+  for(const k of ['local','chal'])if(!jeq(L[k],B[k]))R[k]=clone(L[k]);
+  return R}
+/* first sign-in on a device that already has guest progress: add it to the account */
+function mergeChal(a,b){const now=new Date(),d=dayKey(now),w=dayKey(weekStart(now)),R={d:b.d,dp:{...b.dp},dc:[...b.dc],w:b.w,wp:{...b.wp},wc:[...b.wc]};
+  if(a.d===b.d){for(const k in a.dp)R.dp[k]=(+R.dp[k]||0)+a.dp[k];R.dc=[...new Set([...b.dc,...a.dc])]}else if(a.d===d){R.d=a.d;R.dp={...a.dp};R.dc=[...a.dc]}
+  if(a.w===b.w){for(const k in a.wp)R.wp[k]=(+R.wp[k]||0)+a.wp[k];R.wc=[...new Set([...b.wc,...a.wc])]}else if(a.w===w){R.w=a.w;R.wp={...a.wp};R.wc=[...a.wc]}
+  return R}
+function mergeFirst(L,C){const R=clone(C);R.coins=C.coins+L.coins;R.xp=C.xp+L.xp;
+  for(const k of keysOf(L.s))R.s[k]=k==='best'?Math.max(+L.s[k]||0,+C.s[k]||0):(+C.s[k]||0)+(+L.s[k]||0);
+  for(const k of ['skins','own'])R[k]=[...new Set([...C[k],...L[k]])].sort();
+  for(const k of keysOf(L.ach))R.ach[k]=Math.max(L.ach[k]|0,C.ach[k]|0);
+  for(const k of keysOf(L.eq))if(!(k in R.eq))R.eq[k]=L.eq[k];
+  if(!nameOk(R.name))R.name=L.name;R.chal=mergeChal(L.chal,C.chal);return R}
+const hasProgress=L=>L.xp>0||L.coins>0||L.own.length>0||Object.keys(L.s).length>0;
+/* put a state into the game (and localStorage) without sending it back up */
+function applyState(R){CL.applying=true;
+  try{WAL.coins=R.coins;WAL.owned.clear();WAL.owned.add('classic');for(const id of R.skins)if(SKINS.some(k=>k.id===id))WAL.owned.add(id);
+    PROF.xp=R.xp;for(const k of Object.keys(PROF.s))delete PROF.s[k];Object.assign(PROF.s,R.s);
+    for(const k of Object.keys(PROF.ach))delete PROF.ach[k];Object.assign(PROF.ach,R.ach);
+    PROF.own.clear();for(const x of R.own)PROF.own.add(x);for(const k of Object.keys(PROF.eq))delete PROF.eq[k];Object.assign(PROF.eq,R.eq);
+    PROF.streak=R.streak;PROF.day=R.day;
+    for(const k of SKINS)if(k.lv&&level()>=k.lv)WAL.owned.add(k.id);
+    WAL.skin=owns('skin',R.skin)?R.skin:'classic';for(let i=0;i<4;i++)WAL.local[i]=owns('skin',R.local[i])?R.local[i]:'classic';
+    for(const c of CATS.slice(1))if(!owns(c,equipped(c)))PROF.eq[c]='basic';
+    Object.assign(CH,clone(R.chal));
+    if(nameOk(cleanName(R.name))&&R.name!==PNAME)setName(R.name);
+    saveWallet();saveProf();saveCh();checkAch()}
+  finally{CL.applying=false}
+  renderCoins();renderProfile();renderChalDot();
+  if(!$('#prof').classList.contains('hide'))renderProf();if(!$('#garage').classList.contains('hide'))renderGarage();if(!$('#chal').classList.contains('hide'))renderChal()}
+function resetLocal(){applyState(normState({name:PNAME}));CLS={uid:'',base:null};saveCLS()}
+/* send local changes */
+async function clFlushNow(){if(!linked())return;const L=curState(),u=clDiff(L,CLS.base);if(!Object.keys(u).length)return;
+  u.t=CL.fb.serverTimestamp();await CL.fb.updateDoc(clRef(),u);CLS.base=L;saveCLS();CL.synced=Date.now()}
+function clFlush(){clearTimeout(CL.timer);if(!linked())return Promise.resolve();
+  return clQueue(clFlushNow).then(()=>{CL.offline=false;renderAcct()},()=>{CL.offline=true;renderAcct();CL.timer=setTimeout(clFlush,20000)})}
+function cloudDirty(){if(CL.applying||!linked())return;clearTimeout(CL.timer);CL.timer=setTimeout(clFlush,1500)}
+/* fetch the account and fold in what changed elsewhere */
+function clPull(force){if(!linked()||!force&&Date.now()-CL.pulled<30000||G.state==='play')return Promise.resolve();CL.pulled=Date.now();
+  return clQueue(async()=>{const s=await CL.fb.getDoc(clRef());if(!s.exists())return;const C=normState(s.data()),R=clRebase(C,CLS.base,curState());
+    applyState(R);CLS.base=C;saveCLS();await clFlushNow();CL.synced=Date.now()}).then(()=>{CL.offline=false;renderAcct()},()=>{CL.offline=true;renderAcct()})}
+async function onUser(u){CL.user=u;CL.confirm=false;
+  if(!u){CL.state='out';renderAcct();return}
+  CL.state='sync';renderAcct();
+  try{await clQueue(async()=>{
+    if(CLS.uid&&CLS.uid!==u.uid)resetLocal();
+    const ref=clRef(),s=await CL.fb.getDoc(ref),C=s.exists()?normState(s.data()):null;
+    if(CLS.uid===u.uid&&CLS.base&&C){applyState(clRebase(C,CLS.base,curState()));CLS.base=C}
+    else{const L=curState(),first=CLS.uid!==u.uid;
+      if(C){applyState(mergeFirst(L,C));CLS={uid:u.uid,base:C};if(first)CL.note=hasProgress(L)?'merged':'loaded'}
+      else{if(!nameOk(L.name)&&u.displayName)setName(u.displayName);const S=curState();
+        await CL.fb.setDoc(ref,{v:1,...S,t:CL.fb.serverTimestamp()});CLS={uid:u.uid,base:S};CL.note='new'}}
+    saveCLS();await clFlushNow()});CL.offline=false;CL.synced=CL.pulled=Date.now()}
+  catch(e){CL.offline=true}
+  CL.state='in';renderAcct();
+  if(CL.note){const n=CL.note;CL.note='';toast({msg:n==='new'?'Account created':n==='merged'?'Progress added to your account':'Welcome back!',
+    sub:n==='new'?'Your progress now saves to your account':n==='merged'?'What you played here is now on all your devices':'Your progress is loaded on this device'})}
+  if(acctDone)acctDone()}
+function cloudInit(){if(!FBC)return Promise.resolve();
+  return CL.initP||(CL.initP=(async()=>{
+    try{const F=await loadFB();if(F.setLogLevel)F.setLogLevel('silent');
+      if(!CL.app){CL.app=F.initializeApp(FBC);CL.auth=F.initializeAuth(CL.app,{persistence:F.browserLocalPersistence,popupRedirectResolver:F.browserPopupRedirectResolver});
+        CL.db=F.getFirestore(CL.app);
+        if(EMU){F.connectAuthEmulator(CL.auth,'http://127.0.0.1:9099',{disableWarnings:true});F.connectFirestoreEmulator(CL.db,'127.0.0.1',8080)}}
+      CL.fb=F;F.onAuthStateChanged(CL.auth,onUser)}
+    catch(e){CL.initP=null;CL.state='error';renderAcct()}})())}
+addEventListener('visibilitychange',()=>{if(document.hidden)clFlush();else clPull()});
+addEventListener('online',()=>{clFlush();clPull(true)});
+
+/* ---- sign-in screen ---- */
+let acctFrom='#home',acctDone=null;
+const AERR={'auth/invalid-email':'That email address doesn\'t look right.','auth/missing-email':'Type your email address first.','auth/missing-password':'Type your password.',
+  'auth/weak-password':'Use a password with at least 6 characters.','auth/email-already-in-use':'There\'s already an account with this email. Tap Sign in instead.',
+  'auth/invalid-credential':'Wrong email or password.','auth/invalid-login-credentials':'Wrong email or password.','auth/wrong-password':'Wrong email or password.','auth/user-not-found':'There\'s no account with this email yet. Tap Create account.',
+  'auth/too-many-requests':'Too many tries. Wait a minute, then try again.','auth/network-request-failed':'No connection. Check your internet and try again.',
+  'auth/popup-blocked':'Your browser blocked the Google window. Allow pop-ups for this site and try again.','auth/unauthorized-domain':'This website isn\'t on the Firebase list of authorized domains yet.',
+  'auth/operation-not-allowed':'This way of signing in isn\'t turned on in Firebase yet.','auth/user-disabled':'This account has been turned off.'};
+function aStatus(t,err){const e=$('#aStatus');e.textContent=t;e.classList.toggle('err',!!err)}
+function aBusy(b){for(const id of ['#aGoogle','#aIn','#aNew','#aForgot'])$(id).disabled=b}
+function openAcct(from){audio();acctFrom=from||'#home';aStatus('');aBusy(false);
+  $('#aOff').classList.toggle('hide',!!FBC);$('#aOn').classList.toggle('hide',!FBC);
+  showScreen('#acct');$('#acct .card').scrollTop=0;cloudInit();
+  acctDone=()=>{acctDone=null;sfx('win');const f=acctFrom;$('#aPass').value='';
+    if(f.startsWith('tut')){tutDone();if(f==='tutjoin')openOnline();else showScreen('#home')}else if(f==='#board')openBoard();else openProfile()}}
+function acctBack(){acctDone=null;const f=acctFrom;sfx('pick');
+  if(f==='tut'){showScreen('#home');openTut('first')}else if(f==='tutjoin'){openOnline();openTut('join')}else if(f==='#board')openBoard();else if(f==='#prof')openProfile();else showScreen('#home')}
+async function aRun(fn){if(!CL.fb){aStatus('Connecting…');await cloudInit();if(!CL.fb){aStatus('Could not reach the account service. Check your internet.',true);return}}
+  aBusy(true);aStatus('One moment…');try{await fn(CL.fb)}catch(e){const c=e&&e.code||'';aStatus(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request'?'':AERR[c]||'Something went wrong ('+(c||e.message||'error')+').',true)}aBusy(false)}
+const aCreds=()=>[$('#aEmail').value.trim(),$('#aPass').value];
+$('#aGoogle').addEventListener('click',()=>aRun(async F=>{await F.signInWithPopup(CL.auth,new F.GoogleAuthProvider());aStatus('Signed in!')}));
+$('#aForm').addEventListener('submit',e=>{e.preventDefault();const [m,p]=aCreds();aRun(async F=>{await F.signInWithEmailAndPassword(CL.auth,m,p);aStatus('Signed in!')})});
+$('#aNew').addEventListener('click',()=>{const [m,p]=aCreds();aRun(async F=>{await F.createUserWithEmailAndPassword(CL.auth,m,p);aStatus('Account created!')})});
+$('#aForgot').addEventListener('click',()=>{const [m]=aCreds();if(!m){aStatus('Type your email address above, then tap Forgot password again.',true);$('#aEmail').focus();return}
+  aRun(async F=>{await F.sendPasswordResetEmail(CL.auth,m);aStatus('We sent a link to '+m+' to set a new password.')})});
+$('#acctBack').addEventListener('click',acctBack);
+/* ---- account strip on the profile ---- */
+const CLOUDI='<svg viewBox="0 0 32 24" aria-hidden="true"><path d="M8 21a6 6 0 0 1-.6-12A8 8 0 0 1 23 7.5 6.8 6.8 0 0 1 24.5 21z" fill="currentColor"/></svg>';
+function agoText(t){const s=(Date.now()-t)/1000;return s<60?'just now':s<3600?Math.round(s/60)+' min ago':Math.round(s/3600)+' h ago'}
+function renderAcct(){const el=$('#pAcct');if(!el)return;el.classList.toggle('hide',!FBC);if(!FBC)return;
+  const st=CL.state,u=CL.user;let h;
+  if(st==='loading'&&CLS.uid||st==='sync')h=`<span class="aic">${CLOUDI}</span><span class="atx"><b>Syncing…</b><small>Getting your progress</small></span>`;
+  else if(st==='error')h=`<span class="aic off">${CLOUDI}</span><span class="atx"><b>Accounts are offline</b><small>Your progress is saved on this device</small></span><button class="alt" id="aRetry">Try again</button>`;
+  else if(u&&CL.confirm)h=`<span class="atx"><b>Sign out on this device?</b><small>Your progress stays safe in your account. This device starts fresh until you sign in again.</small></span><span class="abtns"><button class="alt" id="aOutNo">Cancel</button><button class="alt danger" id="aOutYes">Sign out</button></span>`;
+  else if(u)h=`<span class="aic ok">${CLOUDI}<i>✓</i></span><span class="atx"><b>${esc(u.email||u.displayName||'Signed in')}</b><small>${CL.offline?'Offline. Your progress will sync when you\'re back online':'Progress synced '+agoText(CL.synced||Date.now())}</small></span><button class="alt" id="aOut">Sign out</button>`;
+  else if(CLS.uid&&st!=='loading')h=`<span class="aic off">${CLOUDI}</span><span class="atx"><b>You were signed out</b><small>Sign in again to keep syncing your progress</small></span><button class="big" id="aIn2">Sign in</button>`;
+  else if(st==='loading')h=`<span class="aic">${CLOUDI}</span><span class="atx"><b>Connecting…</b><small>&nbsp;</small></span>`;
+  else h=`<span class="aic">${CLOUDI}</span><span class="atx"><b>Playing as a guest</b><small>Sign in to save your progress and play on any device</small></span><button class="big" id="aIn2">Sign in</button>`;
+  el.innerHTML=h;
+  const on=(id,f)=>{const b=el.querySelector(id);if(b)b.onclick=f};
+  on('#aIn2',()=>{sfx('pick');openAcct('#prof')});on('#aRetry',()=>{CL.state='loading';renderAcct();cloudInit()});
+  on('#aOut',()=>{sfx('pick');CL.confirm=true;renderAcct()});on('#aOutNo',()=>{sfx('pick');CL.confirm=false;renderAcct()});
+  on('#aOutYes',async()=>{const b=el.querySelector('#aOutYes');b.disabled=true;b.textContent='Saving…';
+    try{await Promise.race([clQueue(clFlushNow),new Promise((_,r)=>setTimeout(()=>r(new Error('slow')),6000))])}
+    catch(e){if(!confirm('Some progress from this device hasn\'t reached your account yet and would be lost. Sign out anyway?')){b.disabled=false;b.textContent='Sign out';return}}
+    await CL.fb.signOut(CL.auth).catch(()=>{});resetLocal();CL.confirm=false;sfx('pick');renderAcct();renderProf()});
+  const pill=$('#profile');if(pill)pill.classList.toggle('synced',!!u)}
+
+/* ---- weekly wins leaderboard: weeks/{Monday in UTC}/wins/{uid} ---- */
+function weekUTC(back){const d=new Date(),m=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()-(d.getUTCDay()+6)%7-7*(back||0)));
+  return{id:m.getUTCFullYear()+'-'+(m.getUTCMonth()+1)+'-'+m.getUTCDate(),start:m}}
+const boardName=()=>PNAME||'Player';
+function boardWin(){if(!CL.user||!CL.fb)return;const F=CL.fb;
+  F.setDoc(F.doc(CL.db,'weeks',weekUTC().id,'wins',CL.user.uid),{name:boardName(),wins:F.increment(1),lv:clamp(level(),1,50),skin:String(WAL.skin).slice(0,24),t:F.serverTimestamp()},{merge:true})
+    .then(()=>{BD.cache={}}).catch(()=>{})}
+function boardRename(){if(!CL.user||!CL.fb)return;const F=CL.fb;
+  F.updateDoc(F.doc(CL.db,'weeks',weekUTC().id,'wins',CL.user.uid),{name:boardName(),lv:clamp(level(),1,50),skin:String(WAL.skin).slice(0,24)}).then(()=>{BD.cache={}}).catch(()=>{})}
+const BD={w:0,cache:{},seq:0};
+function openBoard(){audio();showScreen('#board');$('#board .card').scrollTop=0;renderBoard()}
+function medalN(i){return i<3?`<span class="rk m${i}">${i+1}</span>`:`<span class="rk">${i+1}</span>`}
+async function renderBoard(){const seq=++BD.seq,wk=weekUTC(BD.w),list=$('#bList'),me=$('#bMe');
+  for(const b of document.querySelectorAll('#bTabs button'))b.classList.toggle('on',+b.dataset.w===BD.w);
+  const end=new Date(weekUTC().start.getTime()+7*864e5);
+  $('#bTime').textContent=BD.w?'Final standings':untilText(end-Date.now()).replace('New in','Resets in');
+  if(!FBC){list.innerHTML=`<div class="bmsg">${CLOUDI}<b>The leaderboard isn't switched on yet</b><small>It needs online accounts. Whoever runs this copy of Tanky can set them up for free (see "Accounts and leaderboard setup" in the README).</small></div>`;me.innerHTML='';return}
+  me.innerHTML='';
+  if(!CL.fb){list.innerHTML='<div class="bmsg"><b>Loading…</b></div>';await cloudInit();if(seq!==BD.seq)return;
+    if(!CL.fb){list.innerHTML='<div class="bmsg"><b>Couldn\'t load the leaderboard</b><small>Check your internet connection and try again.</small></div>';return}}
+  const key=wk.id+'|'+(CL.user?CL.user.uid:''),hit=BD.cache[key];
+  if(!hit||Date.now()-hit.at>60000){if(!hit)list.innerHTML='<div class="bmsg"><b>Loading…</b></div>';
+    try{const F=CL.fb,col=F.collection(CL.db,'weeks',wk.id,'wins');
+      const snap=await F.getDocs(F.query(col,F.orderBy('wins','desc'),F.limit(50)));
+      const rows=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.wins-a.wins||(a.t&&b.t?a.t.toMillis()-b.t.toMillis():0));
+      let mine=null,rank=0;
+      if(CL.user){const i=rows.findIndex(r=>r.id===CL.user.uid);
+        if(i>=0){mine=rows[i];rank=i+1}
+        else{const s=await F.getDoc(F.doc(CL.db,'weeks',wk.id,'wins',CL.user.uid));
+          if(s.exists()){mine=s.data();rank=(await F.getCount(F.query(col,F.where('wins','>',mine.wins|0)))).data().count+1}}}
+      BD.cache[key]={at:Date.now(),rows,mine,rank}}
+    catch(e){if(seq===BD.seq&&!hit)list.innerHTML='<div class="bmsg"><b>Couldn\'t load the leaderboard</b><small>Check your internet connection and try again.</small></div>';if(!hit)return}}
+  if(seq!==BD.seq)return;
+  const {rows,mine,rank}=BD.cache[key],uid=CL.user&&CL.user.uid;
+  const sk=id=>SKINS.some(k=>k.id===id)?id:'classic';
+  list.innerHTML=rows.length?rows.map((r,i)=>`<div class="brow${r.id===uid?' me':''}">${medalN(i)}<span class="btk">${tankImg(COLORS[0],sk(r.skin))}</span><span class="bnm"><b>${esc(String(r.name||'Player').slice(0,16))}</b><small>Level ${r.lv|0}</small></span><span class="bw"><b>${r.wins|0}</b><small>${(r.wins|0)===1?'win':'wins'}</small></span></div>`).join('')
+    :`<div class="bmsg">${RICON.trophy('#ffc53d')}<b>${BD.w?'Nobody won a match last week':'No wins yet this week'}</b><small>${BD.w?'':'Win a match to take first place!'}</small></div>`;
+  if(!CL.user)me.innerHTML=`<span class="atx"><b>Want to be on the board?</b><small>Sign in, then win online matches or solo matches on Normal or Hard.</small></span><button class="big" id="bSign">Sign in</button>`;
+  else if(mine)me.innerHTML=`<span class="rk me">${rank}</span><span class="atx"><b>${BD.w?'You finished':'You\'re'} #${rank}</b><small>${mine.wins|0} ${(mine.wins|0)===1?'win':'wins'} ${BD.w?'last week':'this week'}</small></span>`;
+  else me.innerHTML=`<span class="atx"><b>${BD.w?'You didn\'t win a match last week':'You\'re not on the board yet'}</b><small>${BD.w?'This week is a new chance!':'Win an online match, or a solo match on Normal or Hard.'}</small></span>`;
+  const sb=$('#bSign');if(sb)sb.onclick=()=>{sfx('pick');openAcct('#board')}}
+$('#goBoard').addEventListener('click',()=>{sfx('pick');openBoard()});
+$('#boardBack').addEventListener('click',()=>{sfx('pick');showScreen('#home')});
+for(const b of document.querySelectorAll('#bTabs button'))b.addEventListener('click',()=>{sfx('pick');BD.w=+b.dataset.w;renderBoard()});
+
 /* ---------- boot ---------- */
 G.layout=Math.random()*MAPS.length|0;buildMap(G.layout);
 applyLayout();
@@ -3085,6 +3368,7 @@ $('#pname').value=PNAME;renderProfile();checkAch();
 {const rc=(QS.get('room')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4);let seen=false;try{seen=localStorage.getItem('tanky-tut')==='1'}catch(e){}
   if(rc){openOnline();$('#code').value=rc;onStatus(PNAME?'Tap Join room to jump in.':'Enter your name, then tap Join room.');if(!PNAME)openTut('join')}
   else if(!seen)openTut('first');else if(!PNAME)openTut('name')}
+renderAcct();if(FBC)setTimeout(cloudInit,CLS.uid?50:600);
 requestAnimationFrame(frame);
 }
 </script>

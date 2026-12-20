@@ -287,8 +287,9 @@ button.chip{cursor:pointer}
 #tutAcct{display:block;margin:8px auto 0}
 .bcard{width:min(620px,100%)}.btabs{margin:4px auto 0}.btime{margin:8px 0 6px;font-size:14px;opacity:.7}
 .blist{display:flex;flex-direction:column;gap:6px;text-align:left}
-.brow{display:flex;align-items:center;gap:12px;padding:6px 16px 6px 10px;border-radius:16px;background:rgba(255,255,255,.06)}
-.brow.me{background:rgba(255,197,61,.16);box-shadow:inset 0 0 0 2px rgba(255,197,61,.55)}
+.brow{display:flex;align-items:center;gap:12px;padding:6px 16px 6px 10px;border-radius:16px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 2px rgba(255,215,150,.1);text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.bnm b.np{display:inline-block;max-width:100%;font-size:17px;padding:1px 12px;margin:1px 0 2px;text-shadow:none;overflow:hidden;text-overflow:ellipsis}.bnm small{display:block;opacity:.85}.bw small{opacity:.85}
+.brow.me{box-shadow:inset 0 0 0 3px var(--gold),0 0 14px rgba(255,197,61,.35)}
 .rk{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;font-family:"Lilita One";font-size:19px;color:#e9d6b6;background:rgba(0,0,0,.25)}
 .rk.m0{background:linear-gradient(#ffe27a,#e3a52a);color:#5a3a06}.rk.m1{background:linear-gradient(#f2f2f2,#a9b3bd);color:#38424c}.rk.m2{background:linear-gradient(#f0b27a,#b06a30);color:#4a2608}
 .rk.me{background:var(--gold);color:#3a220c}
@@ -2814,7 +2815,7 @@ function saveProf(){try{localStorage.setItem('tanky-prof',JSON.stringify({xp:PRO
 const level=()=>lvInfo(PROF.xp).lv;
 function owns(c,id){const k=cosItem(c,id);if(!k)return false;if(k.lv)return level()>=k.lv||c==='skin'&&WAL.owned.has(id);if(!k.price)return true;return c==='skin'?WAL.owned.has(id):PROF.own.has(c+':'+id)}
 const equipped=c=>c==='skin'?WAL.skin:cosOk(c,PROF.eq[c]);
-function equip(c,id){if(!owns(c,id))return;if(c==='skin'){WAL.skin=id;saveWallet()}else{PROF.eq[c]=id;saveProf()}}
+function equip(c,id){if(!owns(c,id))return;if(c==='skin'){WAL.skin=id;saveWallet()}else{PROF.eq[c]=id;saveProf()}if(c==='skin'||c==='banner'||c==='plate')boardLookChanged()}
 function buyCos(c,id){const k=cosItem(c,id);if(!k||!k.price||owns(c,id)||WAL.coins<k.price)return false;
   WAL.coins-=k.price;if(c==='skin')WAL.owned.add(id);else PROF.own.add(c+':'+id);saveWallet();saveProf();equip(c,id);checkAch();return true}
 const ownedCount=()=>CATS.reduce((n,c)=>n+catItems(c).filter(k=>(k.price||k.lv)&&owns(c,k.id)).length,0);
@@ -3314,11 +3315,17 @@ function renderAcct(){const el=$('#pAcct');if(!el)return;el.classList.toggle('hi
 function weekUTC(back){const d=new Date(),m=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()-(d.getUTCDay()+6)%7-7*(back||0)));
   return{id:m.getUTCFullYear()+'-'+(m.getUTCMonth()+1)+'-'+m.getUTCDate(),start:m}}
 const boardName=()=>PNAME||'Player';
-function boardWin(){if(!CL.user||!CL.fb)return;const F=CL.fb;
-  F.setDoc(F.doc(CL.db,'weeks',weekUTC().id,'wins',CL.user.uid),{name:boardName(),wins:F.increment(1),lv:clamp(level(),1,50),skin:String(WAL.skin).slice(0,24),t:F.serverTimestamp()},{merge:true})
-    .then(()=>{BD.cache={}}).catch(()=>{})}
-function boardRename(){if(!CL.user||!CL.fb)return;const F=CL.fb;
-  F.updateDoc(F.doc(CL.db,'weeks',weekUTC().id,'wins',CL.user.uid),{name:boardName(),lv:clamp(level(),1,50),skin:String(WAL.skin).slice(0,24)}).then(()=>{BD.cache={}}).catch(()=>{})}
+/* the entry shows the player's tank, banner and nameplate. Firebase projects still on the first version of
+   firestore.rules refuse the banner and plate fields, so then the entry is written without them. */
+const boardLook=()=>({name:boardName(),lv:clamp(level(),1,50),skin:String(WAL.skin).slice(0,24),banner:equipped('banner'),plate:equipped('plate')});
+const BOLD=o=>{const {banner,plate,...r}=o;return r};
+function boardWrite(fn){return fn(true).catch(e=>{if(e&&e.code==='permission-denied')return fn(false);throw e}).then(()=>{BD.cache={};if(!$('#board').classList.contains('hide'))renderBoard()}).catch(()=>{})}
+function boardWin(){if(!CL.user||!CL.fb)return;const F=CL.fb,ref=F.doc(CL.db,'weeks',weekUTC().id,'wins',CL.user.uid);
+  boardWrite(full=>{const o={...boardLook(),wins:F.increment(1),t:F.serverTimestamp()};return F.setDoc(ref,full?o:BOLD(o),{merge:true})})}
+function boardRename(){if(!CL.user||!CL.fb)return;const F=CL.fb,ref=F.doc(CL.db,'weeks',weekUTC().id,'wins',CL.user.uid);
+  boardWrite(full=>F.updateDoc(ref,full?boardLook():BOLD(boardLook())))}
+let bLookT=0;
+function boardLookChanged(){clearTimeout(bLookT);bLookT=setTimeout(boardRename,2000)}
 const BD={w:0,cache:{},seq:0};
 function openBoard(){audio();showScreen('#board');$('#board .card').scrollTop=0;renderBoard()}
 function medalN(i){return i<3?`<span class="rk m${i}">${i+1}</span>`:`<span class="rk">${i+1}</span>`}
@@ -3344,8 +3351,10 @@ async function renderBoard(){const seq=++BD.seq,wk=weekUTC(BD.w),list=$('#bList'
     catch(e){if(seq===BD.seq&&!hit)list.innerHTML='<div class="bmsg"><b>Couldn\'t load the leaderboard</b><small>Check your internet connection and try again.</small></div>';if(!hit)return}}
   if(seq!==BD.seq)return;
   const {rows,mine,rank}=BD.cache[key],uid=CL.user&&CL.user.uid;
+  if(mine&&!BD.w){const L=boardLook(),miss=!('banner' in mine)&&!BD.tried;if(miss)BD.tried=1;if(miss||['name','lv','skin','banner','plate'].some(k=>k in mine&&mine[k]!==L[k]))boardRename()}
   const sk=id=>SKINS.some(k=>k.id===id)?id:'classic';
-  list.innerHTML=rows.length?rows.map((r,i)=>`<div class="brow${r.id===uid?' me':''}">${medalN(i)}<span class="btk">${tankImg(COLORS[0],sk(r.skin))}</span><span class="bnm"><b>${esc(String(r.name||'Player').slice(0,16))}</b><small>Level ${r.lv|0}</small></span><span class="bw"><b>${r.wins|0}</b><small>${(r.wins|0)===1?'win':'wins'}</small></span></div>`).join('')
+  list.innerHTML=rows.length?rows.map((r,i)=>{const pl=cosOk('plate',r.plate),nm=esc(String(r.name||'Player').slice(0,16));
+    return`<div class="brow${r.id===uid?' me':''}" style="background:${bannerBg(r.banner,true)}">${medalN(i)}<span class="btk">${tankImg(COLORS[0],sk(r.skin))}</span><span class="bnm"><b${pl!=='basic'?` class="np" style="${plateCss(pl)}"`:''}>${nm}</b><small>Level ${r.lv|0}</small></span><span class="bw"><b>${r.wins|0}</b><small>${(r.wins|0)===1?'win':'wins'}</small></span></div>`}).join('')
     :`<div class="bmsg">${RICON.trophy('#ffc53d')}<b>${BD.w?'Nobody won a match last week':'No wins yet this week'}</b><small>${BD.w?'':'Win a match to take first place!'}</small></div>`;
   if(!CL.user)me.innerHTML=`<span class="atx"><b>Want to be on the board?</b><small>Sign in, then win online matches or solo matches on Normal or Hard.</small></span><button class="big" id="bSign">Sign in</button>`;
   else if(mine)me.innerHTML=`<span class="rk me">${rank}</span><span class="atx"><b>${BD.w?'You finished':'You\'re'} #${rank}</b><small>${mine.wins|0} ${(mine.wins|0)===1?'win':'wins'} ${BD.w?'last week':'this week'}</small></span>`;

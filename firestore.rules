@@ -21,17 +21,19 @@ service cloud.firestore {
     }
     function goodEntry() {
       let d = request.resource.data;
-      return d.keys().hasOnly(['name', 'wins', 'lv', 'skin', 't'])
+      return d.keys().hasOnly(['name', 'wins', 'lv', 'skin', 'banner', 'plate', 't'])
         && d.name is string && d.name.size() > 0 && d.name.size() <= 16
         && d.lv is int && d.lv >= 1 && d.lv <= 50
-        && d.skin is string && d.skin.size() <= 24;
+        && d.skin is string && d.skin.size() <= 24
+        && (!('banner' in d) || (d.banner is string && d.banner.size() <= 24))
+        && (!('plate' in d) || (d.plate is string && d.plate.size() <= 24));
     }
     match /weeks/{week}/wins/{uid} {
       allow read: if true;
       // the first win of the week, in the current week only
       allow create: if request.auth != null && request.auth.uid == uid && week == weekId() && goodEntry()
         && request.resource.data.wins == 1 && request.resource.data.t == request.time;
-      // one more win, at most one every 15 seconds; or a new name, level or skin with the wins unchanged
+      // one more win, at most one every 15 seconds; or a new name, level, skin, banner or nameplate with the wins unchanged
       allow update: if request.auth != null && request.auth.uid == uid && week == weekId() && goodEntry()
         && ((request.resource.data.wins == resource.data.wins + 1 && request.resource.data.t == request.time
              && request.time > resource.data.t + duration.value(15, 's'))

@@ -255,6 +255,18 @@ button.chip{cursor:pointer}
 .pxb{display:block;width:140px;max-width:100%;height:5px;margin-top:4px;border-radius:3px;background:rgba(0,0,0,.35);overflow:hidden}
 .pxb i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,#5fd37a,#c8f56a);transition:width .6s}
 .pn small{opacity:.8}
+/* back button in the top-left of every menu */
+.back{flex:none;justify-self:start;display:inline-flex;align-items:center;gap:4px;min-height:46px;padding:0 18px 0 10px;border-radius:999px;background:rgba(255,255,255,.12);
+  box-shadow:inset 0 0 0 2px rgba(255,215,150,.16);font-weight:800;font-size:17px;transition:transform .12s,background .12s}
+.back svg{width:24px;height:24px}.back:active{transform:scale(.94);background:rgba(255,255,255,.2)}
+.mhead{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:-8px -14px 0}
+.mhead h2{min-width:0}
+.ghead{margin:-8px -14px 0}.ghead .back+h2{margin-right:auto}
+.phead .back{align-self:flex-start;background:rgba(0,0,0,.3)}
+@media (orientation:portrait) and (max-width:700px){
+  .back{min-height:44px;width:44px;padding:0;justify-content:center}.back span{display:none}
+  .mhead,.ghead{margin:-6px -4px 0;gap:8px}.mhead{grid-template-columns:44px 1fr 44px}.mhead h2{font-size:34px}
+  .ghead .gwal{width:100%;justify-content:center}}
 /* profile screen */
 #prof .card{width:min(820px,100%);padding:0 0 18px}
 .phead{display:flex;align-items:center;gap:18px;padding:20px 26px;border-radius:28px 28px 0 0;text-align:left;box-shadow:inset 0 -2px 0 rgba(255,215,150,.12)}
@@ -525,51 +537,48 @@ canvas.pv-s{width:60px;height:34px;border-radius:8px}
 
 <div id="garage" class="screen hide">
   <div class="card">
-    <div class="ghead"><h2>Garage</h2><div class="gwal"><span class="glv" id="gLv">Level 1</span><div class="wallet inline"><span class="ci"></span><span class="coins">0</span></div></div></div>
+    <div class="ghead"><button id="garageBack" class="back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button><h2>Garage</h2><div class="gwal"><span class="glv" id="gLv">Level 1</span><div class="wallet inline"><span class="ci"></span><span class="coins">0</span></div></div></div>
     <div class="seg txt gtabs" id="gtabs" role="tablist"></div>
     <div class="gsub"><p id="gNote"></p>
       <div class="swatches" id="swatches"></div></div>
     <div class="skins" id="skins"></div>
-    <button id="garageBack" class="alt">Back</button>
   </div>
 </div>
 
 <div id="prof" class="screen hide">
   <div class="card pcard" role="dialog" aria-labelledby="pName">
-    <div class="phead" id="phead"><div class="pava" id="pTank"></div>
+    <div class="phead" id="phead"><button id="profBack" class="back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button><div class="pava" id="pTank"></div>
       <div class="pinfo"><div class="pname"><b id="pName">Player</b><button id="pEdit" class="pedit" aria-label="Change your name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M13.5 6.5l4 4" stroke="currentColor" stroke-width="2.4"/></svg></button></div>
         <div class="plv"><span class="lvb" id="pLv">1</span><div class="pxp"><div class="xpbar"><i id="pBar"></i></div><small id="pXp"></small></div></div></div></div>
     <div class="pstats" id="pStats"></div>
     <div class="seg txt ptabs" id="pTabs" role="tablist"><button data-t="ach" class="on" role="tab">Achievements <small id="pAchN"></small></button><button data-t="road" role="tab">Level rewards</button></div>
     <div class="pbody" id="pBody"></div>
-    <div class="pbtns"><button id="pGarage" class="alt">Customize in Garage</button><button id="profBack" class="alt">Back</button></div>
+    <div class="pbtns"><button id="pGarage" class="alt">Customize in Garage</button></div>
   </div>
 </div>
 <div id="chal" class="screen hide">
   <div class="card">
-    <div class="ghead"><h2>Challenges</h2><div class="wallet inline"><span class="ci"></span><span class="coins">0</span></div></div>
+    <div class="ghead"><button id="chalBack" class="back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button><h2>Challenges</h2><div class="wallet inline"><span class="ci"></span><span class="coins">0</span></div></div>
     <p class="sub">Solo and online battles count. Finish a challenge, then claim its coins.</p>
     <div class="chsec"><h3>Daily <small id="chDT"></small></h3><div id="chDaily"></div></div>
     <div class="chsec"><h3>Weekly <small id="chWT"></small></h3><div id="chWeekly"></div></div>
-    <button id="chalBack" class="alt">Back</button>
   </div>
 </div>
 
 <div id="settings" class="screen hide">
   <div class="card">
-    <h2>Settings</h2>
+    <div class="mhead"><button id="setDone" class="back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button><h2>Settings</h2><i></i></div>
     <div class="vol"><label for="volMusic">Menu music</label><input type="range" id="volMusic" min="0" max="100" step="5"><output id="volMusicV"></output></div>
     <div class="vol"><label for="volBattle">Battle music</label><input type="range" id="volBattle" min="0" max="100" step="5"><output id="volBattleV"></output></div>
     <div class="vol"><label for="volSfx">Sound effects</label><input type="range" id="volSfx" min="0" max="100" step="5"><output id="volSfxV"></output></div>
     <p class="note">Menu music plays on the home and setup screens, battle music during matches.</p>
-    <div class="btns"><button id="setControls" class="alt">Controls layout</button><button id="setTut" class="alt">How to play</button>
-    <button id="setDone" class="big">Done</button></div>
+    <div class="btns"><button id="setControls" class="alt">Controls layout</button><button id="setTut" class="alt">How to play</button></div>
   </div>
 </div>
 
 <div id="solo" class="screen hide">
   <div class="card">
-    <h2>Solo vs bots</h2>
+    <div class="mhead"><button id="soloBack" class="back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button><h2>Solo vs bots</h2><i></i></div>
     <p class="sub">Drive your equipped tank against computer players.</p>
     <div class="gmbox"><div class="gmodes"></div><p class="gmnote"></p></div>
     <div class="row"><span class="lbl">Bots</span>
@@ -581,13 +590,13 @@ canvas.pv-s{width:60px;height:34px;border-radius:8px}
     <div class="modbox"><div class="modhead"><button class="modtog" aria-expanded="false"><i class="chev"></i><span>Modifiers</span><small class="modn"></small></button><button class="modrand">Surprise me</button></div><div class="modgrid"></div></div>
     <p class="prize" id="soloPrize"></p>
     <div class="btns"><button id="soloStart" class="big">Start battle</button>
-    <div class="inline"><button id="soloBack" class="alt">Back</button><button id="layoutSolo" class="alt">Controls layout</button></div></div>
+    <button id="layoutSolo" class="alt">Controls layout</button></div>
   </div>
 </div>
 
 <div id="menu" class="screen hide">
   <div class="card">
-    <h2>Local battle</h2>
+    <div class="mhead"><button id="localBack" class="back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button><h2>Local battle</h2><i></i></div>
     <p class="sub">Everyone sits around one iPad. Tap a tank to change its skin.</p>
     <div class="gmbox"><div class="gmodes"></div><p class="gmnote"></p></div>
     <div class="row"><span class="lbl">Players</span>
@@ -597,7 +606,7 @@ canvas.pv-s{width:60px;height:34px;border-radius:8px}
     <div class="modbox"><div class="modhead"><button class="modtog" aria-expanded="false"><i class="chev"></i><span>Modifiers</span><small class="modn"></small></button><button class="modrand">Surprise me</button></div><div class="modgrid"></div></div>
     <div class="chips" id="chips"></div>
     <div class="btns"><button id="start" class="big">Start battle</button>
-    <div class="inline"><button id="localBack" class="alt">Back</button><button id="layoutMenu" class="alt">Controls layout</button></div></div>
+    <button id="layoutMenu" class="alt">Controls layout</button></div>
     <ul class="how">
       <li>Lay the iPad flat; sit at the edge shown above. The round pad drives: tanks have momentum, brake slowly and slide on ice.</li>
       <li>Drag the fire button to swing the turret and see the ricochet line, let go to shoot. A quick tap fires straight ahead.</li>
@@ -620,7 +629,7 @@ canvas.pv-s{width:60px;height:34px;border-radius:8px}
 
 <div id="layout" class="screen hide">
   <div class="card">
-    <h2>Controls layout</h2>
+    <div class="mhead"><button id="layoutDone" class="back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button><h2>Controls layout</h2><i></i></div>
     <p class="sub">Changes show on the board behind this panel and are saved on this device.</p>
     <div class="row"><span class="lbl">Button size</span>
       <div class="seg txt" data-k="size"><button data-v="s">Small</button><button data-v="m">Medium</button><button data-v="l">Large</button></div></div>
@@ -638,7 +647,6 @@ canvas.pv-s{width:60px;height:34px;border-radius:8px}
     <p class="note" id="seatNote">Changing seats mid-match restarts the current round; scores are kept.</p>
     <div class="row"><span class="lbl">Fire button</span><div class="hands" id="hands"></div></div>
     <div class="btns"><button id="layoutEdit" class="alt">Drag controls to arrange them</button>
-    <button id="layoutDone" class="big">Done</button>
     <button id="layoutReset" class="alt">Reset to default</button></div>
   </div>
 </div>
@@ -650,20 +658,19 @@ canvas.pv-s{width:60px;height:34px;border-radius:8px}
 
 <div id="online" class="screen hide">
   <div class="card">
-    <h2>Play online</h2>
+    <div class="mhead"><button id="onBack" class="back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button><h2>Play online</h2><i></i></div>
     <p class="sub">Up to 4 players, each on their own phone, tablet or computer.</p>
     <div class="row"><label class="lbl" for="pname">Your name</label><input id="pname" maxlength="12" autocomplete="off" placeholder="Player"></div>
     <div class="btns"><button id="create" class="big">Create room</button></div>
     <p class="or">or join a friend's room</p>
     <div class="inline"><input id="code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE" aria-label="Room code"><button id="join" class="alt">Join room</button></div>
     <p class="status" id="onStatus" role="status"></p>
-    <button id="onBack" class="alt">Back</button>
   </div>
 </div>
 
 <div id="lobby" class="screen hide">
   <div class="card">
-    <h2>Room <span id="roomCode"></span></h2>
+    <div class="mhead"><button id="lobbyLeave" class="back" aria-label="Leave"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Leave</span></button><h2>Room <span id="roomCode"></span></h2><i></i></div>
     <p class="sub">Friends join with this code, or open the link on their device.</p>
     <div class="inline"><input id="roomLink" readonly aria-label="Room link"><button id="copyLink" class="alt">Copy link</button></div>
     <div class="chips" id="lobbyPlayers"></div>
@@ -674,8 +681,7 @@ canvas.pv-s{width:60px;height:34px;border-radius:8px}
       <div class="seg" id="ft2"><button data-n="3">3</button><button data-n="5">5</button><button data-n="7">7</button></div></div>
     <div class="modbox"><div class="modhead"><button class="modtog" aria-expanded="false"><i class="chev"></i><span>Modifiers</span><small class="modn"></small></button><button class="modrand">Surprise me</button></div><div class="modgrid"></div></div>
     <div class="btns"><button id="lobbyReady" class="big">I'm ready</button>
-    <p class="status" id="lobbyStatus" role="status"></p>
-    <button id="lobbyLeave" class="alt">Leave room</button></div>
+    <p class="status" id="lobbyStatus" role="status"></p></div>
   </div>
 </div>
 

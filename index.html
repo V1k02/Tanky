@@ -306,6 +306,32 @@ button.chip{cursor:pointer}
   .pacct{margin:10px 12px 0;flex-wrap:wrap}.pacct .atx{min-width:calc(100% - 70px)}.pacct>button,.pacct .abtns{width:100%}.pacct .abtns button{flex:1}
   .brow{gap:8px;padding:6px 12px 6px 8px}.btk{width:46px}.btk img{width:52px;height:45px}.bnm b{font-size:16px}
   .bme{flex-wrap:wrap}.bme .big{width:100%}}
+/* friends */
+.ptabs button .dot,.profile .pdot{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#e8484a;color:#fff;font-style:normal;font-size:12px;font-weight:800;vertical-align:1px}
+.profile .pdot{position:absolute;left:34px;top:0;z-index:2}
+.frw{padding:4px 0 6px}.fadd{display:flex;gap:10px;justify-content:center}
+.fadd input{flex:1;max-width:340px;min-height:52px;padding:0 16px;border-radius:14px;border:0;background:rgba(0,0,0,.3);color:inherit;font:inherit;font-size:17px;box-shadow:inset 0 0 0 2px rgba(255,215,150,.16)}
+.fadd input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--gold)}.fadd .big{margin:0;min-height:52px;padding:0 22px;font-size:20px}
+.frh{margin:16px 2px 8px;font-family:"Lilita One";font-weight:400;font-size:20px;color:var(--gold);text-align:left}.frh small{font-family:system-ui,sans-serif;font-size:13px;color:#9fe8b0;margin-left:6px}
+.frow{display:flex;align-items:center;gap:12px;margin-bottom:6px;padding:6px 10px;border-radius:16px;box-shadow:inset 0 0 0 2px rgba(255,215,150,.1);text-align:left;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.frow.live{box-shadow:inset 0 0 0 2px rgba(95,211,122,.55)}
+.frb{flex:none;display:flex;align-items:center;gap:6px}.frb .big,.frb .alt{margin:0;min-height:42px;padding:0 16px;font-size:15px;font-family:inherit;font-weight:800;text-shadow:none}
+.frx{width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.35);color:#e9d6b6;font-size:15px;font-weight:800;text-shadow:none}
+.fst{display:flex;align-items:center;gap:6px;font-size:13px;opacity:.9}.fst i{width:9px;height:9px;border-radius:50%;background:#8a7a68}
+.fst.on i{background:#5fd37a;box-shadow:0 0 8px #5fd37a}.fst.busy i{background:#ffc53d}.fst.off{opacity:.7}
+.frnone{font-size:14px;opacity:.75;margin:6px 0 4px}
+.lobfr{margin-top:10px}.lobfr>.alt{margin:0}.lobfr>.alt.open{background:rgba(255,197,61,.25)}
+.lobfrl{max-width:420px;margin:8px auto 0;padding:6px 10px;border-radius:16px;background:rgba(0,0,0,.25);text-align:left}
+.lfr{display:flex;align-items:center;gap:10px;padding:4px 0}.lfr .alt{margin:0;min-height:40px;padding:0 16px;font-size:15px}.lfr .ok{font-size:14px;font-weight:800;color:#9fe8b0}
+.invite{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:12px;width:min(560px,calc(100% - 20px));padding:10px 12px;border-radius:22px;
+  background:rgba(38,25,15,.97);box-shadow:0 14px 40px rgba(0,0,0,.5),inset 0 0 0 2px var(--gold);animation:ivdown .35s ease-out;text-align:left}
+.ivtk{flex:none;width:58px;height:46px;display:grid;place-items:center;overflow:hidden}.ivtk img{width:62px;height:54px}
+.ivtx{flex:1;min-width:0}.ivtx small{display:block;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--gold)}.ivtx b{display:block;font-size:17px;line-height:1.25}
+.ivb{flex:none;display:flex;gap:6px}.ivb .big,.ivb .alt{margin:0;min-height:46px;padding:0 18px;font-size:17px}.ivb .big{font-family:inherit;font-weight:800}
+@keyframes ivdown{from{transform:translate(-50%,-30px);opacity:0}}
+@media (orientation:portrait) and (max-width:700px){
+  .fadd .big{padding:0 14px;font-size:17px}.frow{flex-wrap:wrap;gap:8px}.frow .bnm{min-width:calc(100% - 64px)}.frb{width:100%;justify-content:flex-end}
+  .invite{flex-wrap:wrap}.ivtx{min-width:calc(100% - 80px)}.ivb{width:100%}.ivb button{flex:1}}
 /* profile screen */
 #prof .card{width:min(820px,100%);padding:0 0 18px}
 .phead{display:flex;align-items:center;gap:18px;padding:20px 26px;border-radius:28px 28px 0 0;text-align:left;box-shadow:inset 0 -2px 0 rgba(255,215,150,.12)}
@@ -556,7 +582,7 @@ canvas.pv-s{width:60px;height:34px;border-radius:8px}
 <button id="pause" class="hide" aria-label="Pause"><i></i><i></i></button>
 
 <div id="home" class="screen">
-  <button id="profile" class="profile" aria-label="Open your profile"><span class="pav" id="profTank"></span><span class="plvb" id="profLvB">1</span><span class="pn"><small id="profLv">Level 1</small><b id="profName">Player</b><span class="pxb"><i id="profBar"></i></span></span><svg class="pen" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button id="profile" class="profile" aria-label="Open your profile"><span class="pav" id="profTank"></span><em class="dot pdot hide" id="profDot"></em><span class="plvb" id="profLvB">1</span><span class="pn"><small id="profLv">Level 1</small><b id="profName">Player</b><span class="pxb"><i id="profBar"></i></span></span><svg class="pen" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <div class="wallet" title="Coins"><span class="ci"></span><span class="coins">0</span></div>
   <div class="hero">
     <h1 class="logo"><svg viewBox="0 0 92 72" aria-hidden="true"><rect x="8" y="6" width="70" height="14" rx="7" fill="#2b2724"/><rect x="8" y="52" width="70" height="14" rx="7" fill="#2b2724"/><rect x="13" y="15" width="60" height="44" rx="11" fill="#b8641a"/><rect x="13" y="15" width="60" height="39" rx="11" fill="#ffc53d"/><rect x="40" y="30" width="46" height="13" rx="4" fill="#b8641a"/><rect x="80" y="28" width="11" height="17" rx="3" fill="#2d2a27"/><circle cx="40" cy="37" r="17" fill="#ffe9a8"/><circle cx="40" cy="36" r="12" fill="#ffc53d"/><circle cx="36" cy="33" r="4" fill="#b8641a"/></svg>Tanky</h1>
@@ -592,7 +618,7 @@ canvas.pv-s{width:60px;height:34px;border-radius:8px}
         <div class="plv"><span class="lvb" id="pLv">1</span><div class="pxp"><div class="xpbar"><i id="pBar"></i></div><small id="pXp"></small></div></div></div></div>
     <div class="pacct hide" id="pAcct"></div>
     <div class="pstats" id="pStats"></div>
-    <div class="seg txt ptabs" id="pTabs" role="tablist"><button data-t="ach" class="on" role="tab">Achievements <small id="pAchN"></small></button><button data-t="road" role="tab">Level rewards</button></div>
+    <div class="seg txt ptabs" id="pTabs" role="tablist"><button data-t="ach" class="on" role="tab">Achievements <small id="pAchN"></small></button><button data-t="road" role="tab">Level rewards</button><button data-t="friends" role="tab">Friends <em class="dot hide" id="frDot"></em></button></div>
     <div class="pbody" id="pBody"></div>
     <div class="pbtns"><button id="pGarage" class="alt">Customize in Garage</button></div>
   </div>
@@ -744,6 +770,7 @@ canvas.pv-s{width:60px;height:34px;border-radius:8px}
     <div class="mhead"><button id="lobbyLeave" class="back" aria-label="Leave"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Leave</span></button><h2>Room <span id="roomCode"></span></h2><i></i></div>
     <p class="sub">Friends join with this code, or open the link on their device.</p>
     <div class="inline"><input id="roomLink" readonly aria-label="Room link"><button id="copyLink" class="alt">Copy link</button></div>
+    <div id="lobFr" class="lobfr hide"><button id="lobFrBtn" class="alt">Invite friends</button><div id="lobFrList" class="lobfrl hide"></div></div>
     <div class="chips" id="lobbyPlayers"></div>
     <div class="gmbox"><div class="gmodes"></div><p class="gmnote"></p></div>
     <div class="row" id="bdRow"><span class="lbl">Bot level</span>
@@ -775,6 +802,7 @@ canvas.pv-s{width:60px;height:34px;border-radius:8px}
     <div class="lvrw" id="luRw"></div><button id="luOk" class="big">Awesome!</button><button id="luEq" class="alt">Open the Garage</button></div>
 </div>
 <div id="toasts" aria-live="polite"></div>
+<div id="invite" class="invite hide" role="alertdialog" aria-live="assertive"></div>
 <div id="tut" class="screen hide" role="dialog" aria-modal="true" aria-labelledby="tutTitle">
   <div class="card tutcard">
     <div class="tutbody" id="tutBody"></div>
@@ -2477,7 +2505,9 @@ function netMsg(e){const t=e&&e.type;
     return'Could not reach the online service. Check the internet connection. Inside Claude online play is blocked: open the GitHub Pages version.';
   return'Connection problem'+(t?' ('+t+')':'')+'. Try again.'}
 const genCode=()=>Array.from({length:4},()=>CODECH[Math.random()*CODECH.length|0]).join('');
-function myName(){const n=cleanName($('#pname').value);if(nameOk(n)&&n!==PNAME)setName(n);return n}
+function myName(){if(CL.user&&nameOk(PNAME)){$('#pname').value=PNAME;return PNAME}const n=cleanName($('#pname').value);if(nameOk(n)&&n!==PNAME)setName(n);return n}
+/* guests can't play under a name that belongs to an account */
+async function onlineNameOk(){const n=cleanName($('#pname').value);if(CL.user||!FBC||!nameOk(n)||n===PNAME&&!CL.nameTodoGuest)return true;onStatus('Checking your name…');const o=await nameOwner(n);if(o){onStatus(takenMsg(n),true);return false}onStatus('');return true}
 function onStatus(msg,err){const s=$('#onStatus');s.textContent=msg||'';s.classList.toggle('err',!!err)}
 function showScreen(id){$('#lvup').classList.add('hide');for(const s of ['#home','#prof','#acct','#board','#garage','#chal','#settings','#solo','#menu','#online','#lobby','#over','#paused','#layout'])$(s).classList.toggle('hide',s!==id);$('#pause').classList.toggle('hide',id!==null);
   if(id==='#home'){renderChalDot();renderProfile();setTimeout(flushToasts,400)}}
@@ -2490,7 +2520,7 @@ function roomLink(){return/^https?:$/.test(location.protocol)?location.origin+lo
 function openOnline(){showScreen('#online');onStatus(window.RTCPeerConnection?'':'This browser cannot connect for online play.',!window.RTCPeerConnection)}
 
 async function createRoom(){
-  if(netBusy)return;netBusy=true;const name=myName();onStatus('Creating a room…');
+  if(netBusy)return;if(!await onlineNameOk())return;netBusy=true;const name=myName();onStatus('Creating a room…');
   try{
     await loadPeer();let p=null;
     for(let i=0;i<4&&!p;i++){const code=genCode();try{p=await openPeer(PREFIX+code);NET.code=code}catch(e){if(e.type!=='unavailable-id')throw e}}
@@ -2505,7 +2535,7 @@ async function createRoom(){
 async function joinRoom(){
   const code=$('#code').value.trim().toUpperCase();
   if(!/^[A-Z0-9]{4}$/.test(code)){onStatus('Enter the 4-character room code.',true);return}
-  if(netBusy)return;netBusy=true;const name=myName();onStatus('Joining room '+code+'…');
+  if(netBusy)return;if(!await onlineNameOk())return;netBusy=true;const name=myName();onStatus('Joining room '+code+'…');
   let p=null;
   try{
     await loadPeer();p=await openPeer(null);
@@ -2525,18 +2555,18 @@ function leaveRoom(msg){
   const p=NET.peer;if(NET.goT){clearTimeout(NET.goT);NET.goT=0}
   Object.assign(NET,{role:null,go:false,inMatch:false,conn:null,peer:null,lobby:[],snaps:[],evq:[],q:[],ev:[],off:null,s0:null});NET.btr.clear();
   if(p)try{p.destroy()}catch(_){}
-  resize();toMenu();
+  resize();toMenu();presBeat(true);
   if(msg){openOnline();onStatus(msg,true)}
 }
 function netLost(msg){if(NET.role==='client')leaveRoom(msg)}
 function enterLobby(){
   G.state='menu';G.bullets=[];G.pups=[];G.parts=[];G.result=null;G.count=0;G.goT=0;G.overT=0;
   makePlayers(4);for(const p of G.players)resetTank(p);
-  resize();showScreen('#lobby');renderLobby();
+  resize();showScreen('#lobby');renderLobby();presBeat(true);
 }
 function renderLobby(){
   const host=NET.role==='host',lv={easy:'Easy',normal:'Normal',hard:'Hard'}[NET.bdiff]||'Normal',ed=host&&!NET.inMatch;
-  $('#roomCode').textContent=NET.code;$('#roomLink').value=roomLink();
+  $('#roomCode').textContent=NET.code;$('#roomLink').value=roomLink();renderLobbyFriends();
   $('#lobbyPlayers').innerHTML=[0,1,2,3].map(i=>{const e=NET.lobby[i],c=COLORS[i];
     if(e&&e.bot)return`<${ed?'button':'div'} class="chip rdy bot"${ed?` data-rm="${i}" aria-label="Remove bot ${esc(e.name)}"`:''}>${tankImg(c,e.skin)}<b style="color:${c.lt}">${esc(e.name)}</b><small class="bot">Bot · ${lv}</small><small>${ed?'tap to remove':'✓ Ready'}</small></${ed?'button':'div'}>`;
     const lk=lookOk(e&&e.look);
@@ -3039,7 +3069,8 @@ function renderProf(){const I=lvInfo(PROF.xp),n=k=>+PROF.s[k]||0;
   $('#pStats').innerHTML=tiles.map(([l,v])=>`<div class="pst"><b>${v}</b><small>${l}</small></div>`).join('');
   $('#pAchN').textContent=ACH.reduce((s,a)=>s+(PROF.ach[a.id]|0),0)+'/'+ACH.length*3;
   for(const b of $('#pTabs').children)b.classList.toggle('on',b.dataset.t===pTab);
-  if(pTab==='ach')$('#pBody').innerHTML='<div class="achs">'+ACH.map(a=>{const t=PROF.ach[a.id]|0,v=achVal(a),done=t>=3,goal=a.t[Math.min(t,2)],T=TIERS[Math.max(0,t-1)];
+  if(pTab==='friends')renderFriends();
+  else if(pTab==='ach')$('#pBody').innerHTML='<div class="achs">'+ACH.map(a=>{const t=PROF.ach[a.id]|0,v=achVal(a),done=t>=3,goal=a.t[Math.min(t,2)],T=TIERS[Math.max(0,t-1)];
     return`<div class="ach${done?' done':''}">${medal(a,t)}<div class="acht"><b>${a.name}${t?`<i style="background:${T.c}">${T.n}</i>`:''}</b><small>${a.d(goal)}</small>
       <div class="bar"><i style="width:${done?100:Math.min(100,v/goal*100).toFixed(1)}%"></i></div><small class="achp">${done?'All three tiers complete':fmtN(Math.min(v,goal))+' / '+fmtN(goal)}</small></div>
       <div class="achr"><span class="tpips">${[0,1,2].map(i=>`<i style="${i<t?'background:'+TIERS[i].c:''}"></i>`).join('')}</span>${done?'<span class="achd">★</span>':`<span class="achc"><span class="ci">${COIN}</span>${TIERS[t].r}</span>`}</div></div>`}).join('')+'</div>';
@@ -3097,8 +3128,8 @@ const TSTEPS={
     art:()=>`${dots(10)}<span class="cstack" style="left:34px;top:62px"><span class="ci">${COIN}</span><span id="tutCoin">+0</span></span>
       <span class="skinrow" style="left:200px;top:58px">${[SKINS[1],SKINS[3],SKINS[5]].filter(Boolean).map((k,i)=>tankImg(COLORS[i],k.id)).join('')}</span>`,last:true}};
 const TUT={list:[],i:0,mode:'first',timer:0};
-function openTut(mode){
-  TUT.mode=mode;TUT.list=mode==='name'?['name']:mode==='join'?['hi','name']:['hi','name','drive','shoot','pups','modes','coins'];
+function openTut(mode,o){
+  TUT.mode=mode;TUT.force=!!(o&&o.force);TUT.msg=o&&o.msg||'';TUT.list=mode==='name'?['name']:mode==='join'?['hi','name']:['hi','name','drive','shoot','pups','modes','coins'];
   TUT.i=0;$('#tut').classList.remove('hide');renderTut(0)}
 function closeTut(){$('#tut').classList.add('hide');clearInterval(TUT.timer)}
 function tutDone(){try{localStorage.setItem('tanky-tut','1')}catch(e){}}
@@ -3117,7 +3148,7 @@ function renderTut(dir){
   n.textContent=TUT.mode==='name'?'Save':TUT.mode==='join'&&last?'Join the room':last?'Done':S.next||'Next';
   b.classList.toggle('ghost',TUT.i===0);
   const past=TUT.list.indexOf('name')<TUT.i||TUT.mode.startsWith('replay')&&!!PNAME;
-  sk.classList.toggle('hide',TUT.mode==='join'||TUT.mode==='name'?!(TUT.mode==='name'&&PNAME):!past);sk.textContent=TUT.mode==='name'?'Cancel':'Skip tour';
+  sk.classList.toggle('hide',TUT.mode==='join'||TUT.mode==='name'?!(TUT.mode==='name'&&PNAME&&!TUT.force):!past);sk.textContent=TUT.mode==='name'?'Cancel':'Skip tour';
   $('#tutDots').innerHTML=TUT.list.length>1?TUT.list.map((_,k)=>`<i class="${k===TUT.i?'on':k<TUT.i?'done':''}"></i>`).join(''):'';
   if(id==='name'&&FBC&&TUT.mode!=='name'&&!CL.user){const a=document.createElement('button');a.id='tutAcct';a.className='linkbtn';a.textContent='Already have an account? Sign in';
     a.onclick=()=>{closeTut();openAcct(TUT.mode==='join'?'tutjoin':'tut')};body.appendChild(a)}
@@ -3125,17 +3156,22 @@ function renderTut(dir){
       $('#tutHint').textContent='';n.disabled=!nameOk(v)};
     inp.addEventListener('input',upd);inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();tutNext()}});
     $('#tutDice').addEventListener('click',()=>{audio();sfx('pick');let v;do v=FUNNAMES[Math.random()*FUNNAMES.length|0];while(v===cleanName(inp.value));inp.value=v;upd()});
-    n.disabled=!nameOk(cleanName(inp.value));
+    n.disabled=!nameOk(cleanName(inp.value));if(TUT.msg){$('#tutHint').textContent=TUT.msg;TUT.msg=''}
     if(!matchMedia('(pointer:coarse)').matches)setTimeout(()=>inp.focus(),60)}
   else{n.disabled=false}
   if(id==='coins'){const e=$('#tutCoin');let v=0;TUT.timer=setInterval(()=>{if(!e.isConnected)return clearInterval(TUT.timer);v=v>=90?0:v+5;e.textContent='+'+v},90)}
   if($('#tutPractice')){$('#tutPractice').onclick=()=>{tutDone();closeTut();startPractice()};$('#tutMenu').onclick=()=>{tutDone();closeTut();sfx('pick');$('#profile').classList.remove('pulse');void $('#profile').offsetWidth;$('#profile').classList.add('pulse')}}
 }
-function tutNext(){audio();
+let tutChecking=false;
+async function tutNext(){audio();
   const id=TUT.list[TUT.i];
-  if(id==='name'){const inp=$('#tutName'),v=cleanName(inp.value);
+  if(id==='name'){const inp=$('#tutName'),v=cleanName(inp.value),n=$('#tutNext');
     if(!nameOk(v)){$('#tutHint').textContent='Pick a name with at least one letter or number.';inp.focus();return}
-    setName(v)}
+    if(tutChecking)return;
+    if(FBC&&(TUT.force||v!==PNAME)){tutChecking=true;const tx=n.textContent;n.disabled=true;n.textContent='Checking…';
+      const r=await nameCheck(v);tutChecking=false;if(!$('#tutName'))return;n.disabled=false;n.textContent=tx;
+      if(!r.ok){$('#tutHint').textContent=r.msg;inp.focus();return}}
+    TUT.force=false;setName(v)}
   sfx('pick');
   if(TUT.i<TUT.list.length-1){TUT.i++;renderTut(1);return}
   closeTut();
@@ -3251,7 +3287,8 @@ async function onUser(u){CL.user=u;CL.confirm=false;
   CL.state='in';renderAcct();
   if(CL.note){const n=CL.note;CL.note='';toast({msg:n==='new'?'Account created':n==='merged'?'Progress added to your account':'Welcome back!',
     sub:n==='new'?'Your progress now saves to your account':n==='merged'?'What you played here is now on all your devices':'Your progress is loaded on this device'})}
-  if(acctDone)acctDone()}
+  if(acctDone)acctDone();
+  ensureName();presBeat(true);inboxPoll();loadFriends().catch(()=>{});renderLobbyFriends()}
 function cloudInit(){if(!FBC)return Promise.resolve();
   return CL.initP||(CL.initP=(async()=>{
     try{const F=await loadFB();if(F.setLogLevel)F.setLogLevel('silent');
@@ -3308,8 +3345,9 @@ function renderAcct(){const el=$('#pAcct');if(!el)return;el.classList.toggle('hi
   on('#aOutYes',async()=>{const b=el.querySelector('#aOutYes');b.disabled=true;b.textContent='Saving…';
     try{await Promise.race([clQueue(clFlushNow),new Promise((_,r)=>setTimeout(()=>r(new Error('slow')),6000))])}
     catch(e){if(!confirm('Some progress from this device hasn\'t reached your account yet and would be lost. Sign out anyway?')){b.disabled=false;b.textContent='Sign out';return}}
-    await CL.fb.signOut(CL.auth).catch(()=>{});resetLocal();CL.confirm=false;sfx('pick');renderAcct();renderProf()});
-  const pill=$('#profile');if(pill)pill.classList.toggle('synced',!!u)}
+    await presBeat(true,'off');await CL.fb.signOut(CL.auth).catch(()=>{});resetLocal();Object.assign(FRD,{list:{},inbox:{},pres:{},loaded:false,sent:{},msg:''});renderFrBadge();CL.confirm=false;sfx('pick');renderAcct();renderProf()});
+  const pill=$('#profile');if(pill)pill.classList.toggle('synced',!!u);
+  const pn=$('#pname');pn.readOnly=!!u;pn.title=u?'Change your name in your profile':'';if(u&&PNAME)pn.value=PNAME}
 
 /* ---- weekly wins leaderboard: weeks/{Monday in UTC}/wins/{uid} ---- */
 function weekUTC(back){const d=new Date(),m=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()-(d.getUTCDay()+6)%7-7*(back||0)));
@@ -3363,6 +3401,160 @@ async function renderBoard(){const seq=++BD.seq,wk=weekUTC(BD.w),list=$('#bList'
 $('#goBoard').addEventListener('click',()=>{sfx('pick');openBoard()});
 $('#boardBack').addEventListener('click',()=>{sfx('pick');showScreen('#home')});
 for(const b of document.querySelectorAll('#bTabs button'))b.addEventListener('click',()=>{sfx('pick');BD.w=+b.dataset.w;renderBoard()});
+
+/* ---- unique names: names/{lower-case name} = {uid,name}; claimed by accounts, checked for guests too ---- */
+const nameKey=v=>encodeURIComponent(cleanName(v).toLowerCase()).slice(0,80);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function fbReady(){if(!FBC)return false;if(!CL.fb)await Promise.race([cloudInit(),sleep(5000)]);return!!CL.fb}
+async function nameOwner(v){if(!await fbReady())return null;
+  try{const s=await CL.fb.getDoc(CL.fb.doc(CL.db,'names',nameKey(v)));return s.exists()?String(s.data().uid||''):''}catch(e){return null}}
+/* claim v for this account and free the old name; false if someone else has it */
+async function claimName(v,old){const F=CL.fb,me=CL.user.uid,k=nameKey(v),ref=F.doc(CL.db,'names',k);
+  const s=await F.getDoc(ref);if(s.exists())return s.data().uid===me;
+  const b=F.writeBatch(CL.db);b.set(ref,{uid:me,name:cleanName(v)});
+  if(old&&nameKey(old)!==k){const o=F.doc(CL.db,'names',nameKey(old)),os=await F.getDoc(o).catch(()=>null);if(os&&os.exists()&&os.data().uid===me)b.delete(o)}
+  try{await b.commit();return true}catch(e){if(e&&e.code==='permission-denied'){const s2=await F.getDoc(ref);return s2.exists()&&s2.data().uid===me}throw e}}
+const takenMsg=v=>`Someone else already has the name "${v}". Try another one.`;
+/* is this name free for me? {ok} or {ok:false,msg}; when the check can't be done, the name is allowed */
+async function nameCheck(v){
+  if(CL.user&&await fbReady()){try{return await claimName(v,PNAME)?{ok:true}:{ok:false,msg:takenMsg(v)}}catch(e){CL.nameTodo=true;return{ok:true}}}
+  if(cleanName(v).toLowerCase()===(PNAME||'').toLowerCase())return{ok:true};
+  const o=await nameOwner(v);return o?{ok:false,msg:takenMsg(v)}:{ok:true}}
+/* after signing in: make sure the account owns its name, or ask for a new one */
+async function ensureName(){if(!CL.user||!nameOk(PNAME))return;
+  try{if(await claimName(PNAME)){CL.nameTodo=false;return}
+    if($('#tut').classList.contains('hide'))openTut('name',{force:true,msg:takenMsg(PNAME)});else CL.nameTodo=true}catch(e){CL.nameTodo=true}}
+
+/* ---- presence: presence/{uid} = {n,lv,skin,banner,plate,st,room,t} ---- */
+const PR={t:0,key:''};
+function presState(){if(document.hidden)return'off';if(NET.role)return NET.inMatch?'game':'lobby';return G.state==='play'||G.state==='paused'||G.state==='over'?'game':'menu'}
+function presBeat(force,st){if(!CL.user||!CL.fb)return Promise.resolve();st=st||presState();
+  const room=st==='lobby'&&NET.code?String(NET.code).slice(0,8):'',L=boardLook(),key=[st,room,L.name,L.lv,L.skin,L.banner,L.plate].join('|');
+  if(!force&&key===PR.key&&Date.now()-PR.t<90000)return Promise.resolve();PR.key=key;PR.t=Date.now();
+  return CL.fb.setDoc(CL.fb.doc(CL.db,'presence',CL.user.uid),{n:L.name,lv:L.lv,skin:L.skin,banner:L.banner,plate:L.plate,st,room,t:CL.fb.serverTimestamp()}).catch(()=>{PR.key=''})}
+setInterval(()=>presBeat(),15000);
+addEventListener('visibilitychange',()=>{if(document.hidden)presBeat(true,'off');else{presBeat(true);inboxPoll()}});
+addEventListener('pagehide',()=>presBeat(true,'off'));
+const ONLINE_MS=4*60000;
+function friendState(p){if(!p||p.st==='off'||!p.t||Date.now()-p.t.toMillis()>ONLINE_MS)return'off';return p.st}
+function seenText(p){if(!p||!p.t)return'Offline';const s=(Date.now()-p.t.toMillis())/1000;
+  return s<3600?'Seen '+Math.max(1,Math.round(s/60))+' min ago':s<86400?'Seen '+Math.round(s/3600)+' h ago':'Seen '+Math.round(s/86400)+' d ago'}
+
+/* ---- friends: friends/{me} = {uid:{s:'p'|'f',n}}, requests and invites arrive in inbox/{me} ---- */
+const FRD={list:{},inbox:{},pres:{},loaded:false,busy:false,msg:'',err:false,ask:'',sent:{},seen:new Set()};
+try{for(const k of JSON.parse(localStorage.getItem('tanky-seen'))||[])FRD.seen.add(String(k))}catch(e){}
+function markSeen(k){FRD.seen.add(k);try{localStorage.setItem('tanky-seen',JSON.stringify([...FRD.seen].slice(-60)))}catch(e){}}
+const myRef=(c,u)=>CL.fb.doc(CL.db,c,u||CL.user.uid);
+const frIds=s=>Object.keys(FRD.list).filter(u=>FRD.list[u]&&FRD.list[u].s===s);
+const reqIds=()=>Object.keys(FRD.inbox).filter(k=>k.startsWith('r_')).map(k=>k.slice(2));
+async function loadFriends(){if(!CL.user||!CL.fb)return;const F=CL.fb;
+  const [f,ib]=await Promise.all([F.getDoc(myRef('friends')),F.getDoc(myRef('inbox'))]);
+  FRD.list=f.exists()?f.data():{};FRD.inbox=ib.exists()?ib.data():{};
+  const ids=[...new Set([...Object.keys(FRD.list),...reqIds()])],pres={};
+  for(let i=0;i<ids.length;i+=30){const s=await F.getDocs(F.query(F.collection(CL.db,'presence'),F.where(F.documentId(),'in',ids.slice(i,i+30))));s.forEach(d=>{pres[d.id]=d.data()})}
+  FRD.pres=pres;FRD.loaded=true;renderFrBadge()}
+const frName=u=>{const p=FRD.pres[u],e=FRD.list[u],r=FRD.inbox['r_'+u];return String(p&&p.n||e&&e.n||r&&r.n||'Player').slice(0,16)};
+function frMsg(t,err){FRD.msg=t;FRD.err=!!err;const e=$('#fStatus');if(e){e.textContent=t;e.classList.toggle('err',!!err)}}
+async function frDo(fn){if(FRD.busy)return;FRD.busy=true;try{await fn()}catch(e){frMsg(e&&e.code==='unavailable'||e&&e.code==='network-request-failed'?'No connection. Try again in a moment.':'That didn\'t work. Try again.',true)}
+  FRD.busy=false;try{await loadFriends()}catch(e){}renderFriendsNow()}
+function addFriend(raw){const v=cleanName(raw);if(!nameOk(v)){frMsg('Type your friend\'s player name.',true);return}
+  frDo(async()=>{const F=CL.fb,me=CL.user.uid;frMsg('Looking for '+v+'…');
+    const s=await F.getDoc(F.doc(CL.db,'names',nameKey(v)));
+    if(!s.exists()){frMsg(`There's no player called "${v}" with an account. Check the spelling.`,true);return}
+    const o=String(s.data().uid),n=String(s.data().name||v).slice(0,16);
+    if(o===me){frMsg('That\'s you! Type a friend\'s name.',true);return}
+    if(FRD.list[o]&&FRD.list[o].s==='f'){frMsg(n+' is already your friend.');return}
+    if(FRD.inbox['r_'+o]){await acceptReq(o);frMsg('You and '+n+' are now friends!');return}
+    const b=F.writeBatch(CL.db);b.set(myRef('friends'),{[o]:{s:'p',n}},{merge:true});b.set(myRef('inbox',o),{['r_'+me]:{n:boardName(),t:F.serverTimestamp()}},{merge:true});
+    await b.commit();$('#fName').value='';frMsg('Friend request sent to '+n+'.');sfx('pick')})}
+async function acceptReq(o){const F=CL.fb,me=CL.user.uid,b=F.writeBatch(CL.db);
+  b.set(myRef('friends'),{[o]:{s:'f',n:frName(o)}},{merge:true});b.update(myRef('friends',o),{[me]:{s:'f',n:boardName()}});b.update(myRef('inbox'),{['r_'+o]:F.deleteField()});
+  try{await b.commit();sfx('win')}catch(e){if(e&&e.code!=='permission-denied')throw e;await F.updateDoc(myRef('inbox'),{['r_'+o]:F.deleteField()});frMsg(frName(o)+' cancelled the request.',true)}}
+function declineReq(o){frDo(async()=>{const F=CL.fb;await F.updateDoc(myRef('inbox'),{['r_'+o]:F.deleteField()});
+  await F.updateDoc(myRef('friends',o),{[CL.user.uid]:F.deleteField()}).catch(()=>{});frMsg('')})}
+function removeFriend(o,pending){frDo(async()=>{const F=CL.fb,me=CL.user.uid;await F.setDoc(myRef('friends'),{[o]:F.deleteField()},{merge:true});
+  if(pending)await F.updateDoc(myRef('inbox',o),{['r_'+me]:F.deleteField()}).catch(()=>{});
+  else await F.updateDoc(myRef('friends',o),{[me]:F.deleteField()}).catch(()=>{});FRD.ask='';frMsg('')})}
+/* invite: into the room you're in, or a new one */
+async function sendInvite(o){if(FRD.sent[o]==='…')return;FRD.sent[o]='…';renderFriendsNow();renderLobbyFriends();
+  try{if(!(NET.role&&!NET.inMatch&&NET.code)){if(NET.role)leaveRoom();openOnline();await createRoom();if(NET.role!=='host')throw new Error('room')}
+    const F=CL.fb;await F.setDoc(myRef('inbox',o),{['i_'+CL.user.uid]:{n:boardName(),room:String(NET.code),t:F.serverTimestamp()}},{merge:true});
+    FRD.sent[o]=NET.code;sfx('pick');presBeat(true)}
+  catch(e){delete FRD.sent[o];if(e&&e.code)onStatus('Couldn\'t send the invite. Try again.',true)}
+  renderFriendsNow();renderLobbyFriends()}
+function joinFriendRoom(code){if(NET.role)leaveRoom();openOnline();$('#code').value=code;$('#pname').value=PNAME;joinRoom()}
+
+/* inbox: checked every 20 s on the menus (not during a match) */
+let ibBusy=false;
+async function inboxPoll(){if(!CL.user||!CL.fb||document.hidden||ibBusy||G.state==='play'||G.state==='paused')return;ibBusy=true;
+  if(CL.nameTodo&&$('#tut').classList.contains('hide'))ensureName();
+  try{const s=await CL.fb.getDoc(myRef('inbox'));FRD.inbox=s.exists()?s.data():{};renderFrBadge();
+    for(const [k,v] of Object.entries(FRD.inbox)){const id=k+'|'+(v&&v.t?v.t.toMillis():0);if(FRD.seen.has(id))continue;
+      if(k.startsWith('i_')){if(!v||!v.t||Date.now()-v.t.toMillis()>10*60000||!/^[A-Z0-9]{4}$/.test(v.room||'')){markSeen(id);continue}
+        if(showInvite(k.slice(2),v)){markSeen(id);break}}
+      else if(k.startsWith('r_')){markSeen(id);toast({msg:String(v&&v.n||'Someone')+' wants to be friends',sub:'Open your profile, then Friends, to answer'})}}
+    if(pTab==='friends'&&!$('#prof').classList.contains('hide'))refreshFriends()}
+  catch(e){}ibBusy=false}
+setInterval(inboxPoll,20000);
+function showInvite(from,v){const box=$('#invite');if(!box.classList.contains('hide')||!$('#tut').classList.contains('hide'))return false;
+  if(NET.role&&NET.code===v.room)return true;
+  const p=FRD.pres[from];box.innerHTML=`<span class="ivtk">${tankImg(COLORS[1],p&&SKINS.some(k=>k.id===p.skin)?p.skin:'classic')}</span><span class="ivtx"><small>Game invite</small><b>${esc(String(v.n||'A friend').slice(0,16))} invites you to play online</b></span><span class="ivb"><button class="big" id="ivJoin">Join</button><button class="alt" id="ivNo">Not now</button></span>`;
+  box.classList.remove('hide');sfx('win');
+  const done=()=>{box.classList.add('hide');clearTimeout(box._t);CL.fb.updateDoc(myRef('inbox'),{['i_'+from]:CL.fb.deleteField()}).catch(()=>{})};
+  $('#ivJoin').onclick=()=>{audio();done();joinFriendRoom(v.room)};$('#ivNo').onclick=()=>{sfx('pick');done()};
+  clearTimeout(box._t);box._t=setTimeout(()=>box.classList.add('hide'),60000);return true}
+function renderFrBadge(){const n=reqIds().length,d=$('#frDot');if(d){d.textContent=n;d.classList.toggle('hide',!n)}
+  const p=$('#profDot');if(p){p.textContent=n;p.classList.toggle('hide',!n)}}
+
+/* ---- the Friends tab ---- */
+let frTimer=0;
+function refreshFriends(){loadFriends().then(renderFriendsNow,e=>{const el=$('#frList');if(!el||FRD.loaded)return;
+  el.innerHTML=e&&e.code==='permission-denied'?'<div class="bmsg"><b>Friends aren\'t ready yet</b><small>Whoever runs this copy of Tanky needs to publish the latest firestore.rules in the Firebase console (see the README).</small></div>'
+    :'<div class="bmsg"><b>Couldn\'t load your friends</b><small>Check your internet connection and try again.</small></div>'})}
+function stTxt(u){const p=FRD.pres[u],s=friendState(p);
+  return s==='off'?`<span class="fst off"><i></i>${seenText(p)}</span>`:s==='game'?'<span class="fst busy"><i></i>In a match</span>':s==='lobby'?'<span class="fst busy"><i></i>In an online room</span>':'<span class="fst on"><i></i>Online</span>'}
+function frRow(u,kind){const p=FRD.pres[u],nm=esc(frName(u)),pl=cosOk('plate',p&&p.plate),sk=p&&SKINS.some(k=>k.id===p.skin)?p.skin:'classic',s=friendState(p);
+  let btn='';
+  if(kind==='req')btn=`<button class="big" data-acc="${u}">Accept</button><button class="alt" data-dec="${u}">Decline</button>`;
+  else if(kind==='sent')btn=`<button class="alt" data-can="${u}">Cancel</button>`;
+  else if(FRD.ask===u)btn=`<button class="alt danger" data-rmok="${u}">Remove</button><button class="alt" data-rmno="1">Keep</button>`;
+  else{const sent=FRD.sent[u];
+    if(s==='lobby'&&p.room&&!(NET.role&&p.room===NET.code))btn+=`<button class="big" data-join="${esc(p.room)}">Join</button>`;
+    else if(s!=='off')btn+=sent==='…'?'<button class="alt" disabled>Sending…</button>':sent&&NET.role&&sent===NET.code?'<button class="alt" disabled>✓ Invited</button>':`<button class="big" data-inv="${u}">Invite</button>`;
+    btn+=`<button class="frx" data-rm="${u}" aria-label="Remove ${nm}">✕</button>`}
+  const sub=kind==='req'?'<span class="fst">Wants to be your friend</span>':kind==='sent'?'<span class="fst">Request sent</span>':FRD.ask===u?`<span class="fst">Remove ${nm} from your friends?</span>`:stTxt(u);
+  return`<div class="frow${kind==='f'&&s!=='off'?' live':''}" style="background:${bannerBg(p&&p.banner,true)}"><span class="btk">${tankImg(COLORS[0],sk)}</span><span class="bnm"><b${pl!=='basic'?` class="np" style="${plateCss(pl)}"`:''}>${nm}</b>${sub}</span><span class="frb">${btn}</span></div>`}
+function renderFriends(){const body=$('#pBody');clearInterval(frTimer);
+  if(!FBC){body.innerHTML=`<div class="bmsg">${CLOUDI}<b>Friends need online accounts</b><small>Whoever runs this copy of Tanky can switch them on for free (see the README).</small></div>`;return}
+  if(!CL.user){body.innerHTML=`<div class="bmsg">${CLOUDI}<b>Sign in to add friends</b><small>See when your friends are online and invite them to a game.</small><button class="big" id="frSign">Sign in</button></div>`;
+    $('#frSign').onclick=()=>{sfx('pick');openAcct('#prof')};return}
+  body.innerHTML=`<div class="frw"><form class="fadd" id="fAdd"><input id="fName" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Friend's player name" aria-label="Friend's player name"><button class="big" type="submit">Add friend</button></form>
+    <p class="status" id="fStatus" role="status"></p><div id="frList"><div class="bmsg"><b>Loading…</b></div></div></div>`;
+  $('#fAdd').addEventListener('submit',e=>{e.preventDefault();audio();addFriend($('#fName').value)});
+  frMsg(FRD.msg,FRD.err);
+  if(FRD.loaded)renderFriendsNow();refreshFriends();frTimer=setInterval(()=>{if(pTab==='friends'&&!$('#prof').classList.contains('hide'))refreshFriends();else clearInterval(frTimer)},20000)}
+function renderFriendsNow(){const el=$('#frList');if(!el||pTab!=='friends')return;if(!FRD.loaded)return;
+  const rq=reqIds(),fs=frIds('f').sort((a,b)=>(friendState(FRD.pres[a])==='off')-(friendState(FRD.pres[b])==='off')||frName(a).localeCompare(frName(b))),sent=frIds('p');
+  const on=fs.filter(u=>friendState(FRD.pres[u])!=='off').length;let h='';
+  if(rq.length)h+=`<h3 class="frh">Friend requests</h3>`+rq.map(u=>frRow(u,'req')).join('');
+  h+=`<h3 class="frh">Friends${fs.length?` <small>${on} online</small>`:''}</h3>`+(fs.length?fs.map(u=>frRow(u,'f')).join(''):'<p class="frnone">No friends yet. Ask a friend for their player name (it\'s on their home screen) and add them above.</p>');
+  if(sent.length)h+=`<h3 class="frh">Waiting for an answer</h3>`+sent.map(u=>frRow(u,'sent')).join('');
+  el.innerHTML=h;const pAch=$('#frDot');if(pAch)renderFrBadge();
+  el.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;audio();const d=b.dataset;
+    if(d.acc)frDo(async()=>{await acceptReq(d.acc);frMsg('You and '+frName(d.acc)+' are now friends!')});
+    else if(d.dec)declineReq(d.dec);else if(d.can)removeFriend(d.can,true);
+    else if(d.rm){sfx('pick');FRD.ask=d.rm;renderFriendsNow()}else if(d.rmno){sfx('pick');FRD.ask='';renderFriendsNow()}else if(d.rmok)removeFriend(d.rmok,false);
+    else if(d.inv)sendInvite(d.inv);else if(d.join){sfx('pick');joinFriendRoom(d.join)}}}
+/* friends panel in the online room */
+function renderLobbyFriends(){const box=$('#lobFr');if(!box)return;const show=!!(CL.user&&FBC);box.classList.toggle('hide',!show);if(!show)return;
+  const list=$('#lobFrList');if(!list||list.classList.contains('hide'))return;
+  const fs=frIds('f').filter(u=>friendState(FRD.pres[u])!=='off');
+  list.innerHTML=!FRD.loaded?'<p class="frnone">Loading…</p>':fs.length?fs.map(u=>{const p=FRD.pres[u],s=friendState(p),sent=FRD.sent[u];
+    return`<div class="lfr"><span class="bnm"><b>${esc(frName(u))}</b>${stTxt(u)}</span>${s==='lobby'&&p.room===NET.code?'<span class="ok">In this room</span>':sent&&sent===NET.code?'<span class="ok">✓ Invited</span>':sent==='…'?'<span class="ok">Sending…</span>':`<button class="alt" data-linv="${u}">Invite</button>`}</div>`}).join('')
+    :'<p class="frnone">None of your friends are online right now.</p>'}
+$('#lobFrBtn').addEventListener('click',()=>{audio();sfx('pick');const l=$('#lobFrList');l.classList.toggle('hide');$('#lobFrBtn').classList.toggle('open',!l.classList.contains('hide'));
+  if(!l.classList.contains('hide')){renderLobbyFriends();loadFriends().then(renderLobbyFriends,()=>{})}});
+$('#lobFrList').addEventListener('click',e=>{const b=e.target.closest('[data-linv]');if(b){audio();sendInvite(b.dataset.linv)}});
 
 /* ---------- boot ---------- */
 G.layout=Math.random()*MAPS.length|0;buildMap(G.layout);

@@ -2,7 +2,8 @@
    Paste your Metered credentials link between the quotes, for example:
    window.TANKY_RELAY='https://yourapp.metered.live/api/v1/turn/credentials?apiKey=abc123';
    Leave it empty to use PeerJS's free public relay. */
-window.TANKY_RELAY='{
+window.TANKY_RELAY=[
+   {
       urls: "stun:stun.relay.metered.ca:80",
     },
     {
@@ -24,4 +25,4 @@ window.TANKY_RELAY='{
       urls: "turns:standard.relay.metered.ca:443?transport=tcp",
       username: "b76c777ebee410f893ef7346",
       credential: "laAA2GQIw+QkMfOH",
-    }';
+    }];

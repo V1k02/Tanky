@@ -96,5 +96,12 @@ service cloud.firestore {
       allow update: if request.auth != null && (request.auth.uid == uid
         || inboxEntries(request.resource.data.diff(resource.data).affectedKeys(), request.resource.data, uid));
     }
+
+    // Developer flags, like { pirate: true } for the secret pirate set. Players can read only their own,
+    // and nobody can write them from the game: add or change them in the Firebase console.
+    match /devs/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
   }
 }

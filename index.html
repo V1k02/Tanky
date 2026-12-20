@@ -48,6 +48,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .chip small{font-size:13px;opacity:.8}
 .chip.rdy{box-shadow:inset 0 0 0 2px #7fe08f}
 button.chip.add{opacity:.75;transform:none;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 2px rgba(255,215,150,.25)}button.chip.add b{color:var(--gold)}
+.chip .rt{display:inline-block;margin-left:4px;padding:0 6px;border-radius:999px;font-size:11px;font-weight:800;vertical-align:1px;background:rgba(127,224,143,.22);color:#9ff0ad}.chip .rt.relay{background:rgba(120,190,255,.25);color:#bfe0ff}
 .chip small.bot{color:#bfe6ff;opacity:1;font-weight:800}.chip small.rdy{color:#7fe08f;opacity:1;font-weight:800}
 .big.waiting{background:rgba(255,255,255,.14);color:#e9d6b6;box-shadow:0 6px 0 rgba(0,0,0,.25)}
 .big{margin-top:18px;min-height:64px;padding:0 48px;border-radius:20px;background:var(--gold);color:#3a220c;
@@ -830,6 +831,7 @@ canvas.pv-s{width:60px;height:34px;border-radius:8px}
 
 
 <script src="firebase-config.js"></script>
+<script src="relay-config.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -2521,11 +2523,40 @@ function loadPeer(){
   const load=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)});
   return load('vendor/peerjs.min.js').catch(()=>load('https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js'));
 }
+/* Relay (TURN) servers carry the game when two devices can't reach each other directly (strict school, office or mobile networks).
+   relay-config.js sets window.TANKY_RELAY to a credentials URL (Metered) or to a list of ICE servers.
+   Without one, PeerJS's own public relay is used. ?relay=only forces every connection through the relay, for testing. */
+const STUN={urls:'stun:stun.l.google.com:19302'},PJ_TURN={urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'};
+const iceOk=l=>Array.isArray(l)?l.filter(x=>x&&[].concat(x.urls||x.url||[]).length&&[].concat(x.urls||x.url).every(u=>/^(stun|turns?):/.test(u))).map(x=>({urls:x.urls||x.url,username:x.username,credential:x.credential})).slice(0,6):[];
+let ICE=null;
+async function relayIce(){const R=window.TANKY_RELAY;
+  if(Array.isArray(R))return iceOk(R);
+  if(R&&typeof R==='object'&&R.iceServers)return iceOk(R.iceServers);
+  const url=typeof R==='string'?R.trim():R&&R.url;if(!url)return[];
+  try{const c=JSON.parse(sessionStorage.getItem('tanky-ice'));if(c&&c.u===url&&Date.now()-c.t<3*3600e3&&c.l.length)return c.l}catch(e){}
+  const ac=new AbortController(),to=setTimeout(()=>ac.abort(),5000);
+  try{const r=await fetch(url,{signal:ac.signal,cache:'no-store'});const j=await r.json();const l=iceOk(Array.isArray(j)?j:j&&j.iceServers);
+    if(l.length)try{sessionStorage.setItem('tanky-ice',JSON.stringify({u:url,t:Date.now(),l}))}catch(e){}
+    return l}
+  catch(e){return[]}finally{clearTimeout(to)}}
+async function prepIce(){const l=await relayIce();NET.relay=l.some(x=>[].concat(x.urls).some(u=>/^turns?:/.test(u)));
+  ICE={iceServers:[STUN,...(NET.relay?l.filter(x=>![].concat(x.urls).every(u=>/^stun:/.test(u))):[PJ_TURN])],sdpSemantics:'unified-plan'};
+  if(QS.get('relay')==='only')ICE.iceTransportPolicy='relay'}
 function peerOpts(){
   const o={debug:0},h=QS.get('peerhost');
   if(h)Object.assign(o,{host:h,port:+(QS.get('peerport')||443),path:QS.get('peerpath')||'/',secure:QS.get('peersecure')!=='0'});
+  if(ICE)o.config=ICE;
   return o;
 }
+/* which way a connection goes: straight between the devices, or through the relay */
+async function routeOf(conn){const pc=conn&&conn.peerConnection;if(!pc||!pc.getStats)return'';
+  try{const st=await pc.getStats();let pair=null;const by={};st.forEach(r=>{by[r.id]=r});
+    st.forEach(r=>{if(r.type==='transport'&&r.selectedCandidatePairId)pair=by[r.selectedCandidatePairId]});
+    if(!pair)st.forEach(r=>{if(r.type==='candidate-pair'&&r.state==='succeeded'&&(r.nominated||r.selected)&&!pair)pair=r});
+    if(!pair)return'';const l=by[pair.localCandidateId],r=by[pair.remoteCandidateId];
+    return l&&r?(l.candidateType==='relay'||r.candidateType==='relay'?'relay':'direct'):''}catch(e){return''}}
+function trackRoute(conn,set){const go=()=>routeOf(conn).then(r=>{if(r&&set(r)!==false&&NET.role&&!$('#lobby').classList.contains('hide'))renderLobby()});
+  setTimeout(go,600);setTimeout(go,3000)}
 function openPeer(id){return new Promise((res,rej)=>{
   let p;try{p=id?new Peer(id,peerOpts()):new Peer(peerOpts())}catch(e){rej(e);return}
   let done=false;const to=setTimeout(()=>{if(!done){done=true;p.destroy();rej({type:'timeout'})}},15000);
@@ -2534,6 +2565,7 @@ function openPeer(id){return new Promise((res,rej)=>{
 })}
 function netMsg(e){const t=e&&e.type;
   if(t==='peer-unavailable')return'No room with that code. Check the code and try again.';
+  if(t==='link')return'Found the room, but couldn\'t connect to it. A network may be blocking the link: try again, or switch to other Wi-Fi or mobile data.';
   if(t==='unavailable-id')return'Could not reserve a room code. Try again.';
   if(t==='browser-incompatible'||t==='webrtc')return'This browser cannot connect for online play.';
   if(['timeout','network','server-error','socket-error','socket-closed'].includes(t))
@@ -2557,7 +2589,7 @@ function openOnline(){showScreen('#online');onStatus(window.RTCPeerConnection?''
 async function createRoom(){
   if(netBusy)return;if(!await onlineNameOk())return;netBusy=true;const name=myName();onStatus('Creating a room…');
   try{
-    await loadPeer();let p=null;
+    await loadPeer();await prepIce();let p=null;
     for(let i=0;i<4&&!p;i++){const code=genCode();try{p=await openPeer(PREFIX+code);NET.code=code}catch(e){if(e.type!=='unavailable-id')throw e}}
     if(!p)throw{type:'unavailable-id'};
     Object.assign(NET,{peer:p,role:'host',me:0,inMatch:false,lobby:[{conn:null,name,skin:WAL.skin,look:myLook()}]});
@@ -2573,11 +2605,11 @@ async function joinRoom(){
   if(netBusy)return;if(!await onlineNameOk())return;netBusy=true;const name=myName();onStatus('Joining room '+code+'…');
   let p=null;
   try{
-    await loadPeer();p=await openPeer(null);
+    await loadPeer();await prepIce();p=await openPeer(null);
     const conn=p.connect(PREFIX+code,{reliable:true,serialization:'json'});
-    await new Promise((res,rej)=>{const to=setTimeout(()=>rej({type:'timeout'}),15000);
+    await new Promise((res,rej)=>{const to=setTimeout(()=>rej({type:'link'}),15000);
       conn.on('open',()=>{clearTimeout(to);res()});conn.on('error',e=>{clearTimeout(to);rej(e)});p.on('error',e=>{clearTimeout(to);rej(e)})});
-    Object.assign(NET,{peer:p,conn,role:'client',code,inMatch:false,lobby:[]});
+    Object.assign(NET,{peer:p,conn,role:'client',code,inMatch:false,lobby:[],route:''});trackRoute(conn,r=>{NET.route=r});
     conn.on('data',d=>{try{clientData(d)}catch(e){console.error(e)}});
     conn.on('close',()=>netLost('The host closed the room.'));
     conn.send({t:'hello',v:PROTO,name,skin:WAL.skin,look:myLook()});
@@ -2605,7 +2637,7 @@ function renderLobby(){
   $('#lobbyPlayers').innerHTML=[0,1,2,3].map(i=>{const e=NET.lobby[i],c=COLORS[i];
     if(e&&e.bot)return`<${ed?'button':'div'} class="chip rdy bot"${ed?` data-rm="${i}" aria-label="Remove bot ${esc(e.name)}"`:''}>${tankImg(c,e.skin)}<b style="color:${c.lt}">${esc(e.name)}</b><small class="bot">Bot · ${lv}</small><small>${ed?'tap to remove':'✓ Ready'}</small></${ed?'button':'div'}>`;
     const lk=lookOk(e&&e.look);
-    return e?`<div class="chip${e.ready?' rdy':''}" style="background:${bannerBg(lk.banner,true)}">${tankImg(c,e.skin)}<b${lk.plate!=='basic'?` class="np" style="${plateCss(lk.plate)}"`:` style="color:${c.lt}"`}>${esc(e.name||c.name)}</b><small>${[lk.lv?'Lv '+lk.lv:'',i===0?'host':'',i===NET.me?'you':''].filter(Boolean).join(' · ')||'&nbsp;'}</small><small class="${e.ready?'rdy':''}">${e.ready?'✓ Ready':'Not ready'}</small></div>`
+    return e?`<div class="chip${e.ready?' rdy':''}" style="background:${bannerBg(lk.banner,true)}">${tankImg(c,e.skin)}<b${lk.plate!=='basic'?` class="np" style="${plateCss(lk.plate)}"`:` style="color:${c.lt}"`}>${esc(e.name||c.name)}</b><small>${[lk.lv?'Lv '+lk.lv:'',i===0?'host':'',i===NET.me?'you':''].filter(Boolean).join(' · ')||'&nbsp;'}${routeTag(e,i)}</small><small class="${e.ready?'rdy':''}">${e.ready?'✓ Ready':'Not ready'}</small></div>`
       :ed&&i===NET.lobby.length?`<button class="chip add" data-add>${tankImg(c,'classic')}<b>+ Add bot</b><small>or wait for a friend</small></button>`
       :`<div class="chip off">${tankImg(c,'classic')}<b>Open</b><small>waiting…</small></div>`}).join('');
   for(const b of $('#bdiff').children)b.classList.toggle('on',b.dataset.v===NET.bdiff);
@@ -2617,8 +2649,11 @@ function renderLobby(){
   readyBtn($('#lobbyReady'));$('#lobbyStatus').textContent=readyText();
 }
 
+function routeTag(e,i){const r=NET.role==='host'?e.conn&&e.conn.route:i===0&&NET.route;
+  return r?` <span class="rt ${r}" title="${r==='relay'?'Connected through the relay server':'Connected directly'}">${r==='relay'?'relay':'direct'}</span>`:''}
 /* host side */
 function hostConn(conn){
+  const tr=()=>trackRoute(conn,r=>{conn.route=r});if(conn.open)tr();else conn.on('open',tr);
   conn.on('data',d=>{try{hostData(conn,d)}catch(e){console.error(e)}});
   conn.on('close',()=>hostDrop(conn));
   conn.on('error',()=>hostDrop(conn));

@@ -169,11 +169,24 @@ Settings are saved on the device and preview live on the board behind the panel.
 3. The room creator picks the mode, *First to* and the modifiers, and can tap an empty seat to **add a bot** (tap a bot to remove it; *Bot level* sets how good they are). If a friend joins a full room, they take a bot's seat. Every player then taps **I'm ready**; the battle starts 2 seconds after the last player is ready (tap **Cancel ready** to stop it). Changing a setting un-readies everyone so nobody is surprised.
 4. After a match everyone taps **Ready for rematch** to play again, or the room creator taps **Back to lobby** to change settings.
 
-How it works: devices connect directly to each other with WebRTC using [PeerJS](https://peerjs.com) (bundled in `vendor/`). The free PeerJS cloud server only introduces the devices; if a direct connection is impossible (some mobile or office networks), PeerJS's public relay is used. The room creator's device runs the game, so it should be the one with the steadiest connection, and it has to stay in the foreground: if that tab or app is put in the background, the match freezes for everyone.
+How it works: devices connect directly to each other with WebRTC using [PeerJS](https://peerjs.com) (bundled in `vendor/`). The free PeerJS cloud server only introduces the devices. If a direct connection is impossible (some school, office and mobile networks block it), the game goes through a **relay server** instead: your own free one once you set it up (below), otherwise PeerJS's public relay, which is often busy. In the lobby each player shows a small **direct** or **relay** tag, so you can see which way they are connected (the room creator sees everyone's; the others see their own link to the room creator). The room creator's device runs the game, so it should be the one with the steadiest connection, and it has to stay in the foreground: if that tab or app is put in the background, the match freezes for everyone.
 
 Online play does not work when the game is opened inside Claude (that sandbox blocks WebRTC); use the GitHub Pages address.
 
 Self-hosting the matchmaking server (optional): run [`peer`](https://github.com/peers/peerjs-server) somewhere and add `?peerhost=your.host&peerport=443&peerpath=/` to the game URL.
+
+## Relay server setup
+A relay (TURN) server passes the game's data along when two devices can't reach each other directly. Without one, players on strict networks see *"Found the room, but couldn't connect to it"*. Tanky works with [Metered's Open Relay](https://www.metered.ca/tools/openrelay/), a free relay (20 GB a month at the time of writing). A relayed player uses about 40 MB per hour of play, so the free allowance covers about 500 player-hours a month. Players who can connect directly don't use any of it.
+
+1. **Create a free account.** Open [metered.ca/tools/openrelay](https://www.metered.ca/tools/openrelay/) and sign up for the free plan. Don't add a payment card: that way going over the allowance can't cost money. If it asks for an app name, use something like `tanky`.
+2. **Copy the credentials link.** In the Metered dashboard, find the TURN server's **API key** and the example code that fetches credentials. You need the link inside it, which looks like `https://tanky.metered.live/api/v1/turn/credentials?apiKey=...` (with your app name and key).
+3. **Paste it into the game.** On GitHub, open `relay-config.js` in this repository, tap the pencil to edit it, and put the link between the quotes on the last line, so it reads `window.TANKY_RELAY='https://tanky.metered.live/api/v1/turn/credentials?apiKey=...';`. Keep the quotes and the semicolon. Tap **Commit changes**.
+4. **Try it.** Wait a minute for GitHub Pages to update. On one device open the game with `?relay=only` at the end of the address (for example `https://v1k02.github.io/Tanky/?relay=only`): this forces all its connections through the relay. Create a room there and join from a second device. The second player's tag in the lobby reads **relay**, and the game plays normally. Without `?relay=only`, players connect directly whenever they can and only use the relay when they need it.
+
+Notes:
+- The API key in the link can only be used to get relay access, and anyone who looks at the game's files can see it. The worst someone could do with it is use up your free monthly allowance. Then the game goes back to PeerJS's public relay until the next month.
+- If the link stops working or Metered is down, the game falls back to PeerJS's public relay, and direct connections keep working.
+- Any other TURN service works too: set `window.TANKY_RELAY` to a link that returns a list of ICE servers, or to the list itself, for example `[{urls:'turn:turn.example.com:3478',username:'me',credential:'secret'}]`.
 
 ## Hosting on GitHub Pages
 The repository is ready to serve as is (`.nojekyll` makes GitHub serve the files unchanged).

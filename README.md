@@ -29,9 +29,10 @@ Tap your name on the home screen to open your **profile**. It shows your banner,
 **Achievements** each have Bronze, Silver and Gold tiers, paying 25, 100 and 300 coins the moment you reach them, with an "Achievement unlocked" card at the top of the screen: Victor (win 5 / 50 / 250 matches), Veteran (finish matches), Destroyer (tanks destroyed), Trick shooter (ricochet kills), Untouchable (wins without being destroyed), Hot streak (wins in a row), Bot breaker (wins against Hard bots), Online ace, Team player, Wild card (wins with modifiers), King of the hill (hill time), Flag bearer, Gold digger (Rush coins), Power hungry (power-ups), Crate crusher, Rising star (level 5 / 15 / 30), Collector (cosmetics owned) and Tycoon (coins earned). Each card shows your progress to the next tier.
 
 ## Home screen
-The home screen has four pages. Swipe left or right to move between them, or tap the bar at the bottom: **Shop** (left), **Home** (the main menu), **Online** (friends and the leaderboard) and **Settings** (all the way right). On a keyboard, the left and right arrow keys also switch pages. A red number on **Online** means friend requests are waiting.
+The home screen has five pages. Swipe left or right to move between them, or tap the bar at the bottom: **Shop** (left), **Tanks**, **Home** (the main menu), **Online** (friends and the leaderboard) and **Settings** (all the way right). On a keyboard, the left and right arrow keys also switch pages. A red number on **Online** means friend requests are waiting.
 
 - **Shop** sells everything you don't own yet. Switch to **Garage** at the top of the page to see what you own and pick what to equip. Anything you buy shows "Bought!" in the Shop until you leave the page, and is in the Garage right away.
+- **Tanks** is where you pick, buy or unlock your tank type (see Tank types below).
 - **Online** shows your friends and this week's leaderboard side by side on an iPad, or as two tabs on a phone.
 
 The main menu has three big buttons, **Solo vs bots** (you against computer tanks), **Local battle** (everyone around one iPad) and **Online battle** (each player on their own device), plus **Challenges**. Your name and tank are in the top-left corner, your coin balance is in the top-right corner, and tanks roam the arena behind the menu while gentle music plays.
@@ -140,7 +141,7 @@ Tanky also plays with the device held upright. The arena turns a quarter turn so
 - Finish **challenges** for more coins (below). Local battles don't pay coins.
 - Level up for more coins: every level pays them (see Profile, levels and achievements above), and so does every achievement tier.
 - Buy items in the **Shop** page and equip them in the **Garage** (the switch at the top of the same page). Both have six tabs. Each item either costs coins or unlocks at a level (shown with a lock); shells, trails, explosions and nameplates play live previews.
-  - **Skins:** Polka (100), Racer (120), Camo (150), General (180), Tiger (220), Shark (260), Hot Rod (320), Stealth (400), Chrome (500) and Royal (750), plus Neon (level 8), Lava (level 16), Galaxy (level 24) and Gold Plated (level 35). Preview each one in any team colour.
+  - **Skins:** Polka (200), Racer (250), Camo (350), General (450), Tiger (600), Shark (750), Hot Rod (950), Stealth (1,200), Chrome (1,600) and Royal (2,200), plus Neon (level 8), Lava (level 16), Galaxy (level 24) and Gold Plated (level 35). Preview each one in any team colour.
   - **Shells** change what you fire: Bullet (100), Cannonball (150), Star (250), Plasma (350), Rubber duck (500), Rocket (level 7) and Gem (level 21). Every shell keeps a glow in your team colour.
   - **Shell trails** behind every shell you fire: Smoke (150), Sparkle (250), Bubbles (300), Pixel (400), Rainbow (600), Fire (level 6), Hearts (level 12), Zap (level 20) and Stardust (level 30).
   - **Explosions** when one of your shells destroys a tank: Party (300), Pixel (350), Toxic (450), Fireworks (800), Frost (level 10), Starburst (level 18), Ka-boom! (level 26) and Black hole (level 40).
@@ -151,11 +152,25 @@ Tanky also plays with the device held upright. The arena turns a quarter turn so
 - Skins keep the team colour on the turret, so players stay easy to tell apart.
 - Coins, cosmetics, XP, stats and achievements are saved on the device, in the browser's storage. Clearing the browser's site data resets them.
 
+## Tank types
+Four tank types drive and shoot differently. Every skin fits every type, and each type has its own shape, so everyone can tell them apart in battle.
+
+| Type | How to get it | Health | Shells | Pros | Cons |
+|---|---|---|---|---|---|
+| **Standard** | Free | 3 | 5 | Balanced speed, health and firepower | No special strength |
+| **Scout** | 600 coins, or free at level 5 | 2 | 4 | About 30% faster, turns quickly, small target, quick reload (1.4 s) | Little health, fewer shells |
+| **Heavy** | 900 coins, or free at level 10 | 5 | 4 | Most health, shoves other tanks aside, shrugs off knockback | About 30% slower, turns slowly, big target, slower shells, 2.3 s reload |
+| **Sniper** | 1,200 coins, or free at level 15 | 2 | 3 | Shells about 60% faster that hit for 2 damage, longer aim line | Little health, fires slowly, 2.6 s reload |
+
+- **How to spot them:** the Scout is small with a pointed nose plate and a rear spoiler. The Heavy is big, with riveted armour over its tracks, a square turret and a thick gun with a muzzle brake. The Sniper has a very long gun and a scope on its turret. The pirate ship changes size and cannon the same way. Heavy shells look bigger and Sniper shells smaller.
+- **Picking one:** the **Tanks** page shows each type's stats, pros and cons. Your chosen type is used in solo and online battles and is saved with your account. In a **local battle**, tap the tank type under each seat's tank to pick its type from the ones you own.
+- Bots pick a random tank type. The health and shell counts above each tank match its type, and the **One Hit** modifier still gives every tank 1 health.
+
 ## Play
 - Lay the iPad flat in landscape. With 2 players, sit at the left and right ends; 3–4 players also take the bottom and top edges.
 - Drag on your round pad to drive. Tanks have momentum: they accelerate, brake and drift. Pull the stick backwards to reverse.
 - Drag the fire button to aim the turret separately (a dotted line shows the ricochet path), let go to shoot. A tap fires straight ahead.
-- 5 shells per load. When the gun is empty it must reload (about 2 s); a partly used gun slowly tops up while you hold fire.
+- 5 shells per load (3 to 5 depending on the tank type). When the gun is empty it must reload (about 2 s); a partly used gun slowly tops up while you hold fire.
 - Shells ricochet off walls twice and bounce off each other, and can hit you on the rebound.
 - Surfaces: ice is slippery, mud is slow and grippy, water stops tanks but shells fly over it.
 - 12 arenas: Dunes, Courtyard, Fortress, Maze, Ruins, Frozen Lake, Mud Flats, Oasis, Ice Rink, Swamp, Glacier, Crossfire.

@@ -24,9 +24,9 @@ Tap your name on the home screen to open your **profile**. It shows your banner,
 
 **XP.** Every finished solo or online match (practice battles too) gives XP: 40 for playing, 60 for winning, 10 per round won and 8 per tank destroyed, plus the mode (hill time, flags or Rush coins). Normal bots give ×1.25, Hard bots ×1.5 and online matches against other people ×1.25. Your first win of each day adds a 100 XP bonus. Local battles don't give XP, because the game can't tell which player is you.
 
-**Levels** go up to 50, each needing a little more XP than the last. Every level pays coins (35 at level 2, then 5 more each level), and many unlock a cosmetic: the Level rewards tab lists them all and shows what's next.
+**Levels** go up to 50, each needing a little more XP than the last. Every level pays coins (14 at level 2, then 2 more each level, up to 110 at level 50), and many unlock a cosmetic: the Level rewards tab lists them all and shows what's next.
 
-**Achievements** each have Bronze, Silver and Gold tiers, paying 25, 100 and 300 coins the moment you reach them, with an "Achievement unlocked" card at the top of the screen: Victor (win 5 / 50 / 250 matches), Veteran (finish matches), Destroyer (tanks destroyed), Trick shooter (ricochet kills), Untouchable (wins without being destroyed), Hot streak (wins in a row), Bot breaker (wins against Hard bots), Online ace, Team player, Wild card (wins with modifiers), King of the hill (hill time), Flag bearer, Gold digger (Rush coins), Power hungry (power-ups), Crate crusher, Rising star (level 5 / 15 / 30), Collector (cosmetics owned) and Tycoon (coins earned). Each card shows your progress to the next tier.
+**Achievements** each have Bronze, Silver and Gold tiers, paying 10, 40 and 120 coins the moment you reach them, with an "Achievement unlocked" card at the top of the screen: Victor (win 5 / 50 / 250 matches), Veteran (finish matches), Destroyer (tanks destroyed), Trick shooter (ricochet kills), Untouchable (wins without being destroyed), Hot streak (wins in a row), Bot breaker (wins against Hard bots), Online ace, Team player, Wild card (wins with modifiers), King of the hill (hill time), Flag bearer, Gold digger (Rush coins), Power hungry (power-ups), Crate crusher, Rising star (level 5 / 15 / 30), Collector (cosmetics owned) and Tycoon (coins earned). Each card shows your progress to the next tier.
 
 ## Home screen
 The home screen has five pages. Swipe left or right to move between them, or tap the bar at the bottom: **Shop** (left), **Tanks**, **Home** (the main menu), **Online** (friends and the leaderboard) and **Settings** (all the way right). On a keyboard, the left and right arrow keys also switch pages. A red number on **Online** means friend requests are waiting.
@@ -116,7 +116,9 @@ To take the set away, change `pirate` to **false** or delete the document: the i
 **Testing locally (for developers).** With Java and Node installed, run `npx firebase-tools@13 emulators:start --only auth,firestore --project demo-tanky` in the repository and serve the folder on `localhost` (for example `python3 -m http.server 8765`). Then open `http://localhost:8765/?emu=1`: the game uses the local emulators instead of your real project.
 
 ## Daily and weekly challenges
-Tap **Challenges** on the home screen. There are 3 daily challenges (new every midnight) and 3 weekly ones (new every Monday), such as "Destroy 8 tanks", "Hold the hill for 30 seconds", "Capture 2 flags", "Collect 25 coins in Coin Rush" or "Win 3 matches against Hard bots". Progress comes from solo and online battles. When one is done you'll see "Challenge complete!" in the game, a red badge appears on the Challenges button, and you tap **Claim** to collect its coins (30–50 for daily, 150–300 for weekly).
+Tap **Challenges** on the home screen. There are 3 daily challenges (new every midnight) and 3 weekly ones (new every Monday), such as "Destroy 8 tanks", "Hold the hill for 30 seconds", "Capture 2 flags", "Collect 25 coins in Coin Rush" or "Win 3 matches against Hard bots". Progress comes from solo and online battles. When one is done you'll see "Challenge complete!" in the game, a red badge appears on the Challenges button, and you tap **Claim** to collect its coins (15–25 for daily, 75–150 for weekly).
+
+Don't like a challenge? Tap **Swap** next to it to trade it for a different one from the pool; the new one starts from zero. A daily swap costs 15 coins and a weekly one 60, and each swap costs twice the one before until the list resets (15, 30, 60… for daily). Finished and claimed challenges can't be swapped.
 
 ## Settings
 **Settings** (the last page of the home screen, or the pause menu during a match) has volume sliders for **Menu music**, **Battle music** and **Sound effects**, and opens the **Controls layout**. Menu music is a light loop on the home and setup screens. Battle music is a driving D-minor track (132 bpm) that plays during matches. It builds up from drums and bass to chord stabs and two lead riffs, gets quieter while the game is paused, and fades out when the match ends. Both are generated live by the browser, so there are no audio files to download. Everything is saved on the device.
@@ -132,21 +134,21 @@ Tanky also plays with the device held upright. The arena turns a quarter turn so
 
   | Bots | Easy | Normal | Hard |
   |---|---|---|---|
-  | 1 | 10 | 25 | 50 |
-  | 2 | 15 | 35 | 70 |
-  | 3 | 20 | 45 | 90 |
+  | 1 | 5 | 12 | 25 |
+  | 2 | 8 | 18 | 35 |
+  | 3 | 10 | 24 | 45 |
 
   (Teams 2v2 pays the 2-bot amount, since you have a teammate.)
-- Win an **online** match to earn 50 coins for beating one other person, plus 25 for each extra person (75 with 3 people, 100 with 4). In Teams, both winners get paid. A room with only you and bots pays like solo.
+- Win an **online** match to earn 30 coins for beating one other person, plus 15 for each extra person (45 with 3 people, 60 with 4). In Teams, both winners get paid. A room with only you and bots pays like solo.
 - Finish **challenges** for more coins (below). Local battles don't pay coins.
 - Level up for more coins: every level pays them (see Profile, levels and achievements above), and so does every achievement tier.
-- Buy items in the **Shop** page and equip them in the **Garage** (the switch at the top of the same page). Both have six tabs. Each item either costs coins or unlocks at a level (shown with a lock); shells, trails, explosions and nameplates play live previews.
-  - **Skins:** Polka (200), Racer (250), Camo (350), General (450), Tiger (600), Shark (750), Hot Rod (950), Stealth (1,200), Chrome (1,600) and Royal (2,200), plus Neon (level 8), Lava (level 16), Galaxy (level 24) and Gold Plated (level 35). Preview each one in any team colour.
-  - **Shells** change what you fire: Bullet (100), Cannonball (150), Star (250), Plasma (350), Rubber duck (500), Rocket (level 7) and Gem (level 21). Every shell keeps a glow in your team colour.
-  - **Shell trails** behind every shell you fire: Smoke (150), Sparkle (250), Bubbles (300), Pixel (400), Rainbow (600), Fire (level 6), Hearts (level 12), Zap (level 20) and Stardust (level 30).
-  - **Explosions** when one of your shells destroys a tank: Party (300), Pixel (350), Toxic (450), Fireworks (800), Frost (level 10), Starburst (level 18), Ka-boom! (level 26) and Black hole (level 40).
-  - **Nameplates** for your name on the scoreboard, the results screen and in online rooms: Sand (100), Mint (150), Ocean (200), Berry (250), Midnight (350), Gold (level 15), Ruby (level 22), Diamond (level 32) and an animated Rainbow (level 42).
-  - **Banners** behind your profile card, home-screen name and online room card: Dunes (200), Camo (250), Deep sea (300), Lava (500), Sunset (level 4), Finish line (level 14), Starry night (level 20), Aurora (level 28), Royal (level 38) and Champion (level 50).
+- Buy items in the **Shop** page and equip them in the **Garage** (the switch at the top of the same page). Both have six tabs. Each item either costs coins or unlocks at a level (shown with a lock); shells, trails, explosions and nameplates play live previews. Prices go up with how fancy an item is, and each tab ends with an **Elite** item (purple card): the most expensive things in the game.
+  - **Skins:** Polka (400), Racer (500), Camo (700), General (900), Tiger (1,200), Shark (1,500), Hot Rod (1,900), Stealth (2,400), Chrome (3,200) and Royal (4,500); Elite **Circuit** (6,000, gold circuit traces on a green board), **Marble** (9,000, white marble with gold veins and trim) and **Hologram** (14,000, a shimmering rainbow hull that shifts colour as it drives); plus Neon (level 8), Lava (level 16), Galaxy (level 24) and Gold Plated (level 35). Preview each one in any team colour.
+  - **Shells** change what you fire: Bullet (200), Cannonball (300), Star (500), Plasma (700), Rubber duck (1,000), Elite **Comet** (3,500, a blue fireball with a long tail), Rocket (level 7) and Gem (level 21). Every shell keeps a glow in your team colour.
+  - **Shell trails** behind every shell you fire: Smoke (300), Sparkle (500), Bubbles (600), Pixel (800), Rainbow (1,200), Elite **Galaxy** (4,500, purple, pink and blue star clouds), Fire (level 6), Hearts (level 12), Zap (level 20) and Stardust (level 30).
+  - **Explosions** when one of your shells destroys a tank: Party (600), Pixel (700), Toxic (900), Fireworks (1,600), Elite **Supernova** (6,000, a white flash, three shock rings and a rainbow of sparks), Frost (level 10), Starburst (level 18), Ka-boom! (level 26) and Black hole (level 40).
+  - **Nameplates** for your name on the scoreboard, the results screen and in online rooms: Sand (200), Mint (300), Ocean (400), Berry (500), Midnight (700), Elite **Obsidian** (3,000, black glass with glowing gold cracks), Gold (level 15), Ruby (level 22), Diamond (level 32) and an animated Rainbow (level 42).
+  - **Banners** behind your profile card, home-screen name and online room card: Dunes (400), Camo (500), Deep sea (600), Lava (1,000), Elite **Nebula** (4,000, a starry purple and blue space cloud), Sunset (level 4), Finish line (level 14), Starry night (level 20), Aurora (level 28), Royal (level 38) and Champion (level 50).
 - **Champion** items (Phoenix, Glacier, Thunder and Dragon) are in every tab. They are prizes for winning the weekly leaderboard; the Garage says which one is this week's prize and when the others come back.
 - Your equipped skin, trail, explosion, nameplate and banner are what everyone sees in solo and online matches. Local battles use the classic look except for skins. In a local battle, tap a tank on the setup screen to pick its skin from the ones you own.
 - Skins keep the team colour on the turret, so players stay easy to tell apart.
@@ -158,18 +160,18 @@ Four tank types drive and shoot differently. Every skin fits every type, and eac
 | Type | How to get it | Health | Shells | Pros | Cons |
 |---|---|---|---|---|---|
 | **Standard** | Free | 3 | 5 | Balanced speed, health and firepower | No special strength |
-| **Scout** | 600 coins, or free at level 5 | 2 | 4 | About 30% faster, turns quickly, small target, quick reload (1.4 s) | Little health, fewer shells |
-| **Heavy** | 900 coins, or free at level 10 | 5 | 4 | Most health, shoves other tanks aside, shrugs off knockback | About 30% slower, turns slowly, big target, slower shells, 2.3 s reload |
-| **Sniper** | 1,200 coins, or free at level 15 | 2 | 3 | Shells about 60% faster that hit for 2 damage, longer aim line | Little health, fires slowly, 2.6 s reload |
+| **Scout** | 1,500 coins, or free at level 5 | 2 | 4 | About 30% faster, turns quickly, small target, quick reload (1.4 s) | Little health, fewer shells |
+| **Heavy** | 2,500 coins, or free at level 10 | 5 | 4 | Most health, shoves other tanks aside, shrugs off knockback | About 30% slower, turns slowly, big target, slower shells, 2.3 s reload |
+| **Sniper** | 3,500 coins, or free at level 15 | 2 | 3 | Shells about 60% faster that hit for 2 damage, longer aim line | Little health, fires slowly, 2.6 s reload |
 
 - **How to spot them:** the Scout is small with a pointed nose plate and a rear spoiler. The Heavy is big, with riveted armour over its tracks, a square turret and a thick gun with a muzzle brake. The Sniper has a very long gun and a scope on its turret. The pirate ship changes size and cannon the same way. Heavy shells look bigger and Sniper shells smaller.
 - **Picking one:** the **Tanks** page shows the four tanks side by side at the top. Tap one to see its stats, pros and cons, and its mastery underneath, with a button to drive it or buy it. Your chosen type is used in solo and online battles and is saved with your account. In a **local battle**, tap the tank type under each seat's tank to pick its type from the ones you own.
-- **Mastery:** each tank type has its own mastery, from level 0 to 10. Every solo or online match you win with a tank gives it 50 mastery points, plus 1 point for each coin the win pays (a Normal 1-bot win: 50 + 25 = 75 points; a 4-player online win: 50 + 100 = 150 points).
+- **Mastery:** each tank type has its own mastery, from level 0 to 10. Every solo or online match you win with a tank gives it 50 mastery points, plus 1 point for each coin the win pays (a Normal 1-bot win: 50 + 12 = 62 points; a 4-player online win: 50 + 60 = 110 points).
 
   | Mastery level | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
   |---|---|---|---|---|---|---|---|---|---|---|
   | Total points | 100 | 250 | 450 | 700 | 1,000 | 1,400 | 1,900 | 2,500 | 3,200 | 4,000 |
-  | Coins paid | 25 | 50 | 75 | 100 | 125 | 150 | 175 | 200 | 225 | 250 |
+  | Coins paid | 10 | 20 | 30 | 40 | 50 | 60 | 70 | 80 | 90 | 100 |
 
   Each new level pays its coins and shows a card at the top of the screen. The badge is Bronze for levels 1–3, Silver for 4–6, Gold for 7–9 and Master at 10. The results screen shows what a win added. Other players see your mastery badge on your tank in online rooms and next to your name on the results screen. Mastery is saved with your account and adds up across devices. Local battles don't count.
 - Bots pick a random tank type. The health and shell counts above each tank match its type, and the **One Hit** modifier still gives every tank 1 health.

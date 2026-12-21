@@ -26,6 +26,35 @@ canvas{position:absolute;inset:0;display:block;touch-action:none}
 .screen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;
   background:radial-gradient(ellipse at center,rgba(42,28,18,.35),rgba(42,28,18,.8))}
 .hide{display:none!important}
+/* home pages: Shop/Garage, Home, Online, Settings side by side; the track slides */
+#hub{position:absolute;inset:0;overflow:hidden}
+#hubTrack{position:absolute;top:0;bottom:0;left:0;width:400%;display:flex;transform:translateX(-25%);transition:transform .36s cubic-bezier(.22,.9,.3,1);will-change:transform}
+#hubTrack>.screen{position:relative;inset:auto;flex:0 0 25%;height:100%;padding-bottom:calc(88px + env(safe-area-inset-bottom));touch-action:pan-y}
+#hubTrack .back{display:none}#hubTrack #garage.fromp .back{display:inline-flex}
+#hubnav{position:absolute;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4;display:flex;gap:4px;padding:6px;border-radius:26px;
+  background:rgba(32,20,10,.88);box-shadow:0 12px 32px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,215,150,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#hubnav button{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;width:86px;padding:7px 0 6px;border-radius:20px;background:none;color:#e9d6b4;font-family:Nunito,system-ui;font-size:12.5px;font-weight:800;transition:background .2s,color .2s}
+#hubnav button svg{width:25px;height:25px;transition:transform .2s}
+#hubnav button.on{background:linear-gradient(#ffdd6e,#f0a92a);color:#4a2a08;box-shadow:0 3px 0 #a76a12}
+#hubnav button.on svg{transform:translateY(-1px) scale(1.06)}
+#hubnav .dot{position:absolute;top:3px;right:20px;display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#e8484a;color:#fff;font-style:normal;font-size:11px}
+@media (max-width:420px){#hubnav button{width:74px}}
+#hubTrack>#home{overflow-y:auto;justify-content:safe center}
+@media (max-height:500px){#hubnav{bottom:calc(6px + env(safe-area-inset-bottom));padding:4px;border-radius:22px}#hubnav button{width:62px;padding:6px 0}#hubnav span{display:none}#hubnav .dot{right:10px}
+  #hubTrack>.screen{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+  #hubTrack>#home{padding-top:8px}#home .logo{font-size:54px}#home .logo svg{width:44px;height:34px}#home .tag{display:none}#home .modes{margin:8px 0 10px;gap:14px}
+  #home .mode{padding:10px 14px 12px;border-radius:22px}#home .mode svg{width:84px;height:54px;margin-bottom:4px}#home .mode b{font-size:26px}#home .mode small{font-size:13px}#home .mode .badge{top:10px;right:10px}#home .mode .badge svg{width:16px;height:16px;margin:0}
+  #home .homebar button{min-height:42px}}
+.seg.gmode{width:max-content;margin:12px auto 2px}.seg.txt.gmode button{min-width:118px}
+.gempty{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 10px}.gempty b{font-family:"Lilita One",system-ui;font-size:24px;font-weight:400}.gempty small{opacity:.8}.gempty button{margin-top:6px}
+.skin.new small{color:#7fe08f;opacity:1;font-weight:800}
+.card.scard{width:min(1080px,100%)}.stabs .dot{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:4px;padding:0 5px;border-radius:10px;background:#e8484a;color:#fff;font:800 12px Nunito,system-ui;vertical-align:2px}.shead h2{font-size:46px}
+.seg.stabs{display:none;width:max-content;margin:10px auto 4px}.seg.txt.stabs button{min-width:132px}
+.scols{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:10px;text-align:left}
+.spanel{min-width:0;padding:14px 14px 12px;border-radius:20px;background:rgba(0,0,0,.16)}.spanel .sub,.spanel .btime{text-align:center}.spanel .btabs{display:flex;width:max-content}
+.sth{font-family:"Lilita One",system-ui;font-weight:400;font-size:26px;text-align:center;margin:0 0 6px}
+@media (max-width:899px){.seg.stabs{display:flex}.scols{display:block}.sth{display:none}.spanel{padding:6px 0 0;background:none}
+  .scard[data-s="fr"] .sbd,.scard[data-s="bd"] .sfr{display:none}}
 .card{touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--card);border-radius:28px;padding:28px 36px 26px;width:min(640px,100%);
   box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,215,150,.12);
   -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);max-height:100%;overflow:auto;text-align:center}
@@ -598,7 +627,22 @@ canvas.pv-s{width:60px;height:34px;border-radius:8px}
 
 <button id="pause" class="hide" aria-label="Pause"><i></i><i></i></button>
 
-<div id="home" class="screen">
+
+
+<div id="hub">
+<div id="hubTrack">
+<div id="garage" class="screen hpage">
+  <div class="card">
+    <div class="ghead"><button id="garageBack" class="back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button><h2 id="gTitle">Shop</h2><div class="gwal"><span class="glv" id="gLv">Level 1</span><div class="wallet inline"><span class="ci"></span><span class="coins">0</span></div></div></div>
+    <div class="seg txt gmode" id="gmode"><button data-m="shop" class="on">Shop</button><button data-m="garage">Garage</button></div>
+    <div class="seg txt gtabs" id="gtabs" role="tablist"></div>
+    <div class="gsub"><p id="gNote"></p>
+      <div class="swatches" id="swatches"></div></div>
+    <div class="skins" id="skins"></div>
+  </div>
+</div>
+
+<div id="home" class="screen hpage">
   <button id="profile" class="profile" aria-label="Open your profile"><span class="pav" id="profTank"></span><em class="dot pdot hide" id="profDot"></em><span class="plvb" id="profLvB">1</span><span class="pn"><small id="profLv">Level 1</small><b id="profName">Player</b><span class="pxb"><i id="profBar"></i></span></span><svg class="pen" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <div class="wallet" title="Coins"><span class="ci"></span><span class="coins">0</span></div>
   <div class="hero">
@@ -618,15 +662,37 @@ canvas.pv-s{width:60px;height:34px;border-radius:8px}
   </div>
 </div>
 
-<div id="garage" class="screen hide">
-  <div class="card">
-    <div class="ghead"><button id="garageBack" class="back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button><h2>Garage</h2><div class="gwal"><span class="glv" id="gLv">Level 1</span><div class="wallet inline"><span class="ci"></span><span class="coins">0</span></div></div></div>
-    <div class="seg txt gtabs" id="gtabs" role="tablist"></div>
-    <div class="gsub"><p id="gNote"></p>
-      <div class="swatches" id="swatches"></div></div>
-    <div class="skins" id="skins"></div>
+<div id="social" class="screen hpage">
+  <div class="card scard" data-s="fr">
+    <div class="shead"><h2>Online</h2></div>
+    <div class="seg txt stabs" id="sTabs" role="tablist"><button data-s="fr" class="on" role="tab">Friends <em class="dot hide" id="frDot"></em></button><button data-s="bd" role="tab">Leaderboard</button></div>
+    <div class="scols">
+      <section class="spanel sfr" aria-label="Friends"><h3 class="sth">Friends</h3><div id="sFr"></div></section>
+      <section class="spanel sbd" aria-label="Leaderboard"><h3 class="sth">Leaderboard</h3>
+        <p class="sub">Most wins this week. Online wins and solo wins on Normal or Hard count.</p>
+        <div class="seg txt btabs" id="bTabs"><button data-w="0" class="on">This week</button><button data-w="1">Last week</button></div>
+        <p class="btime" id="bTime"></p>
+        <div id="bPrize"></div>
+        <div class="blist" id="bList"></div>
+        <div class="bme" id="bMe"></div>
+      </section>
+    </div>
   </div>
 </div>
+<div id="settings" class="screen hpage">
+  <div class="card">
+    <div class="mhead"><button id="setDone" class="back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button><h2>Settings</h2><i></i></div>
+    <div class="vol"><label for="volMusic">Menu music</label><input type="range" id="volMusic" min="0" max="100" step="5"><output id="volMusicV"></output></div>
+    <div class="vol"><label for="volBattle">Battle music</label><input type="range" id="volBattle" min="0" max="100" step="5"><output id="volBattleV"></output></div>
+    <div class="vol"><label for="volSfx">Sound effects</label><input type="range" id="volSfx" min="0" max="100" step="5"><output id="volSfxV"></output></div>
+    <p class="note">Menu music plays on the home and setup screens, battle music during matches.</p>
+    <div class="btns"><button id="setControls" class="alt">Controls layout</button><button id="setTut" class="alt">How to play</button></div>
+  </div>
+</div>
+
+</div>
+</div>
+<nav id="hubnav" aria-label="Pages"><button data-p="0" aria-label="Shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z" fill="currentColor"/><path d="M8.5 9V6.5a3.5 3.5 0 0 1 7 0V9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Shop</span></button><button data-p="1" class="on" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.8 11.6L12 4l9.2 7.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10.6V20h5v-5.4h3V20h5v-9.4L12 5.2z" fill="currentColor"/></svg><span>Home</span></button><button data-p="2" aria-label="Online: friends and leaderboard"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="8" cy="7" r="3.4"/><circle cx="16.5" cy="7.5" r="3"/><path d="M1.5 20c0-4.5 3-7 6.5-7s6.5 2.5 6.5 7z"/><path d="M15.5 20c0-2.2-.6-4.2-1.8-5.6 4.3-1.4 8.8.6 8.8 5.6z"/></g></svg><span>Online</span><em class="dot hide" id="navDot"></em></button><button data-p="3" aria-label="Settings"><svg viewBox="0 0 26 26" aria-hidden="true"><g transform="translate(13 13)" fill="currentColor"><rect x="-2.6" y="-11.5" width="5.2" height="23" rx="1.6"/><rect x="-2.6" y="-11.5" width="5.2" height="23" rx="1.6" transform="rotate(45)"/><rect x="-2.6" y="-11.5" width="5.2" height="23" rx="1.6" transform="rotate(90)"/><rect x="-2.6" y="-11.5" width="5.2" height="23" rx="1.6" transform="rotate(135)"/><circle r="8.2"/></g><circle cx="13" cy="13" r="3.4" fill="#2b1c10"/></svg><span>Settings</span></button></nav>
 
 <div id="prof" class="screen hide">
   <div class="card pcard" role="dialog" aria-labelledby="pName">
@@ -635,7 +701,7 @@ canvas.pv-s{width:60px;height:34px;border-radius:8px}
         <div class="pbadges"><span class="pchamp hide" id="pChamp"></span><span class="pchamp pdev hide" id="pDev"></span></div><div class="plv"><span class="lvb" id="pLv">1</span><div class="pxp"><div class="xpbar"><i id="pBar"></i></div><small id="pXp"></small></div></div></div></div>
     <div class="pacct hide" id="pAcct"></div>
     <div class="pstats" id="pStats"></div>
-    <div class="seg txt ptabs" id="pTabs" role="tablist"><button data-t="ach" class="on" role="tab">Achievements <small id="pAchN"></small></button><button data-t="road" role="tab">Level rewards</button><button data-t="friends" role="tab">Friends <em class="dot hide" id="frDot"></em></button></div>
+    <div class="seg txt ptabs" id="pTabs" role="tablist"><button data-t="ach" class="on" role="tab">Achievements <small id="pAchN"></small></button><button data-t="road" role="tab">Level rewards</button></div>
     <div class="pbody" id="pBody"></div>
     <div class="pbtns"><button id="pGarage" class="alt">Customize in Garage</button></div>
   </div>
@@ -668,28 +734,7 @@ canvas.pv-s{width:60px;height:34px;border-radius:8px}
   </div>
 </div>
 
-<div id="board" class="screen hide">
-  <div class="card bcard">
-    <div class="mhead"><button id="boardBack" class="back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button><h2>Leaderboard</h2><i></i></div>
-    <p class="sub">Most wins this week. Online wins and solo wins on Normal or Hard count.</p>
-    <div class="seg txt btabs" id="bTabs"><button data-w="0" class="on">This week</button><button data-w="1">Last week</button></div>
-    <p class="btime" id="bTime"></p>
-    <div id="bPrize"></div>
-    <div class="blist" id="bList"></div>
-    <div class="bme" id="bMe"></div>
-  </div>
-</div>
 
-<div id="settings" class="screen hide">
-  <div class="card">
-    <div class="mhead"><button id="setDone" class="back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button><h2>Settings</h2><i></i></div>
-    <div class="vol"><label for="volMusic">Menu music</label><input type="range" id="volMusic" min="0" max="100" step="5"><output id="volMusicV"></output></div>
-    <div class="vol"><label for="volBattle">Battle music</label><input type="range" id="volBattle" min="0" max="100" step="5"><output id="volBattleV"></output></div>
-    <div class="vol"><label for="volSfx">Sound effects</label><input type="range" id="volSfx" min="0" max="100" step="5"><output id="volSfxV"></output></div>
-    <p class="note">Menu music plays on the home and setup screens, battle music during matches.</p>
-    <div class="btns"><button id="setControls" class="alt">Controls layout</button><button id="setTut" class="alt">How to play</button></div>
-  </div>
-</div>
 
 <div id="solo" class="screen hide">
   <div class="card">
@@ -1302,7 +1347,7 @@ function startMatch(){
   else{G.target=LOCALT;G.diff=null;if(TM(G.mode))G.n=4;makePlayers(G.n)}
   G.round=0;G.overT=0;G.mt=0;
   touches.clear();
-  $('#menu').classList.add('hide');$('#solo').classList.add('hide');$('#home').classList.add('hide');$('#over').classList.add('hide');$('#paused').classList.add('hide');$('#pause').classList.remove('hide');
+  $('#menu').classList.add('hide');$('#solo').classList.add('hide');$('#hub').classList.add('hide');$('#hubnav').classList.add('hide');$('#over').classList.add('hide');$('#paused').classList.add('hide');$('#pause').classList.remove('hide');
   newRound();
 }
 function toMenu(scr){
@@ -2309,31 +2354,34 @@ $('#chips').addEventListener('click',e=>{const b=e.target.closest('button.chip')
   WAL.local[i]=own[(own.indexOf(WAL.local[i])+1)%own.length];saveWallet();
   if(G.players[i])G.players[i].skin=WAL.local[i];sfx('pick');renderChips()});
 function renderCoins(){for(const e of document.querySelectorAll('.coins'))e.textContent=WAL.coins}
-let gCol=0,gCat='skin',gFrom='#home';
+let gCol=0,gCat='skin',gFrom='#home',gMode='shop';const gNew=new Set();
 const GNOTE={shell:'What your shells look like in solo and online battles.',skin:'Your equipped skin is what everyone sees online. In local battles, tap a tank to pick its skin.',
   trail:'The streak behind every shell you fire in solo and online battles.',boom:'Plays when one of your shells destroys a tank.',
   plate:'Your name on the scoreboard, in online rooms and on the results screen.',banner:'The background of your profile card, on the home screen and in online rooms.'};
 function renderGarage(pop){
   $('#gtabs').innerHTML=CATS.map(c=>`<button data-tab="${c}" class="${c===gCat?'on':''}" role="tab" aria-selected="${c===gCat}">${CATT[c]}</button>`).join('');
-  $('#gNote').textContent=GNOTE[gCat]+' Buy with coins, or reach the level shown to unlock. Champion items are prizes for winning the weekly leaderboard.';$('#gLv').textContent='Level '+level();
+  const shop=gMode==='shop';$('#gTitle').textContent=shop?'Shop':'Garage';for(const b of $('#gmode').children)b.classList.toggle('on',b.dataset.m===gMode);
+  $('#gNote').textContent=GNOTE[gCat]+(shop?' Buy with coins, or reach the level shown to unlock. Champion items are prizes for winning the weekly leaderboard.':' These are yours: tap Equip to use one. Find more in the Shop.');$('#gLv').textContent='Level '+level();
   const sw=gCat==='skin'||gCat==='shell'||gCat==='trail'||gCat==='boom';$('#swatches').classList.toggle('hide',!sw);
   $('#swatches').innerHTML='Preview'+COLORS.map((c,i)=>`<button data-c="${i}" class="${i===gCol?'on':''}" style="background:${c.c}" aria-label="Preview in ${c.name}"></button>`).join('');
   const curSet=setOfWeek(weekUTC().start).id;
-  $('#skins').innerHTML=catItems(gCat).filter(k=>!k.dev||owns(gCat,k.id)).map(k=>{const own=owns(gCat,k.id),eq=equipped(gCat)===k.id,short=(k.price||0)-WAL.coins,lock=!!k.lv&&!own,prem=k.prem!=null;
+  const list=catItems(gCat).filter(k=>shop?!k.dev&&(!owns(gCat,k.id)||gNew.has(gCat+':'+k.id)):owns(gCat,k.id));
+  $('#skins').innerHTML=!list.length?`<div class="gempty"><b>${shop?'You own everything here!':'Nothing here yet'}</b><small>${shop?'Try another tab, or see your items in the Garage.':'Buy something in the Shop to see it here.'}</small><button class="alt" data-gm="${shop?'garage':'shop'}">${shop?'Open the Garage':'Open the Shop'}</button></div>`:list.map(k=>{const own=owns(gCat,k.id),eq=equipped(gCat)===k.id,short=(k.price||0)-WAL.coins,lock=!!k.lv&&!own,prem=k.prem!=null;
     if(prem&&!own){const now=k.id===curSet;return`<div class="skin locked prem${now?' now':''}">${cosThumb(gCat,k.id,true,gCol)}<b>${k.name}</b><small>${now?'This week\'s leaderboard prize!':'Champion prize, back '+setWhen(k.prem)}</small><button class="lock" disabled aria-label="Win the weekly leaderboard to unlock">${CROWN}Champion</button></div>`}
     const btn=eq?'<button class="eqd" disabled>Equipped</button>':own?`<button data-eq="${k.id}">Equip</button>`
       :lock?`<button class="lock" disabled aria-label="Unlocks at level ${k.lv}">${LOCK}Level ${k.lv}</button>`
       :`<button class="buy" data-buy="${k.id}"${short>0?' disabled':''} aria-label="Buy ${k.name} for ${k.price} coins"><span class="ci">${COIN}</span>${k.price}</button>`;
-    const note=eq?(gCat==='skin'?'Your tank':'Equipped'):k.dev?'Developer set':own?'Owned':lock?`Reach level ${k.lv}`:short>0?short+' more coins needed':'Ready to buy';
-    return`<div class="skin${eq?' eq':''}${lock?' locked':''}${prem?' prem':''}${k.dev?' dev':''}${pop===k.id?' pop':''}">${cosThumb(gCat,k.id,true,gCol)}<b>${k.name}</b><small>${note}</small>${btn}</div>`}).join('');
+    const fresh=shop&&gNew.has(gCat+':'+k.id),note=fresh?'Bought! Now in your Garage':eq?(gCat==='skin'?'Your tank':'Equipped'):k.dev?'Developer set':own?'Owned':lock?`Reach level ${k.lv}`:short>0?short+' more coins needed':'Ready to buy';
+    return`<div class="skin${eq?' eq':''}${lock?' locked':''}${prem?' prem':''}${k.dev?' dev':''}${fresh?' new':''}${pop===k.id?' pop':''}">${cosThumb(gCat,k.id,true,gCol)}<b>${k.name}</b><small>${note}</small>${btn}</div>`}).join('');
   renderCoins();pvStart();
 }
-function openGarage(from){gFrom=from||'#home';showScreen('#garage');renderGarage();$('#garage .card').scrollTop=0}
+function openGarage(from,mode){gFrom=from||'#home';gMode=mode||'garage';gNew.clear();showScreen('#garage');$('#garage').classList.toggle('fromp',gFrom==='#prof');$('#garage .card').scrollTop=0}
 $('#garage').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.tab){if(b.dataset.tab!==gCat){gCat=b.dataset.tab;sfx('pick');renderGarage();$('#garage .card').scrollTop=0;const t=$(`#gtabs button[data-tab="${gCat}"]`);t.scrollIntoView({inline:'center',block:'nearest'})}return}
+  if(b.dataset.m||b.dataset.gm){const m=b.dataset.m||b.dataset.gm;if(m!==gMode){gMode=m;gNew.clear();sfx('pick');renderGarage();$('#garage .card').scrollTop=0}return}
   if(b.dataset.c){gCol=+b.dataset.c;renderGarage();return}
   if(b.dataset.eq){equip(gCat,b.dataset.eq);sfx('pick');renderGarage(b.dataset.eq);renderProfile();return}
-  if(b.dataset.buy){if(!buyCos(gCat,b.dataset.buy))return;sfx('win');renderGarage(b.dataset.buy);renderProfile();flushToasts()}});
+  if(b.dataset.buy){if(!buyCos(gCat,b.dataset.buy))return;gNew.add(gCat+':'+b.dataset.buy);sfx('win');renderGarage(b.dataset.buy);renderProfile();flushToasts()}});
 $('#garageBack').addEventListener('click',()=>{if(gFrom==='#prof')openProfile();else showScreen('#home');renderCoins()});
 function segment(id,cb){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   for(const x of $(id).children)x.classList.toggle('on',x===b);cb(+b.dataset.n)})}
@@ -2436,7 +2484,7 @@ function renderLayout(){
 }
 function openLayout(from){
   layoutFrom=from;G.lay=true;
-  if(from!=='pause'){G.solo=from==='solo';G.preview=true;resize();makePlayers(G.solo?(TM(GMODE)?4:SOLO.bots+1):G.n);for(const p of G.players)resetTank(p);for(const s of ['#menu','#home','#solo'])$(s).classList.add('hide')}
+  if(from!=='pause'){G.solo=from==='solo';G.preview=true;resize();makePlayers(G.solo?(TM(GMODE)?4:SOLO.bots+1):G.n);for(const p of G.players)resetTank(p);for(const s of ['#menu','#hub','#hubnav','#solo'])$(s).classList.add('hide')}
   else $('#paused').classList.add('hide');
   renderLayout();$('#layout').classList.remove('hide');
 }
@@ -2511,7 +2559,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.modbox button')
   else{const id=b.dataset.m;if(LMODS.has(id))LMODS.delete(id);else LMODS.add(id)}
   saveMods();sfx('pick');renderMods();if(NET.role==='host'&&!NET.inMatch){unready();broadcastLobby()}});
 $('#localBack').addEventListener('click',()=>showScreen('#home'));
-$('#goGarage').addEventListener('click',()=>{audio();openGarage('#home')});
+$('#goGarage').addEventListener('click',()=>{audio();sfx('pick');openGarage('#home','garage')});
 function pause(){
   if(G.state!=='play')return;
   touches.clear();for(const p of G.players){p.joyId=p.fireId=null;p.fireN=0}
@@ -2539,12 +2587,12 @@ let setFrom='home';
 function renderSettings(){$('#volMusic').value=Math.round(AV.music*100);$('#volSfx').value=Math.round(AV.sfx*100);$('#volBattle').value=Math.round(AV.battle*100);
   $('#volMusicV').textContent=Math.round(AV.music*100)+'%';$('#volBattleV').textContent=Math.round(AV.battle*100)+'%';$('#volSfxV').textContent=Math.round(AV.sfx*100)+'%'}
 function openSettings(from){setFrom=from;renderSettings();
-  if(from==='pause'){$('#paused').classList.add('hide');$('#settings').classList.remove('hide')}else showScreen('#settings')}
-function closeSettings(){if(setFrom==='pause'){$('#settings').classList.add('hide');$('#paused').classList.remove('hide')}else showScreen('#home')}
+  if(from==='pause'){$('#paused').classList.add('hide');floatSettings(true);$('#settings').classList.remove('hide')}else showScreen('#settings')}
+function closeSettings(){if(setFrom==='pause'){$('#settings').classList.add('hide');floatSettings(false);$('#paused').classList.remove('hide')}else showScreen('#home')}
 $('#goSettings').addEventListener('click',()=>{audio();sfx('pick');openSettings('home')});
 $('#setPause').addEventListener('click',()=>openSettings('pause'));
 $('#setDone').addEventListener('click',closeSettings);
-$('#setControls').addEventListener('click',()=>{$('#settings').classList.add('hide');layoutBack=true;openLayout(setFrom==='pause'?'pause':'home')});
+$('#setControls').addEventListener('click',()=>{$('#settings').classList.add('hide');if(setFloat)floatSettings(false);layoutBack=true;openLayout(setFrom==='pause'?'pause':'home')});
 $('#volMusic').addEventListener('input',e=>{audio();AV.music=clamp(+e.target.value/100,0,1);saveAV();setVolumes();renderSettings()});
 $('#volBattle').addEventListener('input',e=>{audio();AV.battle=clamp(+e.target.value/100,0,1);saveAV();setVolumes();renderSettings()});
 $('#volSfx').addEventListener('input',e=>{audio();AV.sfx=clamp(+e.target.value/100,0,1);saveAV();setVolumes();renderSettings()});
@@ -2615,8 +2663,37 @@ function myName(){if(CL.user&&nameOk(PNAME)){$('#pname').value=PNAME;return PNAM
 /* guests can't play under a name that belongs to an account */
 async function onlineNameOk(){const n=cleanName($('#pname').value);if(CL.user||!FBC||!nameOk(n)||n===PNAME&&!CL.nameTodoGuest)return true;onStatus('Checking your name…');const o=await nameOwner(n);if(o){onStatus(takenMsg(n),true);return false}onStatus('');return true}
 function onStatus(msg,err){const s=$('#onStatus');s.textContent=msg||'';s.classList.toggle('err',!!err)}
-function showScreen(id){$('#lvup').classList.add('hide');for(const s of ['#home','#prof','#acct','#board','#garage','#chal','#settings','#solo','#menu','#online','#lobby','#over','#paused','#layout'])$(s).classList.toggle('hide',s!==id);$('#pause').classList.toggle('hide',id!==null);
-  if(id==='#home'){renderChalDot();renderProfile();setTimeout(flushToasts,400)}}
+/* ---------- home pages: swipe sideways or use the bar at the bottom ---------- */
+const HUB=['#garage','#home','#social','#settings'];let hubI=1,setFloat=false;
+const hubOn=()=>!$('#hub').classList.contains('hide');
+const pageOn=id=>hubOn()&&HUB[hubI]===id;
+function hubGo(i,instant){i=clamp(i,0,HUB.length-1);hubI=i;const tr=$('#hubTrack');tr.style.transition=instant?'none':'';tr.style.transform=`translateX(${-i*25}%)`;
+  for(const b of $('#hubnav').children)b.classList.toggle('on',+b.dataset.p===i);
+  HUB.forEach((s,k)=>{$(s).inert=k!==i});$('#garage').classList.remove('fromp');pageEnter(HUB[i])}
+function pageEnter(id){if(id==='#home'){renderChalDot();renderProfile();setTimeout(flushToasts,400)}
+  else if(id==='#garage')renderGarage();else if(id==='#social')renderSocial();else if(id==='#settings'){setFrom='home';renderSettings()}}
+function showScreen(id){$('#lvup').classList.add('hide');if(setFloat)floatSettings(false);const hub=HUB.includes(id),was=hubOn();
+  for(const s of ['#prof','#acct','#chal','#solo','#menu','#online','#lobby','#over','#paused','#layout'])$(s).classList.toggle('hide',s!==id);
+  for(const s of HUB)$(s).classList.remove('hide');$('#hub').classList.toggle('hide',!hub);$('#hubnav').classList.toggle('hide',!hub);
+  $('#pause').classList.toggle('hide',id!==null);if(hub)hubGo(HUB.indexOf(id),!was)}
+/* Settings also opens over the pause menu: then it leaves the track for a while */
+function floatSettings(on){const st=$('#settings');setFloat=on;if(on){document.body.insertBefore(st,$('#hubnav').nextSibling);st.inert=false}else $('#hubTrack').appendChild(st);st.classList.toggle('float',on)}
+$('#hubnav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;audio();const i=+b.dataset.p;if(i===hubI)return;sfx('pick');
+  if(i===0){gMode='shop';gNew.clear()}if(i===2)sTab=sTab||'fr';hubGo(i)});
+addEventListener('keydown',e=>{if(!hubOn()||G.state==='play'||e.altKey||e.ctrlKey||e.metaKey||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement&&document.activeElement.tagName))return;
+  if(!$('#tut').classList.contains('hide')||!$('#champ').classList.contains('hide'))return;
+  if(e.key==='ArrowLeft'&&hubI>0){sfx('pick');hubGo(hubI-1)}else if(e.key==='ArrowRight'&&hubI<HUB.length-1){sfx('pick');hubGo(hubI+1)}});
+(()=>{const hub=$('#hub'),tr=$('#hubTrack');let st=null;
+  hub.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||st||e.target.closest('input,textarea,select,.gtabs,.swatches,.btabs'))return;st={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now(),drag:false}});
+  hub.addEventListener('pointermove',e=>{if(!st||e.pointerId!==st.id)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;
+    if(!st.drag){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){st=null;return}if(Math.abs(dx)<10||Math.abs(dx)<Math.abs(dy)*1.3)return;st.drag=true;st.x=e.clientX;tr.style.transition='none';try{hub.setPointerCapture(e.pointerId)}catch(_){}}
+    let d=e.clientX-st.x;if(hubI===0&&d>0||hubI===HUB.length-1&&d<0)d*=.3;tr.style.transform=`translateX(calc(${-hubI*25}% + ${d}px))`});
+  const end=(e,cancel)=>{if(!st||e.pointerId!==st.id)return;const s=st;st=null;if(!s.drag)return;
+    const dx=e.clientX-s.x,v=dx/Math.max(1,performance.now()-s.t),w=hub.clientWidth;let i=hubI;
+    if(!cancel){if(dx<-w*.18||v<-.45&&dx<-30)i++;else if(dx>w*.18||v>.45&&dx>30)i--}
+    i=clamp(i,0,HUB.length-1);if(i!==hubI)sfx('pick');if(i===0&&hubI!==0){gNew.clear()}hubGo(i);
+    const stop=ev=>{ev.stopPropagation();ev.preventDefault()};addEventListener('click',stop,true);setTimeout(()=>removeEventListener('click',stop,true),60)};
+  hub.addEventListener('pointerup',e=>end(e,false));hub.addEventListener('pointercancel',e=>end(e,true))})();
 $('#goChal').addEventListener('click',()=>{audio();sfx('pick');showScreen('#chal');renderChal();$('#chal .card').scrollTop=0});
 $('#chalBack').addEventListener('click',()=>showScreen('#home'));
 $('#chal').addEventListener('click',e=>{const b=e.target.closest('button.claim');if(!b)return;
@@ -3298,7 +3375,7 @@ function showLvUp(ups){const L=ups[ups.length-1].L,coins=ups.reduce((s,u)=>s+u.c
   $('#lvup').classList.remove('hide');sfx('win');pvStart();
   confetti(['#ffd54a','#c8f56a','#5fd37a','#fff4dd','#ffae3c']);renderCoins()}
 $('#luOk').addEventListener('click',()=>{$('#lvup').classList.add('hide');sfx('pick');flushToasts();showChamp()});
-$('#luEq').addEventListener('click',()=>{$('#lvup').classList.add('hide');sfx('pick');toMenu('#home');openGarage('#home')});
+$('#luEq').addEventListener('click',()=>{$('#lvup').classList.add('hide');sfx('pick');toMenu('#home');openGarage('#home','garage')});
 
 /* ---- profile screen: opened from your name on the home screen ---- */
 let pTab='ach';
@@ -3315,8 +3392,7 @@ function renderProf(){const I=lvInfo(PROF.xp),n=k=>+PROF.s[k]||0;
   $('#pStats').innerHTML=tiles.map(([l,v])=>`<div class="pst"><b>${v}</b><small>${l}</small></div>`).join('');
   $('#pAchN').textContent=ACH.reduce((s,a)=>s+(PROF.ach[a.id]|0),0)+'/'+ACH.length*3;
   for(const b of $('#pTabs').children)b.classList.toggle('on',b.dataset.t===pTab);
-  if(pTab==='friends')renderFriends();
-  else if(pTab==='ach')$('#pBody').innerHTML='<div class="achs">'+ACH.map(a=>{const t=PROF.ach[a.id]|0,v=achVal(a),done=t>=3,goal=a.t[Math.min(t,2)],T=TIERS[Math.max(0,t-1)];
+  if(pTab==='ach')$('#pBody').innerHTML='<div class="achs">'+ACH.map(a=>{const t=PROF.ach[a.id]|0,v=achVal(a),done=t>=3,goal=a.t[Math.min(t,2)],T=TIERS[Math.max(0,t-1)];
     return`<div class="ach${done?' done':''}">${medal(a,t)}<div class="acht"><b>${a.name}${t?`<i style="background:${T.c}">${T.n}</i>`:''}</b><small>${a.d(goal)}</small>
       <div class="bar"><i style="width:${done?100:Math.min(100,v/goal*100).toFixed(1)}%"></i></div><small class="achp">${done?'All three tiers complete':fmtN(Math.min(v,goal))+' / '+fmtN(goal)}</small></div>
       <div class="achr"><span class="tpips">${[0,1,2].map(i=>`<i style="${i<t?'background:'+TIERS[i].c:''}"></i>`).join('')}</span>${done?'<span class="achd">★</span>':`<span class="achc"><span class="ci">${COIN}</span>${TIERS[t].r}</span>`}</div></div>`}).join('')+'</div>';
@@ -3327,7 +3403,7 @@ function renderProf(){const I=lvInfo(PROF.xp),n=k=>+PROF.s[k]||0;
 $('#profile').addEventListener('click',()=>{audio();sfx('pick');openProfile()});
 $('#pEdit').addEventListener('click',()=>{audio();sfx('pick');openTut('name')});
 $('#pTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.t===pTab)return;pTab=b.dataset.t;sfx('pick');renderProf()});
-$('#pGarage').addEventListener('click',()=>{sfx('pick');openGarage('#prof')});
+$('#pGarage').addEventListener('click',()=>{sfx('pick');openGarage('#prof','garage')});
 $('#profBack').addEventListener('click',()=>{sfx('pick');showScreen('#home')});
 
 /* ---------- your name ---------- */
@@ -3434,7 +3510,7 @@ addEventListener('keydown',e=>{if($('#tut').classList.contains('hide'))return;
   else if(e.key==='ArrowRight'&&e.target.id!=='tutName'&&!$('#tutNext').classList.contains('hide')&&!$('#tutNext').disabled)tutNext();
   else if(e.key==='ArrowLeft'&&e.target.id!=='tutName')$('#tutBack').click()});
 addEventListener('resize',fitStage);
-$('#setTut').addEventListener('click',()=>{audio();sfx('pick');$('#settings').classList.add('hide');if(setFrom==='pause')$('#paused').classList.remove('hide');else showScreen('#home');openTut(setFrom==='pause'?'replayp':'replay')});
+$('#setTut').addEventListener('click',()=>{audio();sfx('pick');$('#settings').classList.add('hide');if(setFloat)floatSettings(false);if(setFrom==='pause')$('#paused').classList.remove('hide');else showScreen('#home');openTut(setFrom==='pause'?'replayp':'replay')});
 
 /* ---------- accounts (Firebase) and the weekly wins leaderboard ----------
    Progress lives in localStorage as before. When signed in, it is also kept in Firestore at users/{uid}.
@@ -3505,7 +3581,7 @@ function applyState(R){CL.applying=true;
     saveWallet();saveProf();saveCh();checkAch()}
   finally{CL.applying=false}
   renderCoins();renderProfile();renderChalDot();
-  if(!$('#prof').classList.contains('hide'))renderProf();if(!$('#garage').classList.contains('hide'))renderGarage();if(!$('#chal').classList.contains('hide'))renderChal()}
+  if(!$('#prof').classList.contains('hide'))renderProf();if(pageOn('#garage'))renderGarage();if(!$('#chal').classList.contains('hide'))renderChal()}
 function resetLocal(){applyState(normState({name:PNAME}));CLS={uid:'',base:null};saveCLS()}
 /* send local changes */
 async function clFlushNow(){if(!linked())return;const L=curState(),u=clDiff(L,CLS.base);if(!Object.keys(u).length)return;
@@ -3560,9 +3636,9 @@ function openAcct(from){audio();acctFrom=from||'#home';aStatus('');aBusy(false);
   $('#aOff').classList.toggle('hide',!!FBC);$('#aOn').classList.toggle('hide',!FBC);
   showScreen('#acct');$('#acct .card').scrollTop=0;cloudInit();
   acctDone=()=>{acctDone=null;sfx('win');const f=acctFrom;$('#aPass').value='';
-    if(f.startsWith('tut')){tutDone();if(f==='tutjoin')openOnline();else showScreen('#home')}else if(f==='#board')openBoard();else openProfile()}}
+    if(f.startsWith('tut')){tutDone();if(f==='tutjoin')openOnline();else showScreen('#home')}else if(f==='#board')openBoard();else if(f==='#social')openSocial('fr');else openProfile()}}
 function acctBack(){acctDone=null;const f=acctFrom;sfx('pick');
-  if(f==='tut'){showScreen('#home');openTut('first')}else if(f==='tutjoin'){openOnline();openTut('join')}else if(f==='#board')openBoard();else if(f==='#prof')openProfile();else showScreen('#home')}
+  if(f==='tut'){showScreen('#home');openTut('first')}else if(f==='tutjoin'){openOnline();openTut('join')}else if(f==='#board')openBoard();else if(f==='#social')openSocial('fr');else if(f==='#prof')openProfile();else showScreen('#home')}
 async function aRun(fn){if(!CL.fb){aStatus('Connecting…');await cloudInit();if(!CL.fb){aStatus('Could not reach the account service. Check your internet.',true);return}}
   aBusy(true);aStatus('One moment…');try{await fn(CL.fb)}catch(e){const c=e&&e.code||'';aStatus(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request'?'':AERR[c]||'Something went wrong ('+(c||e.message||'error')+').',true)}aBusy(false)}
 const aCreds=()=>[$('#aEmail').value.trim(),$('#aPass').value];
@@ -3603,7 +3679,7 @@ const boardName=()=>PNAME||'Player';
    firestore.rules refuse the banner and plate fields, so then the entry is written without them. */
 const boardLook=()=>({name:boardName(),lv:clamp(level(),1,50),skin:String(WAL.skin).slice(0,24),banner:equipped('banner'),plate:equipped('plate')});
 const BOLD=o=>{const {banner,plate,...r}=o;return r};
-function boardWrite(fn){return fn(true).catch(e=>{if(e&&e.code==='permission-denied')return fn(false);throw e}).then(()=>{BD.cache={};if(!$('#board').classList.contains('hide'))renderBoard()}).catch(()=>{})}
+function boardWrite(fn){return fn(true).catch(e=>{if(e&&e.code==='permission-denied')return fn(false);throw e}).then(()=>{BD.cache={};if(pageOn('#social'))renderBoard()}).catch(()=>{})}
 function boardWin(){if(!CL.user||!CL.fb)return;const F=CL.fb,ref=F.doc(CL.db,'weeks',weekUTC().id,'wins',CL.user.uid);
   boardWrite(full=>{const o={...boardLook(),wins:F.increment(1),t:F.serverTimestamp()};return F.setDoc(ref,full?o:BOLD(o),{merge:true})})}
 function boardRename(){if(!CL.user||!CL.fb)return;const F=CL.fb,ref=F.doc(CL.db,'weeks',weekUTC().id,'wins',CL.user.uid);
@@ -3612,7 +3688,12 @@ function boardRename(){if(!CL.user||!CL.fb)return;const F=CL.fb,ref=F.doc(CL.db,
 let bLookT=0;
 function boardLookChanged(){clearTimeout(bLookT);bLookT=setTimeout(boardRename,2000)}
 const BD={w:0,cache:{},seq:0};
-function openBoard(){audio();showScreen('#board');$('#board .card').scrollTop=0;renderBoard();champCheck()}
+let sTab='fr';
+function openBoard(){audio();sTab='bd';showScreen('#social')}
+function openSocial(tab){audio();if(tab)sTab=tab;showScreen('#social')}
+function renderSocial(){const c=$('#social .card');c.dataset.s=sTab;for(const b of $('#sTabs').children)b.classList.toggle('on',b.dataset.s===sTab);renderFriends();renderBoard();champCheck()}
+$('#sTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.s===sTab)return;sTab=b.dataset.s;sfx('pick');const c=$('#social .card');c.dataset.s=sTab;
+  for(const x of $('#sTabs').children)x.classList.toggle('on',x===b);c.scrollTop=0});
 function medalN(i){return i<3?`<span class="rk m${i}">${i+1}</span>`:`<span class="rk">${i+1}</span>`}
 async function renderBoard(){const seq=++BD.seq,wk=weekUTC(BD.w),list=$('#bList'),me=$('#bMe');
   for(const b of document.querySelectorAll('#bTabs button'))b.classList.toggle('on',+b.dataset.w===BD.w);
@@ -3645,9 +3726,8 @@ async function renderBoard(){const seq=++BD.seq,wk=weekUTC(BD.w),list=$('#bList'
   if(!CL.user)me.innerHTML=`<span class="atx"><b>Want to be on the board?</b><small>Sign in, then win online matches or solo matches on Normal or Hard.</small></span><button class="big" id="bSign">Sign in</button>`;
   else if(mine)me.innerHTML=`<span class="rk me">${rank}</span><span class="atx"><b>${BD.w?'You finished':'You\'re'} #${rank}</b><small>${mine.wins|0} ${(mine.wins|0)===1?'win':'wins'} ${BD.w?'last week':'this week'}</small></span>`;
   else me.innerHTML=`<span class="atx"><b>${BD.w?'You didn\'t win a match last week':'You\'re not on the board yet'}</b><small>${BD.w?'This week is a new chance!':'Win an online match, or a solo match on Normal or Hard.'}</small></span>`;
-  const sb=$('#bSign');if(sb)sb.onclick=()=>{sfx('pick');openAcct('#board')}}
+  const sb=$('#bSign');if(sb)sb.onclick=()=>{sfx('pick');openAcct('#social')}}
 $('#goBoard').addEventListener('click',()=>{sfx('pick');openBoard()});
-$('#boardBack').addEventListener('click',()=>{sfx('pick');showScreen('#home')});
 for(const b of document.querySelectorAll('#bTabs button'))b.addEventListener('click',()=>{sfx('pick');BD.w=+b.dataset.w;renderBoard()});
 
 /* ---- unique names: names/{lower-case name} = {uid,name}; claimed by accounts, checked for guests too ---- */
@@ -3741,8 +3821,8 @@ async function inboxPoll(){if(!CL.user||!CL.fb||document.hidden||ibBusy||G.state
     for(const [k,v] of Object.entries(FRD.inbox)){const id=k+'|'+(v&&v.t?v.t.toMillis():0);if(FRD.seen.has(id))continue;
       if(k.startsWith('i_')){if(!v||!v.t||Date.now()-v.t.toMillis()>10*60000||!/^[A-Z0-9]{4}$/.test(v.room||'')){markSeen(id);continue}
         if(showInvite(k.slice(2),v)){markSeen(id);break}}
-      else if(k.startsWith('r_')){markSeen(id);toast({msg:String(v&&v.n||'Someone')+' wants to be friends',sub:'Open your profile, then Friends, to answer'})}}
-    if(pTab==='friends'&&!$('#prof').classList.contains('hide'))refreshFriends()}
+      else if(k.startsWith('r_')){markSeen(id);toast({msg:String(v&&v.n||'Someone')+' wants to be friends',sub:'Open the Online page to answer'})}}
+    if(pageOn('#social'))refreshFriends()}
   catch(e){}ibBusy=false}
 setInterval(inboxPoll,20000);
 function showInvite(from,v){const box=$('#invite');if(!box.classList.contains('hide')||!$('#tut').classList.contains('hide'))return false;
@@ -3752,7 +3832,7 @@ function showInvite(from,v){const box=$('#invite');if(!box.classList.contains('h
   const done=()=>{box.classList.add('hide');clearTimeout(box._t);CL.fb.updateDoc(myRef('inbox'),{['i_'+from]:CL.fb.deleteField()}).catch(()=>{})};
   $('#ivJoin').onclick=()=>{audio();done();joinFriendRoom(v.room)};$('#ivNo').onclick=()=>{sfx('pick');done()};
   clearTimeout(box._t);box._t=setTimeout(()=>box.classList.add('hide'),60000);return true}
-function renderFrBadge(){const n=reqIds().length,d=$('#frDot');if(d){d.textContent=n;d.classList.toggle('hide',!n)}
+function renderFrBadge(){const n=reqIds().length;for(const d of [$('#frDot'),$('#navDot')])if(d){d.textContent=n;d.classList.toggle('hide',!n)}
   const p=$('#profDot');if(p){p.textContent=n;p.classList.toggle('hide',!n)}}
 
 /* ---- the Friends tab ---- */
@@ -3773,16 +3853,16 @@ function frRow(u,kind){const p=FRD.pres[u],nm=esc(frName(u)),pl=cosOk('plate',p&
     btn+=`<button class="frx" data-rm="${u}" aria-label="Remove ${nm}">✕</button>`}
   const sub=kind==='req'?'<span class="fst">Wants to be your friend</span>':kind==='sent'?'<span class="fst">Request sent</span>':FRD.ask===u?`<span class="fst">Remove ${nm} from your friends?</span>`:stTxt(u);
   return`<div class="frow${kind==='f'&&s!=='off'?' live':''}" style="background:${bannerBg(p&&p.banner,true)}"><span class="btk">${tankImg(COLORS[0],sk)}</span><span class="bnm"><b${pl!=='basic'?` class="np" style="${plateCss(pl)}"`:''}>${nm}</b>${sub}</span><span class="frb">${btn}</span></div>`}
-function renderFriends(){const body=$('#pBody');clearInterval(frTimer);
+function renderFriends(){const body=$('#sFr');clearInterval(frTimer);
   if(!FBC){body.innerHTML=`<div class="bmsg">${CLOUDI}<b>Friends need online accounts</b><small>Whoever runs this copy of Tanky can switch them on for free (see the README).</small></div>`;return}
   if(!CL.user){body.innerHTML=`<div class="bmsg">${CLOUDI}<b>Sign in to add friends</b><small>See when your friends are online and invite them to a game.</small><button class="big" id="frSign">Sign in</button></div>`;
-    $('#frSign').onclick=()=>{sfx('pick');openAcct('#prof')};return}
+    $('#frSign').onclick=()=>{sfx('pick');openAcct('#social')};return}
   body.innerHTML=`<div class="frw"><form class="fadd" id="fAdd"><input id="fName" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Friend's player name" aria-label="Friend's player name"><button class="big" type="submit">Add friend</button></form>
     <p class="status" id="fStatus" role="status"></p><div id="frList"><div class="bmsg"><b>Loading…</b></div></div></div>`;
   $('#fAdd').addEventListener('submit',e=>{e.preventDefault();audio();addFriend($('#fName').value)});
   frMsg(FRD.msg,FRD.err);
-  if(FRD.loaded)renderFriendsNow();refreshFriends();frTimer=setInterval(()=>{if(pTab==='friends'&&!$('#prof').classList.contains('hide'))refreshFriends();else clearInterval(frTimer)},20000)}
-function renderFriendsNow(){const el=$('#frList');if(!el||pTab!=='friends')return;if(!FRD.loaded)return;
+  if(FRD.loaded)renderFriendsNow();refreshFriends();frTimer=setInterval(()=>{if(pageOn('#social'))refreshFriends();else clearInterval(frTimer)},20000)}
+function renderFriendsNow(){const el=$('#frList');if(!el)return;if(!FRD.loaded)return;
   const rq=reqIds(),fs=frIds('f').sort((a,b)=>(friendState(FRD.pres[a])==='off')-(friendState(FRD.pres[b])==='off')||frName(a).localeCompare(frName(b))),sent=frIds('p');
   const on=fs.filter(u=>friendState(FRD.pres[u])!=='off').length;let h='';
   if(rq.length)h+=`<h3 class="frh">Friend requests</h3>`+rq.map(u=>frRow(u,'req')).join('');
@@ -3822,7 +3902,7 @@ function devSet(on,uid){const was=DEV.on;DEV.on=on;try{localStorage.setItem('tan
   if(!on){let ch=false;if(SKIN[WAL.skin].dev){WAL.skin='classic';ch=true}for(let i=0;i<4;i++)if(SKIN[WAL.local[i]].dev){WAL.local[i]='classic';ch=true}
     for(const c of CATS.slice(1)){const k=cosItem(c,PROF.eq[c]);if(k&&k.dev){PROF.eq[c]='basic';ch=true}}if(ch){saveWallet();saveProf();boardLookChanged()}}
   else{CHQ.push({dev:1});showChamp()}
-  renderProfile();if(!$('#garage').classList.contains('hide'))renderGarage()}
+  renderProfile();if(pageOn('#garage'))renderGarage()}
 const SKULL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-4.7 0-7.5 3-7.5 7 0 2.6 1.3 4.4 3 5.4V18h9v-3.1c1.7-1 3-2.8 3-5.4 0-4-2.8-7-7.5-7z" fill="currentColor"/><circle cx="9.2" cy="10" r="1.9" fill="#1b1410"/><circle cx="14.8" cy="10" r="1.9" fill="#1b1410"/><path d="M12 12.4l-1 2h2z" fill="#1b1410"/><rect x="8" y="19.2" width="8" height="2.3" rx="1.1" fill="currentColor"/></svg>';
 const CROWN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18l1.5-11-5.5 4.5L12 4l-5 7.5L1.5 7z" fill="currentColor"/><rect x="3" y="19.5" width="18" height="2.5" rx="1" fill="currentColor"/></svg>';
 const champWeeks=()=>[...PROF.own].filter(x=>x.startsWith('champ:')).map(x=>x.slice(6));

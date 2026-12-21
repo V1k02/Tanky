@@ -654,10 +654,7 @@ canvas.pv-s{width:60px;height:34px;border-radius:8px}
       <button id="goOnline" class="mode online"><span class="badge"><span class="ci"></span>Win coins</span><svg viewBox="0 0 140 90" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="5"><circle cx="70" cy="45" r="30"/><ellipse cx="70" cy="45" rx="13" ry="30"/><path d="M42 35h56M42 55h56"/></g><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 8" opacity=".85"><path d="M20 22Q40 6 58 17"/><path d="M120 22Q100 6 82 17"/><path d="M20 70Q40 86 58 75"/><path d="M120 70Q100 86 82 75"/></g><g stroke="#fff" stroke-width="3.5"><circle cx="16" cy="24" r="9" fill="#e8484a"/><circle cx="124" cy="24" r="9" fill="#3b7cf5"/><circle cx="16" cy="68" r="9" fill="#f0b419"/><circle cx="124" cy="68" r="9" fill="#22b78d"/></g></svg><b>Online battle</b><small>Up to 4 players, each on their own device</small></button>
     </div>
     <div class="homebar">
-      <button id="goGarage" class="pill gold"><svg viewBox="0 0 26 26" aria-hidden="true"><g transform="translate(12 13) scale(.58)" fill="currentColor"><rect x="-17" y="-15" width="34" height="8" rx="4"/><rect x="-17" y="7" width="34" height="8" rx="4"/><rect x="-14" y="-10" width="28" height="20" rx="6"/><rect x="0" y="-3.5" width="22" height="7" rx="2.5"/><circle r="8" fill="rgba(0,0,0,.18)"/></g></svg>Garage</button>
       <button id="goChal" class="pill"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M7 3h12v6a6 6 0 0 1-12 0z" fill="currentColor"/><path d="M7 5H3.5a3.5 3.5 0 0 0 4 5M19 5h3.5a3.5 3.5 0 0 1-4 5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="11.5" y="14" width="3" height="5" fill="currentColor"/><rect x="7.5" y="18.5" width="11" height="4" rx="1.5" fill="currentColor"/></svg>Challenges<em class="dot hide" id="chalDot"></em></button>
-      <button id="goBoard" class="pill"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="9" y="8" width="8" height="15" rx="1.5" fill="currentColor"/><rect x="2" y="13" width="7" height="10" rx="1.5" fill="currentColor" opacity=".75"/><rect x="17" y="16" width="7" height="7" rx="1.5" fill="currentColor" opacity=".75"/><path d="M13 1.5l1.3 2.6 2.9.4-2.1 2 .5 2.9L13 8l-2.6 1.4.5-2.9-2.1-2 2.9-.4z" fill="currentColor"/></svg>Leaderboard</button>
-      <button id="goSettings" class="pill"><svg viewBox="0 0 26 26" aria-hidden="true"><g transform="translate(13 13)" fill="currentColor"><rect x="-2.6" y="-11.5" width="5.2" height="23" rx="1.6"/><rect x="-2.6" y="-11.5" width="5.2" height="23" rx="1.6" transform="rotate(45)"/><rect x="-2.6" y="-11.5" width="5.2" height="23" rx="1.6" transform="rotate(90)"/><rect x="-2.6" y="-11.5" width="5.2" height="23" rx="1.6" transform="rotate(135)"/><circle r="8.2"/></g><circle cx="13" cy="13" r="3.4" fill="#2b1c10"/></svg>Settings</button>
     </div>
   </div>
 </div>
@@ -2559,7 +2556,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('.modbox button')
   else{const id=b.dataset.m;if(LMODS.has(id))LMODS.delete(id);else LMODS.add(id)}
   saveMods();sfx('pick');renderMods();if(NET.role==='host'&&!NET.inMatch){unready();broadcastLobby()}});
 $('#localBack').addEventListener('click',()=>showScreen('#home'));
-$('#goGarage').addEventListener('click',()=>{audio();sfx('pick');openGarage('#home','garage')});
 function pause(){
   if(G.state!=='play')return;
   touches.clear();for(const p of G.players){p.joyId=p.fireId=null;p.fireN=0}
@@ -2589,7 +2585,6 @@ function renderSettings(){$('#volMusic').value=Math.round(AV.music*100);$('#volS
 function openSettings(from){setFrom=from;renderSettings();
   if(from==='pause'){$('#paused').classList.add('hide');floatSettings(true);$('#settings').classList.remove('hide')}else showScreen('#settings')}
 function closeSettings(){if(setFrom==='pause'){$('#settings').classList.add('hide');floatSettings(false);$('#paused').classList.remove('hide')}else showScreen('#home')}
-$('#goSettings').addEventListener('click',()=>{audio();sfx('pick');openSettings('home')});
 $('#setPause').addEventListener('click',()=>openSettings('pause'));
 $('#setDone').addEventListener('click',closeSettings);
 $('#setControls').addEventListener('click',()=>{$('#settings').classList.add('hide');if(setFloat)floatSettings(false);layoutBack=true;openLayout(setFrom==='pause'?'pause':'home')});
@@ -3446,7 +3441,7 @@ const TSTEPS={
       <span class="mtile"><svg viewBox="0 0 64 64"><ellipse cx="32" cy="46" rx="26" ry="11" fill="#ffc53d" opacity=".5"/><ellipse cx="32" cy="46" rx="26" ry="11" fill="none" stroke="#a76a12" stroke-width="3" stroke-dasharray="7 5"/><rect x="30" y="10" width="4" height="36" fill="#6b4a2c"/><path d="M34 11h18l-5 7 5 7H34z" fill="#e8484a"/></svg>King of the Hill</span>
       <span class="mtile"><svg viewBox="0 0 64 64"><rect x="12" y="10" width="4" height="44" fill="#6b4a2c"/><path d="M16 11h16l-4 6 4 6H16z" fill="#ff9440"/><rect x="44" y="10" width="4" height="44" fill="#6b4a2c"/><path d="M48 11h14l-4 6 4 6H48z" fill="#45c8ff"/></svg>Capture the Flag</span>
       <span class="mtile"><span style="display:block;width:46px;height:46px">${COIN}</span>Coin Rush</span></div>`},
-  coins:{t:'Win coins, unlock skins',x:'Win solo and online matches and finish daily and weekly challenges to earn coins. Spend them on new tank skins in the Garage.',
+  coins:{t:'Win coins, unlock skins',x:'Win solo and online matches and finish daily and weekly challenges to earn coins. Spend them on new tank skins in the Shop: swipe right on the home screen or tap Shop at the bottom.',
     art:()=>`${dots(10)}<span class="cstack" style="left:34px;top:62px"><span class="ci">${COIN}</span><span id="tutCoin">+0</span></span>
       <span class="skinrow" style="left:200px;top:58px">${[SKINS[1],SKINS[3],SKINS[5]].filter(Boolean).map((k,i)=>tankImg(COLORS[i],k.id)).join('')}</span>`,last:true}};
 const TUT={list:[],i:0,mode:'first',timer:0};
@@ -3727,7 +3722,6 @@ async function renderBoard(){const seq=++BD.seq,wk=weekUTC(BD.w),list=$('#bList'
   else if(mine)me.innerHTML=`<span class="rk me">${rank}</span><span class="atx"><b>${BD.w?'You finished':'You\'re'} #${rank}</b><small>${mine.wins|0} ${(mine.wins|0)===1?'win':'wins'} ${BD.w?'last week':'this week'}</small></span>`;
   else me.innerHTML=`<span class="atx"><b>${BD.w?'You didn\'t win a match last week':'You\'re not on the board yet'}</b><small>${BD.w?'This week is a new chance!':'Win an online match, or a solo match on Normal or Hard.'}</small></span>`;
   const sb=$('#bSign');if(sb)sb.onclick=()=>{sfx('pick');openAcct('#social')}}
-$('#goBoard').addEventListener('click',()=>{sfx('pick');openBoard()});
 for(const b of document.querySelectorAll('#bTabs button'))b.addEventListener('click',()=>{sfx('pick');BD.w=+b.dataset.w;renderBoard()});
 
 /* ---- unique names: names/{lower-case name} = {uid,name}; claimed by accounts, checked for guests too ---- */

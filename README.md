@@ -163,7 +163,15 @@ Four tank types drive and shoot differently. Every skin fits every type, and eac
 | **Sniper** | 1,200 coins, or free at level 15 | 2 | 3 | Shells about 60% faster that hit for 2 damage, longer aim line | Little health, fires slowly, 2.6 s reload |
 
 - **How to spot them:** the Scout is small with a pointed nose plate and a rear spoiler. The Heavy is big, with riveted armour over its tracks, a square turret and a thick gun with a muzzle brake. The Sniper has a very long gun and a scope on its turret. The pirate ship changes size and cannon the same way. Heavy shells look bigger and Sniper shells smaller.
-- **Picking one:** the **Tanks** page shows each type's stats, pros and cons. Your chosen type is used in solo and online battles and is saved with your account. In a **local battle**, tap the tank type under each seat's tank to pick its type from the ones you own.
+- **Picking one:** the **Tanks** page shows the four tanks side by side at the top. Tap one to see its stats, pros and cons, and its mastery underneath, with a button to drive it or buy it. Your chosen type is used in solo and online battles and is saved with your account. In a **local battle**, tap the tank type under each seat's tank to pick its type from the ones you own.
+- **Mastery:** each tank type has its own mastery, from level 0 to 10. Every solo or online match you win with a tank gives it 50 mastery points, plus 1 point for each coin the win pays (a Normal 1-bot win: 50 + 25 = 75 points; a 4-player online win: 50 + 100 = 150 points).
+
+  | Mastery level | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+  |---|---|---|---|---|---|---|---|---|---|---|
+  | Total points | 100 | 250 | 450 | 700 | 1,000 | 1,400 | 1,900 | 2,500 | 3,200 | 4,000 |
+  | Coins paid | 25 | 50 | 75 | 100 | 125 | 150 | 175 | 200 | 225 | 250 |
+
+  Each new level pays its coins and shows a card at the top of the screen. The badge is Bronze for levels 1–3, Silver for 4–6, Gold for 7–9 and Master at 10. The results screen shows what a win added. Other players see your mastery badge on your tank in online rooms and next to your name on the results screen. Mastery is saved with your account and adds up across devices. Local battles don't count.
 - Bots pick a random tank type. The health and shell counts above each tank match its type, and the **One Hit** modifier still gives every tank 1 health.
 
 ## Play

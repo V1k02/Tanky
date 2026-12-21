@@ -46,22 +46,38 @@ canvas{position:absolute;inset:0;display:block;touch-action:none}
   #home .mode{padding:10px 14px 12px;border-radius:22px}#home .mode svg{width:84px;height:54px;margin-bottom:4px}#home .mode b{font-size:26px}#home .mode small{font-size:13px}#home .mode .badge{top:10px;right:10px}#home .mode .badge svg{width:16px;height:16px;margin:0}
   #home .homebar button{min-height:42px}}
 .card.tcard{width:min(1040px,100%)}.tsub{margin:6px auto 12px;max-width:640px;text-align:center;font-size:15px;opacity:.85}
-.tlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:14px}
-.tnk{display:flex;align-items:center;gap:10px;padding:12px 14px 12px 6px;border-radius:20px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 2px rgba(255,215,150,.12);text-align:left}
-.tnk.eq{background:rgba(255,200,60,.13);box-shadow:inset 0 0 0 3px var(--gold)}.tnk.pop{animation:pop .5s}
-.tkpic{flex:none;width:150px;display:grid;place-items:center}.tkpic img{width:150px;height:130px}
-.tnk.locked .tkpic img{filter:saturate(.55) brightness(.8)}
-.tkinfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
-.tkinfo>b{font-family:"Lilita One";font-weight:400;font-size:26px;line-height:1}.tkinfo p{margin:0;font-size:14px;opacity:.85}
-.tbars{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;align-items:center;margin:4px 0 2px;font-size:12.5px;font-weight:800}
-.tbars span{opacity:.8}.tbars i{display:flex;gap:3px}.tbars s{flex:1;max-width:30px;height:8px;border-radius:4px;background:rgba(0,0,0,.35);text-decoration:none}.tbars s.f{background:linear-gradient(#ffe07a,#f0a92a)}
-.tpc{list-style:none;margin:2px 0;padding:0;font-size:13px;font-weight:700;line-height:1.35}
+.trow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tt{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;padding:6px 4px 10px;border-radius:18px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 2px rgba(255,215,150,.12);transition:transform .15s,background .15s}
+.tt img{width:100%;max-width:150px;height:auto;margin:-6px 0 -10px}.tt.locked img{filter:saturate(.5) brightness(.75)}
+.tt b{font-family:"Lilita One";font-weight:400;font-size:21px;line-height:1.1}.tt small{display:flex;align-items:center;gap:3px;font-size:12.5px;font-weight:800;opacity:.75}.tt small svg{width:12px;height:12px}
+.tt.eq small{color:#7fe08f;opacity:1}
+.tt.on{background:rgba(255,200,60,.16);box-shadow:inset 0 0 0 3px var(--gold);transform:translateY(-2px)}
+.tt.on::after{content:'';position:absolute;left:50%;bottom:-9px;margin-left:-9px;border:9px solid transparent;border-bottom:0;border-top-color:var(--gold)}
+.tt.pop{animation:pop .5s}.tt .mbadge{position:absolute;top:6px;right:6px}
+.mbadge{display:inline-flex;align-items:center;gap:1px;height:22px;padding:0 7px 0 4px;border-radius:11px;background:linear-gradient(var(--mc),var(--md));color:#2a1a08;font:400 14px "Lilita One",system-ui;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.mbadge svg{width:15px;height:15px}.mbadge.mbig{height:50px;width:50px;padding:0;border-radius:50%;justify-content:center;position:relative;color:rgba(255,255,255,.4);box-shadow:0 3px 0 rgba(0,0,0,.3),inset 0 0 0 3px rgba(255,255,255,.25)}.mbadge.mbig svg{width:42px;height:42px}
+.mbadge.mbig b{position:absolute;inset:0;display:grid;place-items:center;font-size:21px;color:#2a1a08;padding-top:3px;text-shadow:0 1px 0 rgba(255,255,255,.35)}.mbadge.mbig.zero{--mc:#6a5a48;--md:#3a2c20;color:rgba(255,255,255,.12)}.mbadge.mbig.zero b{color:#c9b89e;text-shadow:none}
+.tdet{margin-top:16px;padding:16px 18px;border-radius:20px;background:rgba(0,0,0,.18);text-align:left}
+.tdh b{font-family:"Lilita One";font-weight:400;font-size:30px;line-height:1}.tdh p{margin:2px 0 8px;font-size:14.5px;opacity:.85}
+.tcols{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:start}
+.tbars{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;margin:2px 0 6px;font-size:13px;font-weight:800}
+.tbars span{opacity:.8}.tbars i{display:flex;gap:3px}.tbars s{flex:1;max-width:34px;height:9px;border-radius:5px;background:rgba(0,0,0,.35);text-decoration:none}.tbars s.f{background:linear-gradient(#ffe07a,#f0a92a)}
+.tpc{list-style:none;margin:2px 0;padding:0;font-size:13.5px;font-weight:700;line-height:1.4}
 .tpc li::before{display:inline-block;width:15px;font-weight:900}.tpc .pro::before{content:'+';color:#7fe08f}.tpc .con::before{content:'−';color:#ff8a7a}
-.tkinfo small{font-size:12.5px;opacity:.75;font-weight:700}
-.tkinfo button{display:flex;align-items:center;justify-content:center;gap:4px;min-height:42px;margin-top:4px;border-radius:12px;background:rgba(255,255,255,.12);font-weight:800;font-size:16px}
-.tkinfo button.buy{background:var(--gold);color:#3a220c;box-shadow:0 3px 0 #a76a12;font-family:"Lilita One";font-size:20px;font-weight:400}.tkinfo button.buy:disabled{background:rgba(0,0,0,.25);color:#e9d6b6;box-shadow:none;opacity:.8}
-.tkinfo button .ci svg{width:22px;height:22px}.tkinfo button.eqd{background:transparent;color:var(--gold)}
-@media (max-width:560px){.tlist{grid-template-columns:1fr}.tnk{flex-direction:column;align-items:stretch;padding:8px 12px 12px}.tkpic{width:auto}.tkpic img{margin:-8px auto -12px}}
+.tside{display:flex;flex-direction:column;gap:6px}
+.mst{padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.06)}.mst.off{opacity:.7}
+.msth{display:flex;align-items:center;gap:10px}.msth small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.7}.msth b{font-family:"Lilita One";font-weight:400;font-size:21px}
+.mst .bar{height:10px;margin:10px 0 4px}.mst .mp{display:flex;align-items:center;flex-wrap:wrap;gap:3px;font-size:12.5px;font-weight:800}.mst .mp .ci svg{width:15px;height:15px;vertical-align:-3px}
+.mst .mx{display:block;margin-top:4px;font-size:12px;opacity:.7;line-height:1.35}
+.tnote{font-size:12.5px;opacity:.75;font-weight:700;text-align:center}
+.tside>button{display:flex;align-items:center;justify-content:center;gap:4px;min-height:48px;border-radius:14px;background:rgba(255,255,255,.12);font-weight:800;font-size:17px}
+.tside>button.sel,.tside>button.buy{background:var(--gold);color:#3a220c;box-shadow:0 3px 0 #a76a12;font-family:"Lilita One";font-size:21px;font-weight:400}
+.tside>button.buy:disabled{background:rgba(0,0,0,.25);color:#e9d6b6;box-shadow:none;opacity:.8}.tside>button .ci svg{width:22px;height:22px}.tside>button.eqd{background:transparent;color:#7fe08f}
+@media (max-width:640px){.trow{gap:6px}.tt{padding:4px 2px 8px;border-radius:14px}.tt b{font-size:15px}.tt small{font-size:10.5px}.tt img{margin:-4px 0 -6px}.tt .mbadge{top:3px;right:3px;height:18px;font-size:12px;padding:0 5px 0 3px}.tt .mbadge svg{width:12px;height:12px}
+  .tcols{grid-template-columns:1fr;gap:12px}.tdet{padding:12px 12px 14px;margin-top:14px}}
+.mw{position:relative;display:inline-block}.mw .mbadge{position:absolute;right:-8px;bottom:2px;height:18px;font-size:12px;padding:0 5px 0 3px}.mw .mbadge svg{width:12px;height:12px}
+.mstnote{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px auto 0;font-size:14px}.mstnote em{font-style:normal;color:#7fe08f;font-weight:800}
+.rname .mtg{color:var(--mc)!important}
 .seatc{display:flex;flex-direction:column;align-items:center;gap:5px}
 .ctype{min-height:34px;padding:0 12px;border-radius:10px;background:rgba(0,0,0,.3);color:var(--gold);font-weight:800;font-size:13px;box-shadow:inset 0 0 0 2px rgba(255,215,150,.18)}
 .ctype:disabled{color:#e9d6b6;opacity:.7}
@@ -666,7 +682,8 @@ canvas.pv-s{width:60px;height:34px;border-radius:8px}
   <div class="card tcard">
     <div class="ghead"><h2>Tanks</h2><div class="gwal"><span class="glv" id="tLv">Level 1</span><div class="wallet inline"><span class="ci"></span><span class="coins">0</span></div></div></div>
     <p class="tsub">Pick the tank you drive in solo and online battles. Every skin fits every tank, and other players can tell your tank type by its shape.</p>
-    <div class="tlist" id="tList"></div>
+    <div class="trow" id="tRow" role="tablist" aria-label="Tank types"></div>
+    <div class="tdet" id="tDet" role="tabpanel"></div>
   </div>
 </div>
 <div id="home" class="screen hpage">
@@ -877,6 +894,7 @@ canvas.pv-s{width:60px;height:34px;border-radius:8px}
     <div class="rtable" id="final" role="table" aria-label="Match stats"></div>
     <div class="awards" id="awards"></div>
     <div class="rcoins"><div class="rxp hide" id="rxp"><span class="lvb" id="rxLv">1</span><div class="rxm"><div class="rxt"><b id="rxTitle">Level 1</b><span class="rxg" id="rxGain">+0 XP</span></div><div class="xpbar"><i id="rxBar"></i></div><small id="rxParts"></small></div></div><div id="reward" class="reward hide" role="status"></div><div id="rtotal" class="rtotal hide"></div></div>
+    <p id="mstNote" class="mstnote hide"></p>
     <p id="chalNote" class="chalnote hide"></p>
     <div class="rbtns"><button id="again" class="big">Rematch</button>
     <p class="status" id="overNote"></p>
@@ -1384,7 +1402,7 @@ function newRound(){
 }
 function startMatch(){
   if(NET.role==='host')return startOnline();
-  G.reseat=false;G.preview=false;G.state='play';G.mods=G.practice?new Set():new Set(LMODS);G.mode=G.practice?'ffa':GMODE;G.paid=false;G.xpd=false;G.xpRes=null;G.newChal=[];$('#lvup').classList.add('hide');resize();
+  G.reseat=false;G.preview=false;G.state='play';G.mods=G.practice?new Set():new Set(LMODS);G.mode=G.practice?'ffa':GMODE;G.paid=false;G.mstRes=null;G.xpd=false;G.xpRes=null;G.newChal=[];$('#lvup').classList.add('hide');resize();
   if(G.solo){const S=G.practice?PRACTICE:SOLO;G.n=TM(G.mode)?4:S.bots+1;G.target=S.target;G.diff=S.diff;
     makePlayers(G.n,[PNAME||'You',...BOTNAMES],[WAL.skin,...BOTNAMES.map(botSkin)],[myLook(),...BOTNAMES.map(()=>({...DEFLOOK,tank:botTank()}))]);
     for(const p of G.players)if(p.i>0){p.bot=newBot(S.diff);p.isBot=true}}
@@ -2442,18 +2460,27 @@ $('#chips').addEventListener('click',e=>{const t=e.target.closest('button.ctype'
   if(G.players[i])G.players[i].skin=WAL.local[i];sfx('pick');renderChips()});
 function renderCoins(){for(const e of document.querySelectorAll('.coins'))e.textContent=WAL.coins}
 let gCol=0,gCat='skin',gFrom='#home',gMode='shop';const gNew=new Set();
-function renderTanks(pop){const cur=myTank();$('#tLv').textContent='Level '+level();
-  $('#tList').innerHTML=TANKS.map(t=>{const own=ownsTank(t.id),on=cur===t.id,short=(t.price||0)-WAL.coins;
-    const btn=on?'<button class="eqd" disabled>Selected</button>':own?`<button data-pick="${t.id}">Select</button>`
-      :`<button class="buy" data-tbuy="${t.id}"${short>0?' disabled':''} aria-label="Buy the ${t.name} for ${t.price} coins"><span class="ci">${COIN}</span>${fmtN(t.price)}</button>`;
-    const note=on?'Your tank':own?'Unlocked':short>0?`${fmtN(short)} more coins, or reach level ${t.lv}`:`Or reach level ${t.lv} to unlock it free`;
-    return`<div class="tnk${on?' eq':''}${own?'':' locked'}${pop===t.id?' pop':''}"><div class="tkpic">${tankImg(COLORS[0],WAL.skin,true,t.id)}</div>
-      <div class="tkinfo"><b>${t.name}</b><p>${t.d}</p>
-        <div class="tbars">${TBARS.map((n,k)=>`<span>${n}</span><i aria-label="${t.bars[k]} of 5">${[0,1,2,3,4].map(j=>`<s class="${j<t.bars[k]?'f':''}"></s>`).join('')}</i>`).join('')}</div>
-        <ul class="tpc">${t.pro.map(x=>`<li class="pro">${x}</li>`).join('')}${t.con.map(x=>`<li class="con">${x}</li>`).join('')}</ul>
-        <small>${note}</small>${btn}</div></div>`}).join('');
+let tView=null;
+function renderTanks(pop){const cur=myTank();if(!TANK[tView])tView=cur;$('#tLv').textContent='Level '+level();
+  $('#tRow').innerHTML=TANKS.map(t=>{const own=ownsTank(t.id),on=t.id===tView,eq=t.id===cur,L=own?mstInfo(t.id).lv:0;
+    return`<button class="tt${on?' on':''}${eq?' eq':''}${own?'':' locked'}" data-v="${t.id}" role="tab" aria-selected="${on}">${tankImg(COLORS[0],WAL.skin,true,t.id)}${mstBadge(L)}
+      <b>${t.name}</b><small>${eq?'✓ Selected':own?'Owned':LOCK+fmtN(t.price)}</small></button>`}).join('');
+  const t=TANK[tView],own=ownsTank(t.id),eq=t.id===cur,short=(t.price||0)-WAL.coins,M=mstInfo(t.id),T=MSTT(M.lv);
+  const btn=eq?'<button class="eqd" disabled>✓ Selected</button>':own?`<button class="sel" data-pick="${t.id}">Drive the ${t.name}</button>`
+    :`<button class="buy" data-tbuy="${t.id}"${short>0?' disabled':''} aria-label="Buy the ${t.name} for ${t.price} coins"><span class="ci">${COIN}</span>${fmtN(t.price)}</button>`;
+  const note=eq?'Your tank in solo and online battles':own?'Unlocked':short>0?`${fmtN(short)} more coins, or reach level ${t.lv} to unlock it free`:`Or reach level ${t.lv} to unlock it free`;
+  $('#tDet').innerHTML=`<div class="tdh"><b>${t.name}</b><p>${t.d}</p></div>
+    <div class="tcols"><div class="tstat"><div class="tbars">${TBARS.map((n,k)=>`<span>${n}</span><i aria-label="${t.bars[k]} of 5">${[0,1,2,3,4].map(j=>`<s class="${j<t.bars[k]?'f':''}"></s>`).join('')}</i>`).join('')}</div>
+        <ul class="tpc">${t.pro.map(x=>`<li class="pro">${x}</li>`).join('')}${t.con.map(x=>`<li class="con">${x}</li>`).join('')}</ul></div>
+      <div class="tside"><div class="mst${own?'':' off'}"><div class="msth">${M.lv?mstBadge(M.lv,true):`<span class="mbadge mbig zero">${MSTAR}<b>0</b></span>`}<div><small>Mastery</small><b>${M.lv?'Level '+M.lv+' · '+T.n:'Not started'}</b></div></div>
+          <div class="bar"><i style="width:${M.lv>=MSTMAX?100:(M.cur/M.need*100).toFixed(1)}%;background:${M.lv?T.c:'var(--gold)'}"></i></div>
+          <small class="mp">${M.lv>=MSTMAX?'Max mastery reached!':`${fmtN(M.cur)} / ${fmtN(M.need)} points to level ${M.lv+1} · pays <span class="ci">${COIN}</span>${mstCoins(M.lv+1)}`}</small>
+          <small class="mx">${fmtN(M.wins)} ${M.wins===1?'win':'wins'} and ${fmtN(M.coins)} coins won with the ${t.name}. ${own?'Each solo or online win gives 50 points plus 1 point per coin it pays.':'Unlock this tank to start its mastery.'}</small></div>
+        <small class="tnote">${note}</small>${btn}</div></div>`;
+  if(pop){const e=$(`#tRow [data-v="${pop}"]`);if(e)e.classList.add('pop')}
   renderCoins()}
-$('#tList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;audio();
+$('#tRow').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b||b.dataset.v===tView)return;audio();sfx('pick');tView=b.dataset.v;renderTanks()});
+$('#tDet').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;audio();
   if(b.dataset.pick){pickTank(b.dataset.pick);sfx('pick');renderTanks(b.dataset.pick);renderProfile()}
   else if(b.dataset.tbuy){if(!buyTank(b.dataset.tbuy))return;sfx('win');renderTanks(b.dataset.tbuy);renderProfile();flushToasts()}});
 const GNOTE={shell:'What your shells look like in solo and online battles.',skin:'Your equipped skin is what everyone sees online. In local battles, tap a tank to pick its skin.',
@@ -2548,7 +2575,7 @@ function showOver(){
   const [mh,mf,mu]=modeCol(),cols=[['Rounds',p=>p.score,''],['Kills',p=>M(p,'kill'),''],['Deaths',p=>M(p,'death'),''],['Hit %',p=>M(p,'shot')?Math.round(M(p,'hit')/M(p,'shot')*100):-1,'%'],[mh,mf,mu]];
   const rows=G.players.slice().sort((a,b)=>(b.score-a.score)||(M(b,'kill')-M(a,'kill'))||(M(a,'death')-M(b,'death')));
   let h=`<div class="rrow hd" role="row" style="--n:${cols.length}"><span role="columnheader" style="text-align:left">Player</span>${cols.map(c=>`<span role="columnheader">${c[0]}</span>`).join('')}</div>`;
-  rows.forEach((p,k)=>{const won=ws.includes(p),pl=p.look&&p.look.plate!=='basic',tags=[sg&&p===me?'<i class="you">You</i>':'',p.look&&p.look.lv&&!p.isBot?`<i class="lvt">Lv ${p.look.lv}</i>`:'',p.isBot?'<i>Bot</i>':'',p.gone?'<i>Left</i>':''].join('');
+  rows.forEach((p,k)=>{const won=ws.includes(p),pl=p.look&&p.look.plate!=='basic',tags=[sg&&p===me?'<i class="you">You</i>':'',p.look&&p.look.lv&&!p.isBot?`<i class="lvt">Lv ${p.look.lv}</i>`:'',p.look&&p.look.mst&&!p.isBot?`<i class="mtg" style="--mc:${MSTT(p.look.mst).c}">${TANK[p.type].name} ★${p.look.mst}</i>`:'',p.isBot?'<i>Bot</i>':'',p.gone?'<i>Left</i>':''].join('');
     h+=`<div class="rrow${sg&&p===me?' me':''}${p.gone?' gone':''}" role="row" style="--n:${cols.length};animation-delay:${.15+k*.09}s${tm?`;box-shadow:inset 4px 0 0 ${TEAMC[team(p)]}${sg&&p===me?',inset 0 0 0 2px rgba(255,197,61,.55)':''}`:''}">
       <div class="rwho" role="cell"><span class="rrank${won?' r1':''}">${won?'★':k+1}</span>${tankImg(p.col,p.skin,false,p.type)}<span class="rname"><b${pl?` class="np" style="${plateCss(p.look.plate)}"`:` style="color:${p.col.lt}"`}>${esc(pname(p))}</b><small>${tags}</small></span></div>
       ${cols.map((c,j)=>{const v=c[1](p);return`<span class="rnum${j===0?' sc':''}${v<=0?' dim':''}" role="cell" data-v="${Math.max(0,v)}" data-u="${v<0?'–':c[2]}" data-k="${k}"></span>`}).join('')}</div>`});
@@ -2559,7 +2586,9 @@ function showOver(){
   $('#rxp').classList.toggle('hide',!(sg&&G.xpRes));
   /* coins: for winning a solo or online match, paid once per match on the winner's own device */
   const rw=$('#reward'),tot=$('#rtotal'),prize=matchPrize(),paid=sg;let gain=0;
-  if(paid&&iWon&&!G.paid){G.paid=true;gain=prize;earn(gain);renderCoins()}
+  if(paid&&iWon&&!G.paid){G.paid=true;gain=prize;earn(gain);if(me&&gain>0){G.mstRes=mstAdd(me.type,gain);if(NET.role==='client')send({t:'look',look:myLook()})}renderCoins()}
+  const mn=$('#mstNote'),mr=G.mstRes;mn.classList.toggle('hide',!mr);
+  if(mr){const I=mstInfo(mr.id);mn.innerHTML=`${mstBadge(I.lv)}<span><b>${TANK[mr.id].name} mastery +${mr.add}</b> · ${I.lv<MSTMAX?`level ${I.lv}, ${I.cur} / ${I.need} to level ${I.lv+1}`:'max level!'}${mr.n>mr.o?` · <em>level up!</em>`:''}</span>`}
   if(sg&&G.xpRes&&!G.xpAnim){G.xpAnim=true;checkAch();animXp(G.xpRes)}
   rw.classList.toggle('hide',!paid);rw.classList.toggle('win',gain>0);tot.classList.toggle('hide',!paid);
   tot.innerHTML=`<span class="ci">${COIN}</span><span>Total</span><b>${WAL.coins-gain}</b>`;
@@ -2772,7 +2801,7 @@ function hubGo(i,instant){i=clamp(i,0,HUB.length-1);hubI=i;const tr=$('#hubTrack
   for(const b of $('#hubnav').children)b.classList.toggle('on',+b.dataset.p===i);
   HUB.forEach((s,k)=>{$(s).inert=k!==i});$('#garage').classList.remove('fromp');pageEnter(HUB[i])}
 function pageEnter(id){if(id==='#home'){renderChalDot();renderProfile();setTimeout(flushToasts,400)}
-  else if(id==='#garage')renderGarage();else if(id==='#tanks'){renderTanks();$('#tanks .card').scrollTop=0}else if(id==='#social')renderSocial();else if(id==='#settings'){setFrom='home';renderSettings()}}
+  else if(id==='#garage')renderGarage();else if(id==='#tanks'){tView=null;renderTanks();$('#tanks .card').scrollTop=0}else if(id==='#social')renderSocial();else if(id==='#settings'){setFrom='home';renderSettings()}}
 function showScreen(id){$('#lvup').classList.add('hide');if(setFloat)floatSettings(false);const hub=HUB.includes(id),was=hubOn();
   for(const s of ['#prof','#acct','#chal','#solo','#menu','#online','#lobby','#over','#paused','#layout'])$(s).classList.toggle('hide',s!==id);
   for(const s of HUB)$(s).classList.remove('hide');$('#hub').classList.toggle('hide',!hub);$('#hubnav').classList.toggle('hide',!hub);
@@ -2855,7 +2884,7 @@ function renderLobby(){
   $('#lobbyPlayers').innerHTML=[0,1,2,3].map(i=>{const e=NET.lobby[i],c=COLORS[i];
     if(e&&e.bot)return`<${ed?'button':'div'} class="chip rdy bot"${ed?` data-rm="${i}" aria-label="Remove bot ${esc(e.name)}"`:''}>${tankImg(c,e.skin,false,e.look&&e.look.tank)}<b style="color:${c.lt}">${esc(e.name)}</b><small class="bot">Bot · ${lv}</small><small>${ed?'tap to remove':'✓ Ready'}</small></${ed?'button':'div'}>`;
     const lk=lookOk(e&&e.look);
-    return e?`<div class="chip${e.ready?' rdy':''}" style="background:${bannerBg(lk.banner,true)}">${tankImg(c,e.skin,false,lk.tank)}<b${lk.plate!=='basic'?` class="np" style="${plateCss(lk.plate)}"`:` style="color:${c.lt}"`}>${esc(e.name||c.name)}</b><small>${[lk.lv?'Lv '+lk.lv:'',i===0?'host':'',i===NET.me?'you':''].filter(Boolean).join(' · ')||'&nbsp;'}${routeTag(e,i)}</small><small class="${e.ready?'rdy':''}">${e.ready?'✓ Ready':'Not ready'}</small></div>`
+    return e?`<div class="chip${e.ready?' rdy':''}" style="background:${bannerBg(lk.banner,true)}"><span class="mw">${tankImg(c,e.skin,false,lk.tank)}${mstBadge(lk.mst)}</span><b${lk.plate!=='basic'?` class="np" style="${plateCss(lk.plate)}"`:` style="color:${c.lt}"`}>${esc(e.name||c.name)}</b><small>${[lk.lv?'Lv '+lk.lv:'',i===0?'host':'',i===NET.me?'you':''].filter(Boolean).join(' · ')||'&nbsp;'}${routeTag(e,i)}</small><small class="${e.ready?'rdy':''}">${e.ready?'✓ Ready':'Not ready'}</small></div>`
       :ed&&i===NET.lobby.length?`<button class="chip add" data-add>${tankImg(c,'classic')}<b>+ Add bot</b><small>or wait for a friend</small></button>`
       :`<div class="chip off">${tankImg(c,'classic')}<b>Open</b><small>waiting…</small></div>`}).join('');
   for(const b of $('#bdiff').children)b.classList.toggle('on',b.dataset.v===NET.bdiff);
@@ -2952,7 +2981,7 @@ function readyText(){const n=NET.lobby.length,k=NET.lobby.filter(e=>e.ready).len
   return `${k}/${n} ready. Waiting for ${wait.length>2?wait.length+' players':wait.join(' and ')}.`}
 function renderReady(){if($('#over').classList.contains('hide')||!NET.role)return;readyBtn($('#again'));$('#overNote').textContent=readyText()}
 function beginMatch(names,skins,mods,mode,bots,bdiff,looks){
-  G.reseat=false;G.preview=false;G.paid=false;G.xpd=false;G.xpRes=null;$('#lvup').classList.add('hide');G.solo=false;G.mods=new Set((Array.isArray(mods)?mods:[]).filter(modOk));touches.clear();
+  G.reseat=false;G.preview=false;G.paid=false;G.mstRes=null;G.xpd=false;G.xpRes=null;$('#lvup').classList.add('hide');G.solo=false;G.mods=new Set((Array.isArray(mods)?mods:[]).filter(modOk));touches.clear();
   G.mode=modeOk(mode)?mode:'ffa';G.diff=Object.hasOwn(DIFF,bdiff)?bdiff:'normal';G.newChal=[];G.hill=null;G.flags=null;G.coins=[];
   makePlayers(G.n,names,skins||[],Array.isArray(looks)?looks:[]);
   for(const i of Array.isArray(bots)?bots:[])if(G.players[i])G.players[i].isBot=true;G.round=0;G.mt=0;G.layout=-1;G.state='play';G.overT=0;G.result=null;G.count=0;G.goT=0;G.bullets=[];G.pups=[];G.parts=[];
@@ -3156,14 +3185,25 @@ function buyCos(c,id){const k=cosItem(c,id);if(!k||!k.price||owns(c,id)||WAL.coi
 const ownsTank=id=>{const t=TANK[id];return!!t&&(!t.price||level()>=t.lv||PROF.own.has('tank:'+id))};
 const myTank=()=>{const id=tankOk(PROF.eq.tank);return ownsTank(id)?id:'std'};
 const ltOf=i=>ownsTank(LT[i])?LT[i]:'std';
+/* tank mastery (levels 0-10): every solo or online win with a tank gives it 50 points, plus 1 point for each coin the win pays.
+   Points live in the lifetime stats (mw_<tank> wins, mc_<tank> coins), so they add up across devices. Every level pays coins. */
+const MST=[0,100,250,450,700,1000,1400,1900,2500,3200,4000],MSTMAX=10,MSTWIN=50;
+const mstCoins=L=>25*L;
+function mstInfo(id){const w=+PROF.s['mw_'+id]||0,c=+PROF.s['mc_'+id]||0,p=w*MSTWIN+c;let L=0;while(L<MSTMAX&&p>=MST[L+1])L++;
+  return{lv:L,pts:p,cur:p-MST[L],need:L<MSTMAX?MST[L+1]-MST[L]:0,wins:w,coins:c}}
+const MSTT=L=>L>=10?{n:'Master',c:'#8ff0ff',d:'#2a7fa6'}:L>=7?{n:'Gold',c:'#ffd54a',d:'#b07a10'}:L>=4?{n:'Silver',c:'#e3e9f0',d:'#7d8a99'}:L>=1?{n:'Bronze',c:'#e39a5c',d:'#8a4d1c'}:{n:'Not started',c:'#6a5a48',d:'#3a2c20'};
+const MSTAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5-4.9-4.6 6.6-.8z" fill="currentColor"/></svg>';
+const mstBadge=(L,big)=>L>0?`<span class="mbadge${big?' mbig':''}" style="--mc:${MSTT(L).c};--md:${MSTT(L).d}" aria-label="Mastery level ${L}">${MSTAR}<b>${L}</b></span>`:'';
+function mstAdd(id,coins){const o=mstInfo(id).lv;PROF.s['mw_'+id]=(+PROF.s['mw_'+id]||0)+1;PROF.s['mc_'+id]=(+PROF.s['mc_'+id]||0)+Math.max(0,coins|0);saveProf();
+  const n=mstInfo(id).lv;for(let L=o+1;L<=n;L++){earn(mstCoins(L));toast({mst:id,L})}return{id,add:MSTWIN+Math.max(0,coins|0),o,n}}
 function pickTank(id){if(!ownsTank(id))return;PROF.eq.tank=id;saveProf()}
 function buyTank(id){const t=TANK[id];if(!t||!t.price||ownsTank(id)||WAL.coins<t.price)return false;
   WAL.coins-=t.price;PROF.own.add('tank:'+id);saveWallet();saveProf();pickTank(id);checkAch();return true}
 const ownedCount=()=>CATS.reduce((n,c)=>n+catItems(c).filter(k=>!k.dev&&(k.price||k.lv||k.prem!=null)&&owns(c,k.id)).length,0);
 /* what other players see of you: sent to online rooms */
-const DEFLOOK={shell:'basic',trail:'basic',boom:'basic',plate:'basic',banner:'basic',lv:0,tank:'std'};
-const myLook=()=>({shell:equipped('shell'),trail:equipped('trail'),boom:equipped('boom'),plate:equipped('plate'),banner:equipped('banner'),lv:level(),tank:myTank()});
-const lookOk=o=>o&&typeof o==='object'?{shell:cosOk('shell',o.shell),trail:cosOk('trail',o.trail),boom:cosOk('boom',o.boom),plate:cosOk('plate',o.plate),banner:cosOk('banner',o.banner),lv:clamp(o.lv|0,0,MAXLV),tank:tankOk(o.tank)}:{...DEFLOOK};
+const DEFLOOK={shell:'basic',trail:'basic',boom:'basic',plate:'basic',banner:'basic',lv:0,tank:'std',mst:0};
+const myLook=()=>({shell:equipped('shell'),trail:equipped('trail'),boom:equipped('boom'),plate:equipped('plate'),banner:equipped('banner'),lv:level(),tank:myTank(),mst:mstInfo(myTank()).lv});
+const lookOk=o=>o&&typeof o==='object'?{shell:cosOk('shell',o.shell),trail:cosOk('trail',o.trail),boom:cosOk('boom',o.boom),plate:cosOk('plate',o.plate),banner:cosOk('banner',o.banner),lv:clamp(o.lv|0,0,MAXLV),tank:tankOk(o.tank),mst:clamp(o.mst|0,0,MSTMAX)}:{...DEFLOOK};
 const plateOf=p=>{const id=p&&p.look?p.look.plate:'basic';return id!=='basic'?cosItem('plate',id)||null:null};
 function bannerBg(id,dim){return(dim?'linear-gradient(90deg,rgba(24,14,6,.7),rgba(24,14,6,.2)),':'')+cosItem('banner',cosOk('banner',id)).bg}
 function plateCss(id){const k=cosItem('plate',cosOk('plate',id));if(k.id==='basic')return'';
@@ -3450,6 +3490,7 @@ function toast(o){TQ.push(o);
 function flushToasts(){if(tBusy||!TQ.length||holdToasts()||!$('#lvup').classList.contains('hide')||!$('#tut').classList.contains('hide'))return;
   tBusy=true;const o=TQ.shift(),el=document.createElement('div');el.className='toast';el.setAttribute('role','status');
   if(o.msg)el.innerHTML=`<span class="medal cl">${CLOUDI}</span><span><small>Account</small><b>${esc(o.msg)}</b><em>${esc(o.sub||'')}</em></span>`;
+  else if(o.mst){const T=MSTT(o.L);el.innerHTML=`<span class="medal" style="--mc:${T.c};--md:${T.d}">${MSTAR}</span><span><small>Tank mastery</small><b>${TANK[o.mst].name} · Level ${o.L}</b></span><span class="tr"><span class="ci">${COIN}</span>+${mstCoins(o.L)}</span>`}
   else{const {a,t}=o,T=TIERS[t-1];el.innerHTML=`${medal(a,t)}<span><small>Achievement unlocked</small><b>${a.name} · ${T.n}</b></span><span class="tr"><span class="ci">${COIN}</span>+${T.r}</span>`}
   $('#toasts').appendChild(el);sfx('win');renderCoins();
   setTimeout(()=>{el.classList.add('out');setTimeout(()=>{el.remove();tBusy=false;flushToasts()},380)},2600)}

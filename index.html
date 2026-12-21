@@ -235,7 +235,7 @@ input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
 .skin.pop{animation:pop .5s}
 .skin.elite{position:relative;background:linear-gradient(165deg,rgba(130,80,230,.3),rgba(25,12,50,.45));box-shadow:inset 0 0 0 2px rgba(196,160,255,.55)}
 .skin.elite.eq{box-shadow:inset 0 0 0 2px var(--gold)}
-.etag{position:absolute;top:8px;left:8px;padding:2px 8px;border-radius:8px;background:linear-gradient(#e6d2ff,#9a6cf5);color:#22104a;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 2px 0 #5b3aa8}
+.etag{position:absolute;z-index:3;top:8px;left:8px;pointer-events:none;padding:2px 8px;border-radius:8px;background:linear-gradient(#e6d2ff,#9a6cf5);color:#22104a;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 2px 0 #5b3aa8}
 .chrow .swap{flex:none;min-width:44px;min-height:44px;padding:0 10px;border-radius:12px;background:rgba(255,255,255,.08);color:#e9d6b6;font-weight:800;font-size:14px;display:flex;align-items:center;gap:3px}
 .chrow .swap{background:transparent;box-shadow:inset 0 0 0 2px rgba(255,255,255,.16);padding:0 10px 0 7px}
 .chrow .swap>svg{width:18px;height:18px;flex:none}.chrow .swap .ci svg{width:13px;height:13px;vertical-align:-2px}
@@ -1191,7 +1191,12 @@ const SFX={
   hit:t=>{tone(t,.14,820,160,'square',.1);noise(t,.12,3500,900,'highpass',.3)},
   ping:t=>{tone(t,.06,1500,950,'sine',.07)},
   crate:t=>{noise(t,.22,700,180,'bandpass',.6);tone(t,.1,220,90,'triangle',.15)},
-  pick:t=>{[523,659,784,1047].forEach((f,i)=>tone(t+i*.065,.14,f,f*1.01,'triangle',.18))},
+  pick:t=>{tone(t,.05,1100,760,'triangle',.16)},
+  buy:t=>{[523,659,784,1047].forEach((f,i)=>tone(t+i*.065,.14,f,f*1.01,'triangle',.18))},
+  round:t=>{[523,659,784,1047].forEach((f,i)=>tone(t+i*.065,.14,f,f*1.01,'triangle',.18))},
+  victory:t=>{[523,659,784].forEach((f,i)=>tone(t+i*.11,.16,f,f,'triangle',.22));[1047,784,659].forEach(f=>tone(t+.36,1,f,f*1.004,'triangle',.13));tone(t+.36,1,523,523,'square',.035);
+    [1568,2093].forEach((f,i)=>tone(t+.5+i*.09,.3,f,f,'sine',.05))},
+  defeat:t=>{[392,370,349].forEach((f,i)=>tone(t+i*.3,.32,f,f*.97,'triangle',.19));tone(t+.9,.9,330,294,'triangle',.19);tone(t+.9,.9,165,147,'sine',.16)},
   shield:t=>{tone(t,.25,1300,380,'triangle',.18)},
   beep:t=>{tone(t,.14,520,520,'sine',.22)},
   go:t=>{tone(t,.35,880,880,'sine',.25);tone(t,.35,1320,1320,'sine',.12)},
@@ -1530,12 +1535,12 @@ function rushUpdate(dt){
 function roundWon(w){
   const ws=winners(w);for(const p of ws){p.score++;st(p,'round')}
   G.result={w,t:2.8};
-  if(w&&w.score>=G.target){G.state='over';G.overT=1.6;fx('sfx','win');
+  if(w&&w.score>=G.target){G.state='over';G.overT=1.6;fx('end',w.i);
     for(const p of G.players)st(p,'play');
     const bots=G.players.some(p=>p.isBot);
     for(const p of ws){st(p,'win');if(NET.role)st(p,'winOnline');if(bots&&G.diff==='hard')st(p,'winHard');
       if(KH(G.mode))st(p,'winKoth');if(GL(G.mode)==='ctf')st(p,'winCtf');if(GL(G.mode)==='coins')st(p,'winRush');if(TM(G.mode))st(p,'winTeams');if(G.mods&&G.mods.size)st(p,'modwin')}}
-  else fx('sfx','pick');
+  else fx('sfx','round');
 }
 /* challenge progress: counted on the device of the player it belongs to (solo and online only) */
 function st(p,k,n){if(!p)return;msAdd(p,k,n);if(!p.isBot)fx('st',p.i,k,n||1)}
@@ -1814,6 +1819,8 @@ function explosion(x,y,col){
 /* every visible or audible effect of the simulation goes through fx(), so the host can replay it on the other devices */
 const FX={
   sfx:n=>sfx(n),
+  /* the match is over: a fanfare, or a sad tune on the device of a player who lost */
+  end:wi=>{const w=G.players.find(q=>q.i===wi),me=single()?G.players[meI()]:null;sfx(me&&!(w&&winners(w).includes(me))?'defeat':'victory')},
   dry:i=>{if(mine(i))sfx('dry')},
   reload:i=>{if(mine(i))sfx('reload')},
   muzzle:(x,y,a0)=>{
@@ -2520,7 +2527,7 @@ function renderTanks(pop){const cur=myTank();if(!TANK[tView])tView=cur;$('#tLv')
 $('#tRow').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b||b.dataset.v===tView)return;audio();sfx('pick');tView=b.dataset.v;renderTanks()});
 $('#tDet').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;audio();
   if(b.dataset.pick){pickTank(b.dataset.pick);sfx('pick');renderTanks(b.dataset.pick);renderProfile()}
-  else if(b.dataset.tbuy){if(!buyTank(b.dataset.tbuy))return;sfx('win');renderTanks(b.dataset.tbuy);renderProfile();flushToasts()}});
+  else if(b.dataset.tbuy){if(!buyTank(b.dataset.tbuy))return;sfx('buy');renderTanks(b.dataset.tbuy);renderProfile();flushToasts()}});
 const GNOTE={shell:'What your shells look like in solo and online battles.',skin:'Your equipped skin is what everyone sees online. In local battles, tap a tank to pick its skin.',
   trail:'The streak behind every shell you fire in solo and online battles.',boom:'Plays when one of your shells destroys a tank.',
   plate:'Your name on the scoreboard, in online rooms and on the results screen.',banner:'The background of your profile card, on the home screen and in online rooms.'};
@@ -2549,7 +2556,7 @@ $('#garage').addEventListener('click',e=>{const b=e.target.closest('button');if(
   if(b.dataset.m||b.dataset.gm){const m=b.dataset.m||b.dataset.gm;if(m!==gMode){gMode=m;gNew.clear();sfx('pick');renderGarage();$('#garage .card').scrollTop=0}return}
   if(b.dataset.c){gCol=+b.dataset.c;renderGarage();return}
   if(b.dataset.eq){equip(gCat,b.dataset.eq);sfx('pick');renderGarage(b.dataset.eq);renderProfile();return}
-  if(b.dataset.buy){if(!buyCos(gCat,b.dataset.buy))return;gNew.add(gCat+':'+b.dataset.buy);sfx('win');renderGarage(b.dataset.buy);renderProfile();flushToasts()}});
+  if(b.dataset.buy){if(!buyCos(gCat,b.dataset.buy))return;gNew.add(gCat+':'+b.dataset.buy);sfx('buy');renderGarage(b.dataset.buy);renderProfile();flushToasts()}});
 $('#garageBack').addEventListener('click',()=>{if(gFrom==='#prof')openProfile();else showScreen('#home');renderCoins()});
 function segment(id,cb){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   for(const x of $(id).children)x.classList.toggle('on',x===b);cb(+b.dataset.n)})}
@@ -2865,7 +2872,7 @@ addEventListener('keydown',e=>{if(!hubOn()||G.state==='play'||e.altKey||e.ctrlKe
   hub.addEventListener('pointerup',e=>end(e,false));hub.addEventListener('pointercancel',e=>end(e,true))})();
 $('#goChal').addEventListener('click',()=>{audio();sfx('pick');showScreen('#chal');renderChal();$('#chal .card').scrollTop=0});
 $('#chalBack').addEventListener('click',()=>showScreen('#home'));
-$('#chal').addEventListener('click',e=>{const sw=e.target.closest('button.swap');if(sw){if(swapCh(sw.dataset.sw)){sfx('pick');renderChal();renderChalDot()}return}
+$('#chal').addEventListener('click',e=>{const sw=e.target.closest('button.swap');if(sw){if(swapCh(sw.dataset.sw)){sfx('buy');renderChal();renderChalDot()}return}
   const b=e.target.closest('button.claim');if(!b)return;
   const c=chList().find(x=>x.id===b.dataset.cl);if(!c||c.cl||c.p<c.n)return;
   (c.per==='d'?CH.dc:CH.wc).push(c.id);saveCh();earn(c.r);checkAch();sfx('win');renderChal()});

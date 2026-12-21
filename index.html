@@ -1027,9 +1027,11 @@ function saveMods(){try{localStorage.setItem('tanky-mods',JSON.stringify([...LMO
 const mod=id=>!!(G.mods&&G.mods.has(id));
 const maxHp=p=>mod('onehit')?1:TT(p).hp;
 const modsLine=()=>G.mods?[...G.mods].map(id=>(MODS.find(m=>m.id===id)||{}).name).filter(Boolean).join(' · '):'';
-const winPrize=n=>30+15*Math.max(0,n-2);
+const winPrize=n=>60+30*Math.max(0,n-2);
+/* every finished solo or online match also pays for the tanks you destroyed, win or lose */
+const KILLC=3,KILLMAX=30,killPrize=k=>Math.min(KILLMAX,KILLC*Math.max(0,k|0));
 /* solo coins: harder bots and more of them pay more */
-const SOLOPRIZE={easy:[5,8,10],normal:[12,18,24],hard:[25,35,45]};
+const SOLOPRIZE={easy:[10,15,20],normal:[25,35,45],hard:[50,70,90]};
 const soloPrize=(d,b)=>(SOLOPRIZE[d]||SOLOPRIZE.normal)[clamp(b|0,1,3)-1];
 /* game modes: a goal (Battle, King of the Hill, ...) that can be played alone or in teams of two.
    A mode is written as the goal plus '+teams' when teams are on: 'ffa', 'koth', 'ffa+teams', 'koth+teams', ...
@@ -2649,13 +2651,14 @@ function showOver(){
   $('#rxp').classList.toggle('hide',!(sg&&G.xpRes));
   /* coins: for winning a solo or online match, paid once per match on the winner's own device */
   const rw=$('#reward'),tot=$('#rtotal'),prize=matchPrize(),paid=sg;let gain=0;
-  if(paid&&iWon&&!G.paid){G.paid=true;gain=prize;earn(gain);if(me&&gain>0){G.mstRes=mstAdd(me.type,gain);if(NET.role==='client')send({t:'look',look:myLook()})}renderCoins()}
+  const kills=me?M(me,'kill'):0,kb=paid&&me?killPrize(kills):0,ktx=kills+' tank'+(kills>1?'s':'')+' destroyed';
+  if(paid&&me&&(iWon||kb>0)&&!G.paid){G.paid=true;gain=(iWon?prize:0)+kb;earn(gain);if(iWon&&gain>0){G.mstRes=mstAdd(me.type,gain);if(NET.role==='client')send({t:'look',look:myLook()})}renderCoins()}
   const mn=$('#mstNote'),mr=G.mstRes;mn.classList.toggle('hide',!mr);
   if(mr){const I=mstInfo(mr.id);mn.innerHTML=`${mstBadge(I.lv)}<span><b>${TANK[mr.id].name} mastery +${mr.add}</b> · ${I.lv<MSTMAX?`level ${I.lv}, ${I.cur} / ${I.need} to level ${I.lv+1}`:'max level!'}${mr.n>mr.o?` · <em>level up!</em>`:''}</span>`}
   if(sg&&G.xpRes&&!G.xpAnim){G.xpAnim=true;checkAch();animXp(G.xpRes)}
   rw.classList.toggle('hide',!paid);rw.classList.toggle('win',gain>0);tot.classList.toggle('hide',!paid);
   tot.innerHTML=`<span class="ci">${COIN}</span><span>Total</span><b>${WAL.coins-gain}</b>`;
-  if(gain){rw.innerHTML=`<span class="ci">${COIN}</span><b>+0</b><span>coins for the win</span>`;
+  if(gain){rw.innerHTML=`<span class="ci">${COIN}</span><b>+0</b><span>${iWon?(kb?`coins: ${prize} for the win + ${kb} for ${ktx}`:'coins for the win'):`coins for ${ktx} · a win pays ${prize}`}</span>`;
     const n=rw.querySelector('b');setTimeout(()=>{sfx('pick');countUp(n,gain,900,0,x=>'+'+x)},500);
     setTimeout(()=>{coinBurst(rw.querySelector('.ci'),tot.querySelector('.ci'),Math.min(10,3+gain/10|0));
       setTimeout(()=>{const b=tot.querySelector('b'),t0=WAL.coins-gain,s0=performance.now();sfx('coin');
@@ -2734,7 +2737,7 @@ function renderSolo(){
   for(const b of $('#sdiff').children)b.classList.toggle('on',b.dataset.v===SOLO.diff);
   for(const b of $('#sft').children)b.classList.toggle('on',+b.dataset.n===SOLO.target);
   const tm=TM(GMODE);$('#sbots').classList.toggle('ro',tm);if(tm)for(const b of $('#sbots').children)b.classList.toggle('on',b.dataset.n==='3');
-  $('#soloPrize').innerHTML=`<span class="ci">${COIN}</span>Win the match: ${soloPrize(SOLO.diff,tm?2:SOLO.bots)} coins`}
+  $('#soloPrize').innerHTML=`<span class="ci">${COIN}</span>Win the match: ${soloPrize(SOLO.diff,tm?2:SOLO.bots)} coins, +${KILLC} for every tank you destroy`}
 $('#sbots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SOLO.bots=+b.dataset.n;saveSolo();renderSolo()});
 $('#sdiff').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SOLO.diff=b.dataset.v;saveSolo();renderSolo()});
 $('#sft').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SOLO.target=+b.dataset.n;saveSolo();renderSolo()});

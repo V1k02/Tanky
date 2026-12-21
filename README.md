@@ -134,12 +134,13 @@ Tanky also plays with the device held upright. The arena turns a quarter turn so
 
   | Bots | Easy | Normal | Hard |
   |---|---|---|---|
-  | 1 | 5 | 12 | 25 |
-  | 2 | 8 | 18 | 35 |
-  | 3 | 10 | 24 | 45 |
+  | 1 | 10 | 25 | 50 |
+  | 2 | 15 | 35 | 70 |
+  | 3 | 20 | 45 | 90 |
 
   (Teams 2v2 pays the 2-bot amount, since you have a teammate.)
-- Win an **online** match to earn 30 coins for beating one other person, plus 15 for each extra person (45 with 3 people, 60 with 4). In Teams, both winners get paid. A room with only you and bots pays like solo.
+- Win an **online** match to earn 60 coins for beating one other person, plus 30 for each extra person (90 with 3 people, 120 with 4). In Teams, both winners get paid. A room with only you and bots pays like solo.
+- Every finished solo or online match also pays **3 coins for each tank you destroy** (up to 30), even if you lose. The results screen shows the split, for example "35 for the win + 9 for 3 tanks destroyed".
 - Finish **challenges** for more coins (below). Local battles don't pay coins.
 - Level up for more coins: every level pays them (see Profile, levels and achievements above), and so does every achievement tier.
 - Buy items in the **Shop** page and equip them in the **Garage** (the switch at the top of the same page). Both have six tabs. Each item either costs coins or unlocks at a level (shown with a lock); shells, trails, explosions and nameplates play live previews. Prices go up with how fancy an item is, and each tab ends with an **Elite** item (purple card): the most expensive things in the game.
@@ -166,7 +167,7 @@ Four tank types drive and shoot differently. Every skin fits every type, and eac
 
 - **How to spot them:** the Scout is small with a pointed nose plate and a rear spoiler. The Heavy is big, with riveted armour over its tracks, a square turret and a thick gun with a muzzle brake. The Sniper has a very long gun and a scope on its turret. The pirate ship changes size and cannon the same way. Heavy shells look bigger and Sniper shells smaller.
 - **Picking one:** the **Tanks** page shows the four tanks side by side at the top. Tap one to see its stats, pros and cons, and its mastery underneath, with a button to drive it or buy it. Your chosen type is used in solo and online battles and is saved with your account. In a **local battle**, tap the tank type under each seat's tank to pick its type from the ones you own.
-- **Mastery:** each tank type has its own mastery, from level 0 to 10. Every solo or online match you win with a tank gives it 50 mastery points, plus 1 point for each coin the win pays (a Normal 1-bot win: 50 + 12 = 62 points; a 4-player online win: 50 + 60 = 110 points).
+- **Mastery:** each tank type has its own mastery, from level 0 to 10. Every solo or online match you win with a tank gives it 50 mastery points, plus 1 point for each coin the win pays, kill coins included (a Normal 1-bot win with 2 kills: 50 + 25 + 6 = 81 points; a 4-player online win with no kills: 50 + 120 = 170 points).
 
   | Mastery level | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
   |---|---|---|---|---|---|---|---|---|---|---|

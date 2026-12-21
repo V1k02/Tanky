@@ -596,6 +596,24 @@ canvas.pv-s{width:60px;height:34px;border-radius:8px}
 .mtile svg{width:46px;height:46px}
 .mtile:nth-child(2){animation-delay:.08s}.mtile:nth-child(3){animation-delay:.16s}.mtile:nth-child(4){animation-delay:.24s}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.tkgrid .mtile{position:relative;gap:0;padding:4px 4px 8px}.tkgrid img{width:86px;height:75px;margin:10px 0 -2px;animation:bobp 2.4s ease-in-out infinite}
+.tkgrid .mtile:nth-child(2) img{animation-delay:.3s}.tkgrid .mtile:nth-child(3) img{animation-delay:.6s}.tkgrid .mtile:nth-child(4) img{animation-delay:.9s}
+.tkgrid small{font-family:Nunito,system-ui;font-size:12px;font-weight:800;opacity:.75;margin-top:2px}.tkgrid .mbadge{position:absolute;top:5px;right:5px;transform:scale(.85);transform-origin:100% 0}
+.tlv{position:absolute;left:28px;top:30px;width:150px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.tlv .lvb{width:72px;height:72px;font-size:34px}.tlv .lvb.pop{animation:lvpop .5s}
+.tlv .xb{width:140px;height:12px;border-radius:6px;background:rgba(120,70,20,.25);overflow:hidden}.tlv .xb i{display:block;height:100%;width:10%;border-radius:6px;background:linear-gradient(90deg,#7fe08f,#3fbf6a);animation:xpfill 2.4s ease-in infinite}
+@keyframes xpfill{0%{width:8%}85%,100%{width:100%}}
+.tlv small{font-family:"Lilita One";color:#4a2c10;font-size:20px}
+.tch{position:absolute;left:200px;top:26px;width:216px;display:flex;flex-direction:column;gap:9px}
+.tch div{background:rgba(255,250,235,.6);border-radius:12px;padding:8px 11px;color:#4a2c10;font-weight:800;font-size:14px;box-shadow:0 3px 0 rgba(120,70,20,.25);animation:rise .5s backwards;display:flex;flex-wrap:wrap;justify-content:space-between}
+.tch div:nth-child(2){animation-delay:.12s}.tch div:nth-child(3){animation-delay:.24s}.tch b{color:#2f8a4a}
+.tch .b{flex-basis:100%;height:7px;border-radius:4px;background:rgba(120,70,20,.2);margin-top:6px;overflow:hidden}.tch .b i{display:block;height:100%;background:#f0a92a}
+.tnav{position:absolute;left:50%;top:44px;transform:translateX(-50%);display:flex;gap:4px;padding:6px;border-radius:26px;background:rgba(40,24,12,.88);box-shadow:0 6px 0 rgba(60,35,12,.25)}
+.tnb{display:flex;flex-direction:column;align-items:center;gap:1px;width:74px;padding:7px 0 6px;border-radius:20px;color:#e9d6b4;font-size:12px;font-weight:800;animation:tnon 5s infinite}
+.tnb svg{width:24px;height:24px}
+@keyframes tnon{0%,19%{background:#f5c03f;color:#4a2a08;box-shadow:0 3px 0 #a76a12}20%,100%{background:transparent;color:#e9d6b4;box-shadow:none}}
+.tswipe{position:absolute;left:50%;top:128px;transform:translateX(-50%);font-family:"Lilita One";font-size:22px;color:#7a4a08;animation:swp 1.6s ease-in-out infinite}
+@keyframes swp{50%{transform:translateX(calc(-50% - 14px))}}
 .cstack{position:absolute;display:flex;align-items:center;gap:6px;font-family:"Lilita One";font-size:34px;color:#7a4a08}
 .cstack .ci svg{width:44px;height:44px;animation:spin 2.4s linear infinite}
 @keyframes spin{50%{transform:scaleX(.2)}}
@@ -664,7 +682,7 @@ canvas.pv-s{width:60px;height:34px;border-radius:8px}
   .rrow{grid-template-columns:minmax(0,1fr) repeat(var(--n),42px);padding:5px 6px;gap:2px}.rrow.hd{font-size:9px;letter-spacing:0}
   .rwho img{display:none}.award small.ad{display:none}.award{padding-right:12px}.awards{gap:6px}.rname b{font-size:18px}.rnum{font-size:19px}.rnum.sc{font-size:22px}.rrank{width:22px;height:22px;font-size:14px}}
 @media (max-height:620px){.tstage{height:140px}.tutbody p.tx{min-height:0}.res{padding:14px 20px}.rbadge{width:52px;height:52px}#winner{font-size:38px}.rrow{padding:3px 8px;margin-bottom:4px}}
-@media (prefers-reduced-motion:reduce){.logo,.skin.pop,.reward.win,.reward .ci svg,.res,.rbadge,.rrow,.award,.tutbody,.mtile,.confetti,.cfly{animation:none!important}.confetti{display:none}}
+@media (prefers-reduced-motion:reduce){.logo,.skin.pop,.reward.win,.reward .ci svg,.res,.rbadge,.rrow,.award,.tutbody,.mtile,.tkgrid img,.tch div,.tnb,.tswipe,.xb i,.confetti,.cfly{animation:none!important}.confetti{display:none}}
 </style>
 </head>
 <body>
@@ -3639,7 +3657,7 @@ const PRACTICE={bots:1,diff:'easy',target:3};
 function pupImg(type){const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d');g.scale(2,2);g.translate(12,12);pupIcon(g,type,PUPS[type].c);return c.toDataURL()}
 const dots=n=>Array.from({length:n},()=>`<span class="sp" style="left:${Math.random()*96}%;top:${Math.random()*94}%"></span>`).join('');
 const TSTEPS={
-  hi:{t:'Welcome to Tanky!',x:'Drive a little tank, bounce shells off the walls and be the last one rolling. This quick tour takes about a minute.',next:"Let's go",
+  hi:{t:'Welcome to Tanky!',x:'Drive a little tank, bounce shells off the walls and be the last one rolling. This quick tour takes a minute or two.',next:"Let's go",
     art:()=>`${dots(16)}<span class="wl" style="left:200px;top:120px;width:40px;height:50px"></span><span class="cr" style="left:206px;top:44px"></span>
       <span class="tk hi-a">${tankImg(COLORS[0],WAL.skin)}</span><span class="tk hi-b">${tankImg(COLORS[1],'classic')}</span><span class="hi-shell"></span>`},
   name:{t:'What should we call you?',x:'Your name shows on the home screen, on the scoreboard in solo battles and to other players online.',next:"That's me!",
@@ -3647,7 +3665,7 @@ const TSTEPS={
   drive:{t:'Drive with the left stick',x:'Put your thumb down near the stick and drag. Tanks have momentum, so let go to brake. Ice is slippery and mud slows you down.',
     art:()=>`${dots(14)}<span class="wl" style="left:110px;top:70px;width:70px;height:46px"></span><span class="tk a-drive" style="transform-origin:33px 28px">${tankImg(COLORS[0],WAL.skin)}</span>
       <span class="stick a-knob" style="left:322px;top:52px"><i></i><span class="thumb"></span></span>`},
-  shoot:{t:'Fire with the right stick',x:'Drag to aim the turret and let go to fire; a quick tap fires straight ahead. You get 5 shells, then a short reload. Shells bounce off walls, so mind your own!',
+  shoot:{t:'Fire with the right stick',x:'Drag to aim the turret and let go to fire; a quick tap fires straight ahead. Each tank carries a few shells, then reloads. Shells bounce off walls, so mind your own!',
     art:()=>`${dots(12)}<span class="wl" style="left:150px;top:-8px;width:140px;height:24px"></span>
       <span class="tk" style="transform:translate(60px,76px)">${tankImg(COLORS[0],WAL.skin)}</span><span class="pips" style="left:74px;top:62px"><b></b><b></b><b></b><b></b><b></b></span>
       <span class="aimline" style="left:122px;top:102px;width:117px;transform:rotate(-44deg)"></span><span class="flash" style="left:122px;top:104px"></span>
@@ -3664,12 +3682,20 @@ const TSTEPS={
       <span class="mtile"><svg viewBox="0 0 64 64"><ellipse cx="32" cy="46" rx="26" ry="11" fill="#ffc53d" opacity=".5"/><ellipse cx="32" cy="46" rx="26" ry="11" fill="none" stroke="#a76a12" stroke-width="3" stroke-dasharray="7 5"/><rect x="30" y="10" width="4" height="36" fill="#6b4a2c"/><path d="M34 11h18l-5 7 5 7H34z" fill="#e8484a"/></svg>King of the Hill</span>
       <span class="mtile"><svg viewBox="0 0 64 64"><rect x="12" y="10" width="4" height="44" fill="#6b4a2c"/><path d="M16 11h16l-4 6 4 6H16z" fill="#ff9440"/><rect x="44" y="10" width="4" height="44" fill="#6b4a2c"/><path d="M48 11h14l-4 6 4 6H48z" fill="#45c8ff"/></svg>Capture the Flag</span>
       <span class="mtile"><span style="display:block;width:46px;height:46px">${COIN}</span>Coin Rush</span></div>`},
-  coins:{t:'Win coins, unlock skins',x:'Win solo and online matches and finish daily and weekly challenges to earn coins. Spend them on new tank skins in the Shop: swipe right on the home screen or tap Shop at the bottom.',
+  tanks:{t:'Choose your tank',x:'Standard is the all-rounder. Scout is fast but fragile, Heavy is slow but tough, and Sniper hits hard from far away. Unlock them on the Tanks page by levelling up or with coins. Win with a tank to raise its mastery for bonus coins.',
+    art:()=>`<div class="mgrid tkgrid">${TANKS.map((t,i)=>`<span class="mtile">${i===0?mstBadge(3):''}${tankImg(COLORS[i],WAL.skin,false,t.id)}${t.name}<small>${['All-round','Fast','Tough','Long shots'][i]}</small></span>`).join('')}</div>`},
+  grow:{t:'Level up as you play',x:'Every solo and online match gives XP. New levels unlock tanks, skins and other cosmetics. Achievements and the daily and weekly challenges (tap Challenges on the home screen) pay coins too.',
+    art:()=>`${dots(8)}<div class="tlv"><span class="lvb" id="tutLv">4</span><span class="xb"><i></i></span><small>+120 XP</small></div>
+      <div class="tch"><div>Destroy 8 tanks<span class="b"><i style="width:62%"></i></span></div><div>Win a match <b>✓ +20</b></div><div>Victor · Bronze <b>+10</b></div></div>`},
+  coins:{t:'Win coins, fill your Garage',x:'Win solo and online matches to earn coins. Spend them in the Shop on skins, shells, trails, explosions, nameplates and banners, from cheap ones up to rare Elite items. Every skin fits every tank.',
     art:()=>`${dots(10)}<span class="cstack" style="left:34px;top:62px"><span class="ci">${COIN}</span><span id="tutCoin">+0</span></span>
-      <span class="skinrow" style="left:200px;top:58px">${[SKINS[1],SKINS[3],SKINS[5]].filter(Boolean).map((k,i)=>tankImg(COLORS[i],k.id)).join('')}</span>`,last:true}};
+      <span class="skinrow" style="left:200px;top:58px">${['dots','tiger','holo'].map((id,i)=>tankImg(COLORS[i],id,false,['std','scout','heavy'][i])).join('')}</span>`},
+  nav:{t:'Find your way around',x:'Swipe sideways on the home screen or tap the bar at the bottom: Shop, Tanks, Home, Online (friends and the weekly leaderboard) and Settings. Ready to roll?',
+    art:()=>`${dots(10)}<div class="tnav">${[...document.querySelectorAll('#hubnav button')].map((b,i)=>`<span class="tnb" style="animation-delay:${i}s">${b.querySelector('svg').outerHTML}${esc((b.querySelector('span')||{}).textContent||'')}</span>`).join('')}</div>
+      <span class="tswipe">‹ swipe ›</span>`,last:true}};
 const TUT={list:[],i:0,mode:'first',timer:0};
 function openTut(mode,o){
-  TUT.mode=mode;TUT.force=!!(o&&o.force);TUT.msg=o&&o.msg||'';TUT.list=mode==='name'?['name']:mode==='join'?['hi','name']:['hi','name','drive','shoot','pups','modes','coins'];
+  TUT.mode=mode;TUT.force=!!(o&&o.force);TUT.msg=o&&o.msg||'';TUT.list=mode==='name'?['name']:mode==='join'?['hi','name']:['hi','name','drive','shoot','pups','modes','tanks','grow','coins','nav'];
   TUT.i=0;$('#tut').classList.remove('hide');renderTut(0)}
 function closeTut(){$('#tut').classList.add('hide');clearInterval(TUT.timer)}
 function tutDone(){try{localStorage.setItem('tanky-tut','1')}catch(e){}}
@@ -3699,6 +3725,7 @@ function renderTut(dir){
     n.disabled=!nameOk(cleanName(inp.value));if(TUT.msg){$('#tutHint').textContent=TUT.msg;TUT.msg=''}
     if(!matchMedia('(pointer:coarse)').matches)setTimeout(()=>inp.focus(),60)}
   else{n.disabled=false}
+  if(id==='grow'){const e=$('#tutLv');let v=4;TUT.timer=setInterval(()=>{if(!e.isConnected)return clearInterval(TUT.timer);v=v>=9?4:v+1;e.textContent=v;e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')},2400)}
   if(id==='coins'){const e=$('#tutCoin');let v=0;TUT.timer=setInterval(()=>{if(!e.isConnected)return clearInterval(TUT.timer);v=v>=90?0:v+5;e.textContent='+'+v},90)}
   if($('#tutPractice')){$('#tutPractice').onclick=()=>{tutDone();closeTut();startPractice()};$('#tutMenu').onclick=()=>{tutDone();closeTut();sfx('pick');$('#profile').classList.remove('pulse');void $('#profile').offsetWidth;$('#profile').classList.add('pulse')}}
 }

@@ -192,7 +192,7 @@ Keyboard (for testing on a computer): Red = WASD, Q/E turret, Space fire; Blue =
 
 ## Controls layout
 Open **Settings → Controls layout** (from the home screen or the pause menu), or **Controls layout** on the solo and local setup screens, to change:
-- Button size (small / medium / large) and spacing (close / normal / wide)
+- Button size (small / medium / large) and spacing (close / normal / wide). In landscape with one or two players on the device, the stick sits near the left end of your edge and the fire button near the right end; spacing sets how far in from the ends they are
 - Aiming: separate turret stick, or turret fixed to the tank (classic, hold to fire)
 - Joystick that follows your finger, or one fixed in place
 - Joystick reach (Normal, Large or Huge): how far from the joystick a touch still grabs it. A dashed ring shows the area while the settings are open. Touching the fire button itself always fires

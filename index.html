@@ -1289,7 +1289,10 @@ function seatInfo(s){return{L:{ax:0,ay:H/2,rot:Math.PI/2},R:{ax:W,ay:H/2,rot:-Ma
 function toWorld(si,lx,ly){const c=Math.cos(si.rot),s=Math.sin(si.rot);return{x:si.ax+lx*c-ly*s,y:si.ay+lx*s+ly*c}}
 function layoutControls(){const x0=vx0(),x1=vx1();for(const p of G.players){if(!p.ui)continue;const si=seatInfo(p.ui),sw=LS.swap[p.i]?-1:1;
   const m=seatMargin(p.ui),out=m>=2*(KNOB+20*Z)+10,ly=out?Math.max(KNOB+20*Z,Math.min(m*.55,m-KNOB-24*Z)):-CM;
-  p.cj=toWorld(si,-CD*sw,ly);p.cf=toWorld(si,CD*sw,ly);p.cs=toWorld(si,0,out?30:-34);
+  /* landscape with at most two players on this device: nobody shares the corners, so the stick and fire button sit near the two ends of the player's edge */
+  const ends=!PORT&&G.players.filter(q=>q.ui).length<=2,half=p.ui==='L'||p.ui==='R'?H/2:(x1-x0)/2,
+    dx=ends?Math.max(CD,half-({n:280,m:175,w:120}[LS.spread]||175)*Z):CD;
+  p.cj=toWorld(si,-dx*sw,ly);p.cf=toWorld(si,dx*sw,ly);p.cs=toWorld(si,0,out?30:-34);
   const cu=LS.custom[editKey(p)]||(single()&&PORT?LS.custom['0-L-p']:null);
   if(cu)for(const [k,f] of [['j','cj'],['f','cf'],['s','cs']])if(Array.isArray(cu[k])){let fx=clamp(+cu[k][0],0,1),fy=clamp(+cu[k][1],0,1);
     if(FLIP){fx=1-fx;fy=1-fy}p[f]={x:x0+fx*(x1-x0),y:fy*H}}}}
